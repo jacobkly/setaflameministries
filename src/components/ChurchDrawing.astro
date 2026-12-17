@@ -1,0 +1,208 @@
+---
+/**
+ * The church, part by part. The list next to it says the same in words, so screen readers skip it.
+ * With motion, a church that stands apart starts out whole and leaves its layers behind on scroll.
+ */
+import { drawChurch, type Tier } from "../lib/church-drawing.ts";
+import type { State } from "../lib/funding.ts";
+
+interface Props {
+  tier: Tier;
+  /** Leave the state out to show the whole church in white ink. */
+  parts?: { layer: string; order: number; state?: State; percent?: number; sheet?: string }[];
+  /** A finished building instead of separate layers. */
+  finished?: boolean;
+  /** Draw it again from a full-size drawing of the same size on this page, which keeps the page small. */
+  copy?: boolean;
+  /** Different for every drawing on a page. */
+  id: string;
+}
+
+const { tier, parts = [], finished = false, copy = false, id } = Astro.props;
+const { layers, box } = drawChurch(tier, { apart: !finished });
+const pad = finished ? 8 : 34;
+const viewBox = [box.x - pad, box.y - 12, box.width + 2 * pad, box.height + 24].map(Math.round);
+---
+
+<svg class:list={["church", { finished }]} viewBox={viewBox.join(" ")} aria-hidden="true">
+  {
+    layers.map((layer) => {
+      const part = parts.find((item) => item.layer === layer.id);
+      const state = finished ? "funded" : (part?.state ?? "plain");
+      const clip = `${id}-${layer.id}-share`;
+      const source = `church-${tier}-${layer.id}`;
+      const own = !copy && !finished;
+      const toLeft = layer.label[0] < 0;
+      return (
+        <g transform={`translate(${layer.shift.join(" ")})`} data-shift={own ? layer.shift[1] : undefined}>
+          <g class={`layer ${state}`} data-layer={layer.id} data-sheet={part?.sheet}>
+            {state !== "plain" && state !== "funded" && (
+              <path
+                class="outline"
+                d={layer.shapes
+                  .filter(({ kind }) => kind !== "cut")
+                  .map(({ d }) => d)
+                  .join("")}
+              />
+            )}
+            {state === "partial" && (
+              <clipPath id={clip}>
+                <path d={layer.share((part!.percent ?? 0) / 100)} />
+              </clipPath>
+            )}
+            {!(copy && state === "open") && (
+              <g class="ink" clip-path={state === "partial" ? `url(#${clip})` : undefined}>
+                {copy ? (
+                  <use href={`#${source}`} />
+                ) : (
+                  <g id={own ? source : undefined}>
+                    {layer.shapes.map(({ kind, d }) => (
+                      <path class={kind} d={d} />
+                    ))}
+                  </g>
+                )}
+              </g>
+            )}
+            {part && own && (
+              <text
+                x={Math.round(layer.label[0] + (toLeft ? -10 : 12))}
+                y={Math.round(layer.label[1] + 8)}
+                text-anchor={toLeft ? "end" : "start"}
+              >
+                {part.order}
+              </text>
+            )}
+          </g>
+        </g>
+      );
+    })
+  }
+</svg>
+
+<script>
+  import { ScrollTrigger, startMotion } from "../lib/motion.ts";
+
+  // The whole church stays in view while the page moves on, and each layer stops at its own place.
+  startMotion(() => {
+    const drawings = [...document.querySelectorAll<SVGSVGElement>(".church")].filter((drawing) =>
+      drawing.querySelector("[data-shift]"),
+    );
+    const undo = drawings.map((drawing) => {
+      const layers = [...drawing.querySelectorAll<SVGGElement>("[data-shift]")].map((element) => ({
+        element,
+        shift: Number(element.dataset.shift),
+      }));
+      const roof = Math.min(...layers.map(({ shift }) => shift));
+      const scale = () => drawing.clientWidth / drawing.viewBox.baseVal.width;
+      const place = (moved: number) => {
+        for (const { element, shift } of layers) {
+          const y = Math.min(shift, roof + moved);
+          element.setAttribute("transform", `translate(0 ${y.toFixed(1)})`);
+          element.toggleAttribute("data-held", y < shift);
+        }
+      };
+      const update = ({ progress }: { progress: number }) => place(progress * -roof);
+      ScrollTrigger.create({
+        trigger: drawing,
+        start: "top 16%",
+        end: () => `+=${-roof * scale()}`,
+        onUpdate: update,
+        onRefresh: update,
+      });
+      place(0);
+      return () => place(-roof);
+    });
+    return () => undo.forEach((stop) => stop());
+  });
+</script>
+
+<style>
+  .church {
+    width: 100%;
+    overflow: visible;
+  }
+
+  .layer {
+    --ink: var(--text);
+    --line: var(--bg);
+  }
+
+  .funded {
+    --ink: var(--status-funded);
+  }
+
+  .partial {
+    --ink: var(--status-partial);
+  }
+
+  .layer[data-sheet] {
+    cursor: pointer;
+  }
+
+  .face {
+    fill: var(--ink);
+    stroke: var(--bg);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .cut {
+    fill: var(--bg);
+  }
+
+  .hole {
+    fill: var(--bg);
+  }
+
+  /* A part nobody has paid for yet is only drawn on the block, not cut. */
+  .outline {
+    fill: var(--bg);
+    stroke: var(--status-open);
+    stroke-dasharray: 5 4;
+    stroke-width: 1.4;
+  }
+
+  .open .ink {
+    visibility: hidden;
+  }
+
+  text {
+    fill: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: var(--weight-display);
+  }
+
+  [data-held] text {
+    visibility: hidden;
+  }
+
+  .layer:is(:hover, .is-on) {
+    --ink: var(--accent);
+  }
+
+  .layer:is(.funded, .partial):is(:hover, .is-on) {
+    --ink: var(--text);
+  }
+
+  .layer:is(:hover, .is-on) .outline {
+    fill: var(--bg-raised);
+    stroke: var(--text);
+    stroke-width: 2.5;
+  }
+
+  .layer:is(:hover, .is-on) text {
+    fill: var(--text);
+  }
+
+  .finished .face {
+    --ink: var(--text);
+  }
+
+  /* Someone is home. */
+  .finished [data-layer="doors-windows"] :is(.hole, .face) {
+    --ink: var(--accent);
+
+    fill: var(--accent);
+  }
+</style>

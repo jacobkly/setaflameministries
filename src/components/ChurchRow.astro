@@ -1,0 +1,136 @@
+---
+/** Churches next to each other on one line of ground, each as far along as its gifts have brought it. */
+import ChurchDrawing from "./ChurchDrawing.astro";
+import { countryName, usd, type churches } from "../lib/content.ts";
+import { fundParts, leftToRaise } from "../lib/funding.ts";
+
+interface Props {
+  projects: typeof churches;
+  finished?: boolean;
+}
+
+const { projects, finished = false } = Astro.props;
+const STATUS = {
+  waiting: "Waiting for its first gift",
+  funding: "Raising money",
+  building: "Paid for, being built",
+  complete: "Finished",
+};
+---
+
+<ul class:list={["churches", { finished }]} style={{ "--count": projects.length }}>
+  {
+    projects.map(({ id, data, parts }) => (
+      <li class={`size-${data.tier}`}>
+        <div class="drawing">
+          <ChurchDrawing
+            id={`row-${id}`}
+            tier={data.tier}
+            parts={fundParts(parts, data.amountRaisedAtBuildUsd)}
+            finished={finished}
+            copy={!finished}
+          />
+        </div>
+        <div class="facts">
+          <h3>
+            <a href={`/work/churches/${id}`}>{data.displayName}</a>
+          </h3>
+          <p>
+            {data.believers} believers, {countryName(data.country)}
+          </p>
+          {finished ? (
+            <p class="raised">{usd(data.goalUsd)}, paid in full</p>
+          ) : (
+            <p class="raised">
+              {usd(data.amountRaisedAtBuildUsd)} of {usd(data.goalUsd)}
+            </p>
+          )}
+          {!finished && (
+            <p class="note">
+              {data.status === "funding"
+                ? `${usd(leftToRaise(data.goalUsd, data.amountRaisedAtBuildUsd))} to go`
+                : STATUS[data.status]}
+            </p>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ul>
+{projects.some(({ data }) => data.sample) && <p class="note sample">Made-up churches. The real ones are still to come.</p>}
+
+<style>
+  .churches {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-3);
+    align-items: end;
+    padding-bottom: var(--space-3);
+    border-bottom: var(--rule) solid var(--border);
+  }
+
+  h3 {
+    font-size: var(--size-h2);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  /* The whole church opens its page. */
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  li:hover h3 {
+    color: var(--accent);
+  }
+
+  .facts {
+    display: grid;
+    gap: 0.25rem;
+    line-height: 1.3;
+  }
+
+  .raised {
+    font-weight: 700;
+  }
+
+  .sample {
+    width: fit-content;
+    margin-top: var(--space-3);
+    border-bottom: var(--rule) dashed currentcolor;
+  }
+
+  @media (min-width: 64rem) {
+    .churches {
+      grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+
+    .finished {
+      grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr));
+      gap: var(--space-6);
+    }
+
+    li {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 1fr auto;
+      padding: 0;
+      border: 0;
+    }
+
+    .facts {
+      padding-top: var(--space-2);
+      border-top: 0.5rem solid var(--text);
+    }
+  }
+</style>

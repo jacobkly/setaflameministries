@@ -136,7 +136,8 @@ export const churchProject = z.strictObject({
     )
     .optional(),
   status: z.enum(["waiting", "funding", "building", "complete"]),
-  amountRaisedAtBuildUsd: z.number().nonnegative().optional(),
+  /** Always filled in, so a missing total can never show up as $0. */
+  amountRaisedAtBuildUsd: z.number().nonnegative(),
   mediaIds: z.array(id),
   updates: z.array(z.strictObject({ date: isoDate, body: text })),
   sample,

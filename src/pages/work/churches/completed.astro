@@ -1,0 +1,30 @@
+---
+import ChurchRow from "../../../components/ChurchRow.astro";
+import Next from "../../../components/Next.astro";
+import Base from "../../../layouts/Base.astro";
+import { churches } from "../../../lib/content.ts";
+
+const finished = churches.filter(({ data }) => data.status === "complete");
+---
+
+<Base title="Finished churches" description="Churches that have moved out of homes and into a building, paid for by people like you." share="church">
+  <section class="section top">
+    <h1>Finished churches</h1>
+    <p class="lede">Every one of these met in homes until people paid for a building, one part at a time.</p>
+  </section>
+  <section class="section rows">
+    <ChurchRow projects={finished} finished />
+  </section>
+  <Next step="give" text="Help the next church move out of a living room." />
+</Base>
+
+<style>
+  .top {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .rows {
+    padding-top: 0;
+  }
+</style>

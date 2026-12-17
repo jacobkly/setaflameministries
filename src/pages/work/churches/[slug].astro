@@ -1,0 +1,147 @@
+---
+import Builder from "../../../components/Builder.astro";
+import Copy from "../../../components/Copy.astro";
+import Give from "../../../components/Give.astro";
+import Next from "../../../components/Next.astro";
+import Base from "../../../layouts/Base.astro";
+import { builtAt, churches, countryName, date, usd } from "../../../lib/content.ts";
+import { cutTop } from "../../../lib/cuts.ts";
+import { fundParts, leftToRaise } from "../../../lib/funding.ts";
+
+export const getStaticPaths = () =>
+  churches.map((church) => ({ params: { slug: church.id }, props: { church } }));
+
+const { data, id, parts } = Astro.props.church;
+const { displayName, goalUsd, believers, zeffyFormUrl, updates, sample } = data;
+const raised = data.amountRaisedAtBuildUsd;
+const left = leftToRaise(goalUsd, raised);
+const place = countryName(data.country);
+const HEADINGS = {
+  waiting: "No gifts yet. The first one starts the foundation",
+  funding: `${usd(left)} to go`,
+  building: "Paid for, and being built",
+  complete: "Finished",
+};
+---
+
+<Base
+  title={displayName}
+  description={`${displayName} in ${place} has ${believers} believers. ${usd(raised)} of ${usd(goalUsd)} raised for its building.`}
+  share="church"
+>
+  <section class="section top">
+    <h1>{displayName}</h1>
+    <div class="facts">
+      <p class="lede">{believers} believers in {place}, ready for a building of their own.</p>
+      <p class="note">We don’t share the name or the place of any church, because that could put people in danger.</p>
+      {sample && <p class="note sample">A made-up church. The real ones are still to come.</p>}
+    </div>
+  </section>
+
+  <section class="section parts">
+    <Builder id={id} tier={data.tier} parts={fundParts(parts, raised)} form={zeffyFormUrl} name={displayName}>
+      <div class="total">
+        <h2>{HEADINGS[data.status]}</h2>
+        <p><strong>{usd(raised)} raised of {usd(goalUsd)}.</strong> Gifts to this church fill the building in order of construction.</p>
+        <p class="note">Total from {builtAt}.</p>
+        {left > 0 && <Give form={zeffyFormUrl} label={`Give to ${displayName}`} />}
+      </div>
+    </Builder>
+  </section>
+
+  {
+    updates.length > 0 && (
+      <section class="section split">
+        <h2>News from this church</h2>
+        <ol class="updates">
+          {updates.map((update) => (
+            <li>
+              <p class="note">{date(update.date)}</p>
+              <Copy text={update.body} />
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
+  {
+    left > 0 ? (
+      <section class="fire give" style={{ "--cut": cutTop(17) }}>
+        <p class="display">{usd(left)}</p>
+        <p class="lede">is what {displayName} still needs.</p>
+        <Give form={zeffyFormUrl} label={`Give to ${displayName}`} />
+      </section>
+    ) : (
+      <Next step="give" text="This church is paid for. The next one is waiting." />
+    )
+  }
+</Base>
+
+<style>
+  .top {
+    display: grid;
+    gap: var(--space-4);
+    padding-bottom: var(--space-4);
+  }
+
+  .facts {
+    display: grid;
+    gap: var(--space-2);
+    max-width: var(--width-text);
+    justify-items: start;
+  }
+
+  .sample {
+    border-bottom: var(--rule) dashed currentcolor;
+  }
+
+  .parts {
+    padding-top: 0;
+  }
+
+  .total {
+    display: grid;
+    gap: var(--space-1);
+    justify-items: start;
+  }
+
+  .total h2 {
+    padding-bottom: var(--space-1);
+    font-size: var(--size-h2);
+  }
+
+  .total :global(:is(.button, .todo)) {
+    margin-top: var(--space-1);
+  }
+
+  .updates {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .updates li {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .give {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    padding: var(--space-12) var(--gutter) var(--space-8);
+  }
+
+  .give .display {
+    font-size: calc(var(--size-display) * 1.3);
+    line-height: 0.9;
+  }
+
+  @media (min-width: 64rem) {
+    .top {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: var(--space-8);
+      align-items: end;
+    }
+  }
+</style>

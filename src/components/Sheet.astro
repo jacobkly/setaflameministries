@@ -1,0 +1,155 @@
+---
+/**
+ * A card that opens over the page: a sheet from the bottom edge on phones, and a card next to the
+ * thing it's about on wide screens. Open it with a button that has `popovertarget`. Anything with
+ * `data-sheet` set to the same id opens it with a click and tells the card where to stand.
+ */
+import { cutTop } from "../lib/cuts.ts";
+
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<div class="sheet" id={id} popover role="dialog" aria-labelledby={`${id}-title`} tabindex="-1" autofocus style={{ "--cut": cutTop(31, 46, 1.25) }}>
+  <h3 id={`${id}-title`}>{title}</h3>
+  <slot />
+  <button class="close" type="button" popovertarget={id} popovertargetaction="hide">Close</button>
+</div>
+
+<script>
+  const sheets = new Map(
+    [...document.querySelectorAll<HTMLElement>(".sheet")].map((sheet) => [sheet.id, sheet]),
+  );
+  /** Everything on the page that belongs to one card: the list button and the part in the picture. */
+  const partners = (id: string) =>
+    document.querySelectorAll<Element>(`[data-sheet="${id}"], [popovertarget="${id}"]:not(.close)`);
+  const highlight = (id: string, on: boolean) =>
+    partners(id).forEach((partner) => partner.classList.toggle("is-on", on));
+
+  /** Next to the part, on the side with the most room, and always inside the window. */
+  function place(sheet: HTMLElement) {
+    const part = document.querySelector(`[data-sheet="${sheet.id}"]`);
+    if (!part || !matchMedia("(min-width: 64rem)").matches) return;
+    const gap = 24;
+    const box = part.getBoundingClientRect();
+    const { offsetWidth: width, offsetHeight: height } = sheet;
+    const fitsRight = box.right + gap + width + gap < innerWidth;
+    const left = fitsRight ? box.right + gap : Math.max(box.left - gap - width, gap);
+    const middle = box.top + box.height / 2 - height / 2;
+    const top = Math.min(Math.max(middle, gap * 4), innerHeight - height - gap);
+    // From here on it moves with the page, like the part it belongs to.
+    Object.assign(sheet.style, {
+      position: "absolute",
+      inset: `${scrollY + top}px auto auto ${left}px`,
+      margin: "0",
+    });
+  }
+
+  for (const [id, sheet] of sheets) {
+    sheet.addEventListener("beforetoggle", (event) => {
+      const open = (event as ToggleEvent).newState === "open";
+      highlight(id, open);
+      if (!open) return;
+      // It opens in the middle of the window first, so that focus doesn't scroll the page away.
+      Object.assign(sheet.style, { position: "", inset: "", margin: "" });
+      requestAnimationFrame(() => place(sheet));
+    });
+    for (const partner of partners(id)) {
+      partner.addEventListener("pointerenter", () => highlight(id, true));
+      partner.addEventListener("pointerleave", () => highlight(id, sheet.matches(":popover-open")));
+      partner.addEventListener("focus", () => highlight(id, true));
+      partner.addEventListener("blur", () => highlight(id, sheet.matches(":popover-open")));
+      if (partner instanceof SVGElement) partner.addEventListener("click", () => sheet.showPopover());
+    }
+  }
+</script>
+
+<style>
+  .sheet {
+    --focus: var(--on-accent);
+
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 85dvh;
+    margin: 0;
+    padding: var(--space-6) var(--gutter) var(--space-3);
+    border: 0;
+    background: var(--text);
+    color: var(--on-accent);
+    clip-path: var(--cut);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .sheet:popover-open {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+  }
+
+  .sheet:focus {
+    outline: none;
+  }
+
+  h3 {
+    font-size: var(--size-h2);
+  }
+
+  .sheet :global(:is(.note, .todo)) {
+    color: inherit;
+  }
+
+  .sheet :global(.button) {
+    width: 100%;
+  }
+
+  .sheet :global(.button:hover) {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .close {
+    justify-self: center;
+    min-width: 6rem;
+    min-height: 3rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet:popover-open {
+      animation: rise 260ms steps(5, end);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .sheet {
+      inset: 0;
+      width: 25rem;
+      height: fit-content;
+      margin: auto;
+      padding: var(--space-4) var(--space-3) var(--space-1);
+    }
+
+    @keyframes rise {
+      from {
+        clip-path: inset(0 100% 0 0);
+      }
+    }
+  }
+</style>
