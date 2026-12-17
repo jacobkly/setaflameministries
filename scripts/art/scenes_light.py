@@ -2,8 +2,8 @@
 
 import numpy as np
 
-from engrave import Block
-from figures import FIRE, PAPER, distance, glow, ground, lamp
+from engrave import Block, chance
+from figures import FIRE, PAPER, child, distance, figure, glow, ground, lamp, woman
 
 
 def flame(size=1500):
@@ -74,5 +74,85 @@ def lone_lamp(width=1800, height=1200):
     glow(b, b.y < floor, light, 50, 400, 10)
     ground(b, [(0, floor + 26), (500, floor + 6), (1180, floor), (width, floor + 18)], (light[0], floor), 620, 10, 1.15, .6)
     lamp(b, light[0], light[1] + 16, 52)
+    b.wear()
+    return b
+
+
+def door(width=2000, height=1300):
+    """A door opens at night, and two people walk into the light."""
+    b = Block(width, height, seed=211)
+    left, right, top, floor = 1270, 1560, 370, 985
+    light = ((left + right) / 2, 700)
+    r = np.hypot(b.x - light[0], b.y - light[1])
+    # The front of the house is boards, and only the ones near the door catch light.
+    board = np.floor(b.y / 54)
+    b.cut((b.y < floor) & (np.abs(b.y % 54 - 27) < 23), np.clip(.92 - r / 1150, .05, .8) * (.75 + .5 * chance(board, 3)), b.y, b.x + board * 83, 11, 170, PAPER)
+    land = ground(b, [(0, floor + 4), (700, floor - 3), (width, floor + 3)], (light[0], floor), 900, 10, .9, .6)
+    frame = b.polygon([(left - 44, floor + 6), (left - 44, top - 44), (right + 44, top - 44), (right + 44, floor + 6)])
+    b.fill(frame, 0)
+    b.fill(b.polygon([(left - 30, floor), (left - 30, top - 30), (right + 30, top - 30), (right + 30, floor)]), PAPER)
+    inside = b.polygon([(left - 12, floor), (left - 12, top - 12), (right + 12, top - 12), (right + 12, floor)])
+    b.fill(inside, 0)
+    opening = b.polygon([(left, floor), (left, top), (right, top), (right, floor)])
+    b.fill(opening, FIRE)
+    b.burst(opening, np.full_like(r, .8), light, 0, 22, 70, 190, 700)
+    b.fill((r < 128 + b.noise(40) * 5) & opening, PAPER)
+    b.burst(opening, np.full_like(r, .9), light, PAPER, 17, 46, 130, 250, .4)
+    # The door itself swings towards us.
+    leaf = b.polygon([(right + 14, top - 8), (right + 190, top - 86), (right + 190, floor + 92), (right + 14, floor + 2)])
+    b.fill(b.polygon([(right + 8, top - 14), (right + 204, top - 102), (right + 204, floor + 112), (right + 8, floor + 8)]), 0)
+    b.cut(leaf & (np.abs((b.x - right - 14) % 59 - 29) < 25), np.clip(.95 - (b.x - right) / 260, .2, .9), b.x, b.y, 12, 150, FIRE)
+    b.fill(b.ellipse(right + 166, 715, 10, 13), PAPER)
+    # Light falls on the ground in front of the house.
+    spill = b.polygon([(left, floor - 4), (right, floor - 4), (right + 300, height + 10), (left - 420, height + 10)]) & land
+    b.fill(spill, 0)
+    b.burst(spill, np.clip(1.15 - (b.y - floor) / (height - floor) * .8, 0, .96), (light[0], floor - 190), FIRE, 15, 90, 170, height)
+    # Someone with a child by the hand, and their shadows on the ground.
+    y = floor + 46
+    people = woman(b, light[0] - 34, y, 440) | child(b, light[0] + 66, y - 4, 262)
+    people |= b.polygon([(light[0] + 22, y - 218), (light[0] + 46, y - 138), (light[0] + 32, y - 130), (light[0] + 6, y - 206)])
+    for x, half in ((light[0] - 34, 66), (light[0] + 66, 32)):
+        lean = (x - light[0]) * 1.5
+        b.fill(b.polygon([(x - half, y - 12), (x + half, y - 12), (x + half * 1.7 + lean, height + 10), (x - half * 1.9 + lean, height + 10)]) & spill, 0)
+    figure(b, people, light, 5, PAPER)
+    b.wear()
+    return b
+
+
+def book(width=2000, height=1300):
+    """An open Bible that lights the room."""
+    b = Block(width, height, seed=223)
+    middle, spine = 1260, 900
+    light = (middle, spine - 70)
+    r = np.hypot(b.x - light[0], b.y - light[1])
+    glow(b, b.y < spine + 60, light, 70, 520, 12)
+    ground(b, [(0, spine + 96), (middle, spine + 80), (width, spine + 100)], (middle, spine + 80), 760, 10, 1.1, .6)
+    span, deep = 520, 250
+    u = (b.x - middle) / span
+    side = np.abs(u)
+    # Each page rises from the spine, then falls away to its outer edge.
+    rise = 74 * np.sin(np.clip(side, 0, 1) ** .62 * np.pi * .86)
+    v = (b.y - (spine - rise)) / deep
+    skew = side - np.clip(v, 0, 1) * .10
+    cover = (skew < 1.045) & (v > -.05) & (v < 1.20)
+    page = (skew < 1) & (v > 0) & (v < 1)
+    b.fill((skew < 1.07) & (v > -.10) & (v < 1.27), 0)
+    b.fill(cover, FIRE)
+    b.fill((skew < 1.02) & (v > -.02) & (v < 1.10), 0)
+    for edge in (1.025, 1.06, 1.09):
+        b.fill((skew < 1.005) & (np.abs(v - edge) < .008), PAPER)
+    b.fill(page, PAPER)
+    # Lines of text in two columns a page, with ragged ends. None of it can be read.
+    line = np.floor((v - .12) / .072)
+    within = np.abs((v - .12) / .072 - line - .5) < .2
+    column = np.floor((skew - .10) / .42)
+    along = (skew - .10) / .42 - column
+    key = line * 17 + column * 5 + np.sign(u) * 3
+    ends = .88 - .34 * (chance(key, 4) > .72) * chance(key, 5)
+    word = np.abs((along * 9 + chance(key, 6) * 3) % 1 - .5) < .42
+    b.fill(page & within & word & (along > .04) & (along < ends) & (v > .12) & (v < .90) & (skew > .10) & (skew < .94), 0)
+    b.fill(page & (side < .012 + .02 * v), 0)
+    ribbon = b.polygon([(middle + 12, spine + 4), (middle + 26, spine + 4), (middle + 64, spine + 336), (middle + 44, spine + 322), (middle + 30, spine + 340)])
+    b.fill(ribbon, FIRE)
     b.wear()
     return b

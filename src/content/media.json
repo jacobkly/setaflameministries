@@ -135,6 +135,22 @@
     "privacyLevel": "anonymous",
     "consent": false
   },
+  "door": {
+    "file": "src/assets/prints/door.webp",
+    "alt": "Block print of a woman and a child hand in hand in an open doorway at night. Orange light falls past them onto the ground",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "book": {
+    "file": "src/assets/prints/book.webp",
+    "alt": "Block print of an open Bible with rays of orange light rising from its spine",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
   "hill": {
     "file": "src/assets/prints/hill.webp",
     "alt": "Block print of a town on a hill at night with lit windows. A white path winds up to it",

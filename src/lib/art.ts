@@ -25,6 +25,8 @@ const LIGHTS: Record<string, [number, number]> = {
   sending: [24, 70],
   letter: [50, 53],
   lamp: [66, 67],
+  door: [71, 54],
+  book: [63, 64],
   hill: [50, 47],
   pakistan: [66, 47],
   india: [42, 43],

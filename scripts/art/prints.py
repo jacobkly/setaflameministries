@@ -37,6 +37,8 @@ SCENES = {
     "pastor-3": lambda: people.portrait(3),
     "letter": light.letter,
     "lamp": light.lone_lamp,
+    "door": light.door,
+    "book": light.book,
     "hill": land.hill,
     "pakistan": land.plain,
     "india": land.coast,
