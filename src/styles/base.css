@@ -18,6 +18,17 @@
   }
 }
 
+@media (max-width: 63.99rem) {
+  :root:has(.trail) {
+    --header: calc(var(--bar) + var(--trail));
+  }
+
+  /* The page stays where it is while a drawer or the menu is open over it. */
+  :root:has([data-panel]:popover-open) {
+    overflow: hidden;
+  }
+}
+
 html {
   scroll-padding-top: calc(var(--header) + var(--space-3));
   -webkit-text-size-adjust: 100%;
@@ -219,6 +230,134 @@ main {
   transform: translateX(0.16em);
 }
 
+/* A small flame that says: this one, here. */
+.flame-mark {
+  flex: none;
+  display: inline-block;
+  width: 0.46em;
+  height: 0.72em;
+  background: var(--mark, var(--accent));
+  clip-path: var(--flame);
+}
+
+/* What lies behind an open panel goes dark. */
+[data-panel]::backdrop {
+  background: transparent;
+}
+
+[data-panel]:popover-open::backdrop {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+}
+
+[data-panel]::backdrop {
+  transition:
+    background-color var(--duration-panel) steps(3, end),
+    display var(--duration-panel) allow-discrete,
+    overlay var(--duration-panel) allow-discrete;
+}
+
+@starting-style {
+  [data-panel]:popover-open::backdrop {
+    background: transparent;
+  }
+}
+
+/* Something is still loading: a flame catches and grows. Its frames come from src/lib/flame.ts. */
+.kindling {
+  position: relative;
+  display: block;
+  width: calc(var(--height, 5rem) * 0.72);
+  height: var(--height, 5rem);
+  background: var(--unlit, var(--border));
+}
+
+.kindling::before,
+.kindling::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  animation: burn 1300ms steps(1, end) infinite;
+}
+
+.kindling::after {
+  background: var(--text);
+  animation-name: core;
+}
+
+/*
+ * From one page to the next: a sheet pulled up over the old one, with a torn edge and a line of
+ * orange ink along it. Browsers that can't do this just open the page.
+ */
+@view-transition {
+  navigation: auto;
+}
+
+@property --pull {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: -6%;
+}
+
+.header {
+  view-transition-name: header;
+}
+
+::view-transition-group(root) {
+  background: var(--accent);
+}
+
+::view-transition-group(header),
+::view-transition-new(header) {
+  animation: none;
+}
+
+::view-transition-old(header) {
+  display: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: pull 380ms steps(8, end);
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  clip-path: polygon(
+    0 0, 100% 0, 100% calc(var(--pull) - 3.1%), 91% calc(var(--pull) - 1.6%), 84% calc(var(--pull) - 2.9%),
+    72% calc(var(--pull) - 1.2%), 63% calc(var(--pull) - 3.4%), 51% calc(var(--pull) - 1.9%),
+    38% calc(var(--pull) - 3%), 29% calc(var(--pull) - 1.3%), 16% calc(var(--pull) - 2.6%), 0 calc(var(--pull) - 1.5%)
+  );
+}
+
+::view-transition-new(root) {
+  clip-path: polygon(
+    0 100%, 0 calc(var(--pull) + 1.2%), 9% calc(var(--pull) + 0.1%), 17% calc(var(--pull) + 1.9%),
+    27% calc(var(--pull) + 0.4%), 41% calc(var(--pull) + 2.2%), 49% calc(var(--pull) + 0.6%),
+    61% calc(var(--pull) + 1.7%), 70% calc(var(--pull) + 0.2%), 82% calc(var(--pull) + 2.1%),
+    93% calc(var(--pull) + 0.5%), 100% calc(var(--pull) + 1.6%), 100% 100%
+  );
+}
+
+@keyframes pull {
+  from {
+    --pull: 104%;
+  }
+}
+
+/* The visitor turned the animations off, with the button in the footer. */
+[data-still],
+[data-still] *,
+[data-still] *::before,
+[data-still] *::after,
+[data-still] *::backdrop,
+[data-still]::view-transition-group(*),
+[data-still]::view-transition-old(*),
+[data-still]::view-transition-new(*) {
+  animation: none !important;
+  transition: none !important;
+}
+
 /* A fact nobody has given us yet. It stays visible until someone fills it in. */
 .todo {
   display: block;
@@ -280,6 +419,30 @@ main {
   .section {
     padding-block: var(--space-12);
   }
+}
+
+/*
+ * Words on top of a print. The letters keep a strip of uncut black around them, as they would on a
+ * real block. Needs the same words in data-text.
+ */
+.on-print {
+  position: relative;
+  z-index: 1;
+}
+
+.on-print::before {
+  content: attr(data-text) / "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  color: var(--bg);
+  -webkit-text-stroke: 0.2em var(--bg);
+}
+
+/* The same black edge for the arrow. */
+.on-print .last {
+  filter: drop-shadow(0.06em 0 var(--bg)) drop-shadow(-0.06em 0 var(--bg)) drop-shadow(0 0.06em var(--bg))
+    drop-shadow(0 -0.06em var(--bg));
 }
 
 /* Solid orange ink with a cut top edge. Set --cut to a shape from cuts.ts. */

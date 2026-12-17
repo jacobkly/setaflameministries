@@ -1,0 +1,59 @@
+---
+/** Shows the growing flame when the next page takes a moment. Most pages are fetched ahead, so it's rare. */
+---
+
+<div class="leaving" id="leaving" popover="manual" role="status">
+  <span class="kindling"></span>
+  Opening the page…
+</div>
+
+<script>
+  /** Shorter waits don't need a sign. It would only flash. */
+  const PATIENCE = 350;
+
+  const sign = document.querySelector<HTMLElement>("#leaving")!;
+  let timer = 0;
+
+  addEventListener("click", (event) => {
+    const link = (event.target as Element).closest?.<HTMLAnchorElement>("a[href]");
+    if (!link || event.defaultPrevented || event.button) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const here = link.origin === location.origin && link.pathname === location.pathname;
+    if (link.target || here || !link.protocol.startsWith("http")) return;
+    clearTimeout(timer);
+    timer = window.setTimeout(() => sign.showPopover(), PATIENCE);
+  });
+
+  // The browser can bring this page back exactly as it was left.
+  addEventListener("pagehide", () => {
+    clearTimeout(timer);
+    sign.hidePopover();
+  });
+</script>
+
+<style>
+  .leaving:popover-open {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: center;
+  }
+
+  .leaving {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: var(--size-h3);
+    font-weight: var(--weight-display);
+  }
+
+  .leaving::backdrop {
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+  }
+
+  .kindling {
+    --height: 9rem;
+  }
+</style>

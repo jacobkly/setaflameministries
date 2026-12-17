@@ -13,7 +13,7 @@ import { settings } from "../lib/content.ts";
     <button type="button" autofocus>Close</button>
   </div>
   <div class="form">
-    <p role="status">Opening the form…</p>
+    <p role="status"><span class="kindling"></span>Opening the form…</p>
   </div>
 </dialog>
 
@@ -138,10 +138,18 @@ import { settings } from "../lib/content.ts";
   }
 
   p {
+    display: grid;
+    gap: var(--space-3);
     place-self: center;
+    justify-items: center;
     font-family: var(--font-display);
     font-size: var(--size-h2);
     font-weight: var(--weight-display);
+  }
+
+  .kindling {
+    --height: 10rem;
+    --unlit: var(--text-muted);
   }
 
   .form :global(iframe) {
@@ -175,10 +183,8 @@ import { settings } from "../lib/content.ts";
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .give-form[open] {
-      animation: open 260ms steps(5, end);
-    }
+  .give-form[open] {
+    animation: open 260ms steps(5, end);
   }
 
   @keyframes open {

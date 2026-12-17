@@ -8,9 +8,11 @@ import "../styles/base.css";
 import Footer from "../components/Footer.astro";
 import GiveForm from "../components/GiveForm.astro";
 import Header from "../components/Header.astro";
+import Leaving from "../components/Leaving.astro";
 import { contentChecked } from "../content/validate.ts";
 import { art } from "../lib/art.ts";
 import { known, settings } from "../lib/content.ts";
+import { flameStyles } from "../lib/flame.ts";
 
 interface Props {
   /** The page name. The ministry name is added after it, except on the home page. */
@@ -61,6 +63,25 @@ const organization = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {[displayFont, textFont].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <script type="application/ld+json" is:inline set:html={JSON.stringify(organization)} />
+    <style is:inline set:html={flameStyles} />
+    <script is:inline>
+      // Both have to be known before the first paint: whether the visitor turned the animations off
+      // (the button is in the footer), and which prints have arrived. Print.astro waits for its own.
+      document.documentElement.dataset.js = "";
+      try {
+        if (localStorage.motion === "off") document.documentElement.dataset.still = "";
+      } catch {}
+      for (const end of ["load", "error"]) {
+        document.addEventListener(
+          end,
+          ({ target }) => {
+            const plates = target.closest?.("[data-plates]");
+            if (plates && [...plates.querySelectorAll("img")].every((image) => image.complete)) plates.dataset.ready = "";
+          },
+          true,
+        );
+      }
+    </script>
     <slot name="head" />
   </head>
   <body>
@@ -71,12 +92,13 @@ const organization = {
         <feColorMatrix values="0 0 1.009 0 0.0113  0 0 1.009 0 0.0035  0 0 1 0 0  0 0 0 1 0"></feColorMatrix>
       </filter>
     </svg>
-    <Header />
+    <Header title={title} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer newsletter={newsletter} />
     <GiveForm />
+    <Leaving />
   </body>
 </html>
 

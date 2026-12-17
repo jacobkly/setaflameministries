@@ -7,6 +7,8 @@ export default defineConfig({
   trailingSlash: "ignore",
   // A page's styles are a few small files. In the page itself they don't hold up the first paint.
   build: { format: "directory", inlineStylesheets: "always" },
+  // The page behind a link is fetched as soon as the link is on screen, so it opens at once.
+  prefetch: { prefetchAll: true, defaultStrategy: "viewport" },
   integrations: [sitemap({ filter: (page) => !page.includes("/newsletter/thanks") })],
   devToolbar: { enabled: false },
   vite: {
