@@ -1,0 +1,199 @@
+---
+import "../../styles/lab/b.fonts.css";
+import "../../styles/lab/b.tokens.css";
+import "../../styles/lab/shell.css";
+import "../../styles/lab/b.css";
+import Base from "../../layouts/Base.astro";
+import Footer from "../../components/lab/Footer.astro";
+import Header from "../../components/lab/Header.astro";
+import Newsletter from "../../components/lab/Newsletter.astro";
+import Print from "../../components/lab/Print.astro";
+import { copy } from "../../lab/copy.ts";
+import { cutRight, cutTop } from "../../lab/cuts.ts";
+
+const { opening, story, work, where, proof, part } = copy;
+const [first, ...rest] = proof.stats;
+const [freedom, pastors, churches] = work.ministries;
+const chapters = [
+  { ...freedom, art: "b-kiln", light: [40, 71] as [number, number], sizes: "(min-width: 64rem) 64vw, 100vw" },
+  { ...pastors, art: "b-road", light: [72, 52] as [number, number], sizes: "(min-width: 64rem) 58vw, 100vw" },
+  { ...churches, art: "b-church", light: [41, 68] as [number, number], sizes: "100vw" },
+];
+---
+
+<Base title="Block print · Set Aflame Ministries" description={opening.lede}>
+  <!-- Keeps the white ink and turns the orange to --bg: only white has any blue in it. -->
+  <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+    <filter id="white-ink" color-interpolation-filters="sRGB">
+      <feColorMatrix values="0 0 1.009 0 0.0113  0 0 1.009 0 0.0035  0 0 1 0 0  0 0 0 1 0"></feColorMatrix>
+    </filter>
+  </svg>
+
+  <Header />
+
+  <main id="main">
+    <section class="opening">
+      <div class="opening-text">
+        <h1 data-text={opening.title}>{opening.title}</h1>
+        <div class="opening-plate" style={{ "--cut": cutRight(3) }}>
+          <p>{opening.lede}</p>
+          <a href="#work">{opening.link}</a>
+        </div>
+      </div>
+      <Print
+        first
+        id="b-night-wide"
+        tall="b-night-tall"
+        light={[70, 60]}
+        tallLight={[51, 67]}
+        widths={[800, 1200, 1600, 2400]}
+        sizes="(min-width: 48rem) max(100vw, 178vh), 100vw"
+      />
+    </section>
+
+    <section class="story" id="story">
+      <Print id="b-flame" light={[51, 80]} widths={[480, 800, 1200]} sizes="(min-width: 64rem) 50vw, 100vw" />
+      <div class="story-text">
+        <p class="note">{story.flag}</p>
+        <h2>{story.title}</h2>
+        {story.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <div class="work-head">
+        <h2>{work.title}</h2>
+        <p>{work.lede}</p>
+      </div>
+      {
+        chapters.map((chapter) => (
+          <article class={`chapter chapter-${chapter.id}`}>
+            <Print
+              id={chapter.art}
+              light={chapter.light}
+              widths={[480, 800, 1200, 1600]}
+              sizes={chapter.sizes}
+            />
+            <h3>{chapter.name}</h3>
+            <div class="chapter-text">
+              <p class="chapter-tagline">{chapter.tagline}</p>
+              <p>{chapter.body}</p>
+            </div>
+            <div class="chapter-gift">
+              <ul>
+                {chapter.prices.map((price) => (
+                  <li>{price}</li>
+                ))}
+              </ul>
+              {chapter.formUrl ? (
+                <a class="button" href={chapter.formUrl}>
+                  {chapter.unit}
+                </a>
+              ) : (
+                <p class="note">{chapter.todo}</p>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </section>
+
+    <section class="where" id="where">
+      <div class="where-head">
+        <h2>{where.title}</h2>
+        <p>{where.lede}</p>
+      </div>
+      <ol>
+        {
+          where.countries.map((country) => (
+            <li>
+              <h3>{country.name}</h3>
+              <p class="where-rank">No. {country.rank}</p>
+              <p>{country.work}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="note">{where.source}</p>
+    </section>
+
+    <section class="proof" style={{ "--cut": cutTop(7) }}>
+      <h2>{proof.title}</h2>
+      <dl>
+        {
+          [first, ...rest].map((stat) => (
+            <div>
+              <dt>{stat.label}</dt>
+              <dd>{stat.number}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="proof-note">{first.note}</p>
+      <p class="proof-need">
+        <strong>{proof.need.number}</strong>{" "}
+        {proof.need.label.replace(/^Of/, "of")}.
+        <span class="proof-note">{proof.need.note}</span>
+      </p>
+    </section>
+
+    <section class="part">
+      <h2>{part.title}</h2>
+      <div class="part-give">
+        <h3>{part.give.title}</h3>
+        <p>{part.give.body}</p>
+        <a class="button" href={part.give.href}>{part.give.link}</a>
+      </div>
+      <div class="part-more">
+        {
+          [part.pray, part.go].map((way) => (
+            <div>
+              <h3>{way.title}</h3>
+              <p>{way.body}</p>
+              <a href={way.href}>{way.link}</a>
+            </div>
+          ))
+        }
+      </div>
+      <Newsletter />
+    </section>
+  </main>
+
+  <Footer current="b" />
+</Base>
+
+<script>
+  import { gsap, ScrollTrigger, startMotion } from "../../lab/motion.ts";
+
+  startMotion(() => {
+    // The orange ink spreads from the light in each picture as it comes into view.
+    for (const print of document.querySelectorAll<HTMLElement>('[data-print=""]')) {
+      const plates = print.querySelector(".print-plates")!;
+      const reach = Math.hypot(plates.clientWidth, plates.clientHeight) / 0.6;
+      gsap.fromTo(
+        plates,
+        { "--r": "0px" },
+        {
+          "--r": `${reach}px`,
+          ease: "steps(12)",
+          scrollTrigger: { trigger: plates, start: "top 62%", end: "center 42%", scrub: true },
+        },
+      );
+    }
+
+    // The four countries light up one after another.
+    for (const country of document.querySelectorAll<HTMLElement>(".where li")) {
+      country.classList.add("is-dark");
+      ScrollTrigger.create({
+        trigger: country,
+        start: "top 64%",
+        onToggle: ({ isActive, direction }) =>
+          country.classList.toggle("is-dark", !isActive && direction < 0),
+        end: "max",
+      });
+    }
+    return () => {
+      for (const country of document.querySelectorAll(".where li")) country.classList.remove("is-dark");
+    };
+  });
+</script>

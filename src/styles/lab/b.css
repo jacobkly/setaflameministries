@@ -1,0 +1,565 @@
+/* B · Block print. Two flat inks on black. Orange grows from a lamp to the whole page. */
+@property --r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 6000px;
+}
+
+.header-name {
+  font-weight: var(--weight-display);
+}
+
+@media (min-width: 64rem) {
+  .header-nav {
+    background: var(--bg);
+  }
+}
+
+/* Prints */
+.print {
+  position: relative;
+}
+
+.print-plates {
+  position: relative;
+}
+
+.print-plates img {
+  width: 100%;
+}
+
+.print-dark {
+  display: block;
+  filter: url("#white-ink");
+}
+
+.print-fire {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--rays);
+}
+
+.print figcaption {
+  padding: var(--space-1) var(--gutter);
+}
+
+/* 1. Darkness */
+.opening {
+  position: relative;
+}
+
+.opening-text {
+  padding: var(--space-12) var(--gutter) 0;
+}
+
+.opening h1 {
+  position: relative;
+  z-index: 1;
+  max-width: 9ch;
+  font-size: min(var(--size-display), 18svh);
+  line-height: 0.88;
+}
+
+.opening-plate {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  max-width: var(--width-text);
+  margin-top: var(--space-3);
+}
+
+.opening-plate a {
+  padding-block: var(--space-1);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .opening .print-plates {
+    animation: spread 1500ms steps(11, end) 500ms backwards;
+  }
+}
+
+@keyframes spread {
+  from {
+    --r: 0px;
+  }
+
+  to {
+    --r: 200vmax;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .opening .print-fire {
+    clip-path: var(--rays-tall);
+  }
+
+  .opening .print {
+    margin-top: calc(-1 * var(--space-4));
+  }
+
+  .opening-plate {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@media (min-width: 48rem) {
+  .opening {
+    display: grid;
+    min-height: max(100svh, 44rem);
+  }
+
+  .opening > * {
+    grid-area: 1 / 1;
+  }
+
+  .opening-text {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-between;
+  }
+
+  /* The letters keep a strip of uncut black around them, as they would on a real block. */
+  .opening h1::before {
+    content: attr(data-text) / "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    -webkit-text-stroke: 0.16em var(--bg);
+    stroke-linejoin: miter;
+  }
+
+  .opening-plate {
+    position: relative;
+    z-index: 1;
+    box-sizing: content-box;
+    max-width: 27rem;
+    margin: 0 0 0 calc(-1 * var(--gutter));
+    padding: var(--space-3) var(--space-8) var(--space-4) var(--gutter);
+    background: var(--bg);
+    clip-path: var(--cut);
+  }
+
+  .opening .print,
+  .opening .print-plates,
+  .opening picture,
+  .opening img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .opening .print-plates,
+  .opening .print-dark {
+    position: absolute;
+    inset: 0;
+  }
+
+  .opening img {
+    object-fit: cover;
+    object-position: 72% 100%;
+  }
+
+  .opening figcaption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: var(--space-1) var(--space-2);
+    background: var(--bg);
+  }
+}
+
+/* 2. A spark */
+.story {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-12);
+}
+
+.story-text {
+  display: grid;
+  gap: var(--space-2);
+  align-content: center;
+  max-width: calc(var(--width-text) + 2 * var(--gutter));
+  padding-inline: var(--gutter);
+}
+
+.story h2 {
+  font-size: var(--size-h1);
+}
+
+@media (min-width: 64rem) {
+  .story {
+    grid-template-columns: 1fr 1fr;
+    padding-block: var(--space-16);
+  }
+}
+
+/* 3. The fire spreads */
+.work-head {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--gutter);
+}
+
+.work h2 {
+  font-size: var(--size-display);
+  line-height: var(--leading-display);
+}
+
+.work-head p {
+  font-size: var(--size-h3);
+  line-height: 1.25;
+}
+
+.chapter {
+  display: grid;
+  gap: var(--space-3) var(--space-4);
+  padding-bottom: var(--space-12);
+}
+
+.chapter > :not(.print) {
+  margin-inline: var(--gutter);
+}
+
+.chapter h3 {
+  font-size: var(--size-h1);
+}
+
+.chapter-text {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  max-width: var(--width-text);
+}
+
+.chapter-tagline {
+  font-size: var(--size-h3);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.chapter-gift {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  align-content: start;
+}
+
+.chapter-gift li {
+  font-family: var(--font-display);
+  font-size: var(--size-h2);
+  font-weight: var(--weight-display);
+  line-height: 1;
+  color: var(--accent);
+  text-wrap: balance;
+}
+
+.chapter-gift li + li {
+  margin-top: var(--space-1);
+}
+
+@media (min-width: 64rem) {
+  .chapter {
+    padding-bottom: var(--space-16);
+  }
+
+  .chapter-freedom,
+  .chapter-pastors {
+    grid-template-rows: 1fr auto auto;
+    align-items: end;
+  }
+
+  .chapter-freedom {
+    grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
+  }
+
+  .chapter-pastors {
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  }
+
+  .chapter-freedom .print {
+    grid-row: 1 / 4;
+    align-self: start;
+  }
+
+  .chapter-pastors .print {
+    grid-row: 1 / 3;
+    align-self: start;
+  }
+
+  .chapter-freedom > :not(.print) {
+    margin-left: 0;
+  }
+
+  .chapter-pastors .print {
+    grid-column: 2;
+  }
+
+  .chapter-pastors > :not(.print) {
+    grid-column: 1;
+    margin-right: 0;
+  }
+
+  .chapter-pastors .chapter-gift {
+    grid-column: 2;
+    margin: 0 var(--gutter) 0 0;
+  }
+
+  /* The name sits in the print's own night sky. */
+  .chapter-churches {
+    grid-template-columns: 1fr 1fr;
+    padding-bottom: var(--space-12);
+  }
+
+  .chapter-churches .print,
+  .chapter-churches h3 {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  .chapter-churches h3 {
+    z-index: 1;
+    align-self: start;
+    max-width: 5ch;
+    margin-top: var(--space-8);
+  }
+}
+
+/* 4. Where */
+.where {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--gutter) var(--space-12);
+}
+
+.where-head {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.where h2,
+.proof h2,
+.part h2 {
+  font-size: var(--size-h2);
+}
+
+.where-head p {
+  max-width: var(--width-text);
+}
+
+.where li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 var(--space-3);
+  align-items: end;
+  padding-block: var(--space-3);
+  border-top: var(--rule) solid var(--border);
+}
+
+.where li h3 {
+  font-size: var(--size-display);
+  line-height: var(--leading-display);
+  color: var(--accent);
+  transition: color var(--duration-scene) var(--ease-move);
+}
+
+.where li.is-dark h3 {
+  color: var(--text-muted);
+}
+
+.where-rank {
+  font-family: var(--font-display);
+  font-size: var(--size-h2);
+  font-weight: var(--weight-display);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.where li p:last-child {
+  grid-column: 1 / -1;
+  max-width: var(--width-text);
+  padding-top: var(--space-2);
+}
+
+@media (min-width: 64rem) {
+  .where-head {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+
+  .where li {
+    grid-template-columns: minmax(0, 1fr) 13rem 20rem;
+    padding-block: var(--space-3) var(--space-4);
+  }
+
+  .where li p:last-child {
+    grid-column: auto;
+    padding: 0;
+  }
+}
+
+/* 5 and 6. Solid orange */
+.proof,
+.part {
+  --focus: var(--on-accent);
+
+  background: var(--bg-warm);
+  color: var(--on-accent);
+}
+
+.proof {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-12) var(--gutter) var(--space-8);
+  clip-path: var(--cut);
+}
+
+.proof dl {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.proof dl div {
+  display: grid;
+  align-content: start;
+}
+
+.proof dd {
+  font-family: var(--font-display);
+  font-size: var(--size-display);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+}
+
+/* Below the number, and clear of the comma's tail. */
+.proof dt {
+  order: 1;
+  max-width: 16rem;
+  padding-top: var(--space-3);
+  line-height: 1.3;
+}
+
+.proof-note {
+  display: block;
+  max-width: 44rem;
+  font-size: var(--size-caption);
+}
+
+.proof-need {
+  max-width: 40rem;
+  font-size: var(--size-h3);
+  line-height: 1.3;
+}
+
+.proof-need .proof-note {
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 48rem) {
+  .proof dl {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
+
+  .proof dl div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .proof dl div:first-child dd {
+    font-size: calc(var(--size-display) * 2);
+  }
+
+  .proof dl div:first-child dt {
+    padding-top: var(--space-6);
+  }
+}
+
+.part {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: -1px;
+  padding: var(--space-8) var(--gutter) var(--space-12);
+}
+
+.part .button {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.part .button:hover {
+  background: var(--bg-raised);
+}
+
+.part .note {
+  color: inherit;
+}
+
+.part-give {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.part-give h3 {
+  font-size: calc(var(--size-display) * 1.8);
+  line-height: var(--leading-display);
+}
+
+.part-give p {
+  max-width: 24rem;
+  font-size: var(--size-h3);
+  line-height: 1.25;
+}
+
+.part-give .button {
+  min-height: 4rem;
+  padding-inline: var(--space-4);
+  font-size: var(--size-h3);
+}
+
+.part-more {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.part-more > div {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  align-content: start;
+  max-width: var(--width-text);
+}
+
+.part-more h3 {
+  font-size: var(--size-h1);
+}
+
+.part-more a {
+  padding-block: var(--space-1);
+  font-weight: 600;
+}
+
+@media (min-width: 64rem) {
+  .part {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-8);
+  }
+
+  .part h2 {
+    grid-column: 1 / -1;
+  }
+
+  .part-more {
+    grid-template-columns: 1fr 1fr;
+    align-content: end;
+  }
+
+  .part .newsletter {
+    grid-column: 2;
+  }
+}
