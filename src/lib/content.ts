@@ -40,8 +40,12 @@ export const countries = (await getCollection("countries", ({ data }) => data.en
 export const countryName = (id: string) =>
   countries.find((country) => country.id === id)?.data.name ?? id;
 export const countryNames = list(countries.map(({ data }) => data.name));
-export const ministryName = (id: string) =>
-  ministries.find((ministry) => ministry.id === id)?.data.name ?? id;
+export function ministry(id: string) {
+  const found = ministries.find((item) => item.id === id);
+  if (!found) throw new Error(`There is no ministry called ${id}`);
+  return found;
+}
+export const ministryName = (id: string) => ministry(id).data.name;
 
 /** One line per price, such as "$100 a month in Pakistan". A gift with no set price has none. */
 export function prices({ data }: CollectionEntry<"ministries">): string[] {

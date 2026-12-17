@@ -1,0 +1,66 @@
+---
+/** The second half of every ministry page: numbers, the gift, questions, stories and one next step. */
+import type { CollectionEntry } from "astro:content";
+import Faq from "./Faq.astro";
+import Gift from "./Gift.astro";
+import Next from "./Next.astro";
+import Stats from "./Stats.astro";
+import Stories from "./Stories.astro";
+import { stories } from "../lib/content.ts";
+
+interface Props {
+  ministry: CollectionEntry<"ministries">;
+  /** The heading over the numbers. */
+  numbers: string;
+  next?: "pray" | "go";
+}
+
+const { ministry, numbers, next = "pray" } = Astro.props;
+const { name, statIds, faq } = ministry.data;
+const related = stories.filter(({ data }) => data.ministry === ministry.id);
+---
+
+<section class="section numbers">
+  <h2>{numbers}</h2>
+  <Stats ids={statIds} />
+</section>
+
+<Gift ministry={ministry}><slot name="gift" /></Gift>
+
+<section class="section split">
+  <h2>Questions people ask</h2>
+  <div class="answers">
+    <Faq items={faq} />
+    <p class="note">Names marked * have been changed for security reasons.</p>
+  </div>
+</section>
+
+{
+  related.length > 0 && (
+    <section class="section split">
+      <h2>Stories</h2>
+      <Stories stories={related} />
+    </section>
+  )
+}
+
+<Next
+  step={next}
+  text={next === "pray" ? `See what to pray for this week, for ${name} and every country we serve.` : undefined}
+/>
+
+<style>
+  .numbers {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .numbers h2 {
+    font-size: var(--size-h2);
+  }
+
+  .answers {
+    display: grid;
+    gap: var(--space-3);
+  }
+</style>

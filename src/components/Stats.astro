@@ -7,12 +7,14 @@ interface Props {
 }
 
 const stats = await Promise.all(Astro.props.ids.map(getStat));
+/** The longest number after the first sets the size for that whole row. */
+const longest = Math.max(...stats.slice(1).map(({ number }) => number.length), 1);
 ---
 
 <dl class="stats" style={{ "--columns": Math.max(stats.length - 1, 1) }}>
   {
-    stats.map(({ number, value, label, source, sourceUrl, asOf }) => (
-      <div>
+    stats.map(({ number, value, label, source, sourceUrl, asOf }, i) => (
+      <div style={{ "--characters": i ? longest : number.length }}>
         <dt>{label}</dt>
         <dd class="number" data-value={value}>
           {number}
@@ -72,11 +74,15 @@ const stats = await Promise.all(Astro.props.ids.map(getStat));
   .stats div {
     display: grid;
     align-content: start;
+    container-type: inline-size;
   }
 
+  /* As big as it can be without running out of its column. */
   .number {
+    --fits: calc(100cqi / var(--characters) / 0.46);
+
     font-family: var(--font-display);
-    font-size: var(--size-h1);
+    font-size: min(var(--size-h1), var(--fits));
     font-weight: var(--weight-display);
     letter-spacing: var(--tracking-display);
     line-height: var(--leading-display);
@@ -103,7 +109,7 @@ const stats = await Promise.all(Astro.props.ids.map(getStat));
   }
 
   div:first-child .number {
-    font-size: calc(var(--size-display) * 1.15);
+    font-size: min(calc(var(--size-display) * 1.15), var(--fits));
   }
 
   @media (min-width: 48rem) {
@@ -116,7 +122,7 @@ const stats = await Promise.all(Astro.props.ids.map(getStat));
     }
 
     div:first-child .number {
-      font-size: calc(var(--size-display) * 1.8);
+      font-size: min(calc(var(--size-display) * 1.8), var(--fits));
     }
 
     div:first-child dt {

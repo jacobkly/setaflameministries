@@ -183,6 +183,7 @@ main {
 /* A fact nobody has given us yet. It stays visible until someone fills it in. */
 .todo {
   display: block;
+  align-self: start;
   width: fit-content;
   max-width: var(--width-text);
   padding: var(--space-1) var(--space-2);
@@ -258,4 +259,23 @@ main {
 .fire .button:hover {
   background: var(--text);
   color: var(--on-accent);
+}
+
+/* A heading with the rest of its section beside it. On wide screens the heading stays in view. */
+.split {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-8);
+  }
+
+  .split > h2 {
+    position: sticky;
+    top: calc(var(--header) + var(--space-4));
+    align-self: start;
+  }
 }

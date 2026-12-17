@@ -1,0 +1,57 @@
+---
+import MinistryEnd from "../../components/MinistryEnd.astro";
+import Print from "../../components/Print.astro";
+import Stages from "../../components/Stages.astro";
+import Wall from "../../components/Wall.astro";
+import Base from "../../layouts/Base.astro";
+import { ministry } from "../../lib/content.ts";
+import { cutTop } from "../../lib/cuts.ts";
+
+const freedom = ministry("freedom");
+const { name, tagline, chapters, stages } = freedom.data;
+---
+
+<Base title={name} description={tagline} share="wall-open-wide">
+  <Wall title={name} lede={tagline} chapters={chapters!} />
+
+  <section class="why" style={{ "--cut": cutTop(31) }}>
+    <p class="display">{freedom.body}</p>
+    <Print id="kiln" sizes="(min-width: 64rem) 58vw, 100vw" />
+  </section>
+
+  <section class="section split">
+    <h2>How a family is freed</h2>
+    <Stages stages={stages} />
+  </section>
+
+  <MinistryEnd ministry={freedom} numbers="What we know so far" />
+</Base>
+
+<style>
+  /* Slides up over the wall, which is still standing behind it. */
+  .why {
+    position: relative;
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-16) var(--space-12);
+    background: var(--bg);
+    clip-path: var(--cut);
+  }
+
+  .display {
+    padding-inline: var(--gutter);
+    font-size: var(--size-h2);
+    line-height: 1.02;
+  }
+
+  @media (min-width: 64rem) {
+    .why {
+      grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+      align-items: center;
+    }
+
+    .display {
+      padding-right: 0;
+    }
+  }
+</style>

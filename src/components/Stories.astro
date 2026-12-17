@@ -1,0 +1,70 @@
+---
+/** A list of stories, one row each. */
+import type { CollectionEntry } from "astro:content";
+import { countryName, ministryName } from "../lib/content.ts";
+
+interface Props {
+  stories: CollectionEntry<"stories">[];
+}
+---
+
+<ul class="stories">
+  {
+    Astro.props.stories.map(({ id, data }) => (
+      <li data-ministry={data.ministry} data-country={data.country}>
+        <h3>
+          <a href={`/stories/${id}`}>{data.title}</a>
+        </h3>
+        <p>
+          {ministryName(data.ministry)}, {countryName(data.country)}
+          {data.placeholder && <span class="note">Placeholder, not a real story</span>}
+          {data.contentNote && <span class="note">Describes abuse</span>}
+        </p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  li {
+    position: relative;
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-3);
+    border-top: var(--rule) solid var(--border);
+  }
+
+  li[hidden] {
+    display: none;
+  }
+
+  h3 {
+    font-size: var(--size-h2);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  /* The whole row opens the story. */
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  li:hover h3 {
+    color: var(--accent);
+  }
+
+  .note {
+    display: block;
+  }
+
+  @media (min-width: 64rem) {
+    li {
+      grid-template-columns: minmax(0, 1fr) 18rem;
+      align-items: end;
+    }
+  }
+</style>

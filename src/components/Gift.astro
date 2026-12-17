@@ -1,0 +1,84 @@
+---
+/** What one gift does, on solid orange: the price as big as it gets, then the button. */
+import type { CollectionEntry } from "astro:content";
+import Give from "./Give.astro";
+import { prices } from "../lib/content.ts";
+import { cutTop } from "../lib/cuts.ts";
+
+interface Props {
+  ministry: CollectionEntry<"ministries">;
+}
+
+const { ministry } = Astro.props;
+const { givingUnit, zeffyFormUrl } = ministry.data;
+/** "$100 a month in Pakistan" becomes a big "$100" and a small "a month in Pakistan". */
+const lines = prices(ministry).map((price) => {
+  const [amount, rest] = price.split(" a month");
+  return { amount, rest: rest === undefined ? undefined : `a month${rest}` };
+});
+---
+
+<section class="fire gift" style={{ "--cut": cutTop(23) }}>
+  <h2>{givingUnit.label}</h2>
+  {
+    lines.length ? (
+      <ul class:list={{ many: lines.length > 1 }}>
+        {lines.map(({ amount, rest }) => (
+          <li>
+            <span class="display">{amount}</span>
+            {rest && <span>{rest}</span>}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="display any">Any amount</p>
+    )
+  }
+  <slot />
+  <Give form={zeffyFormUrl} label={givingUnit.label} />
+</section>
+
+<style>
+  .gift {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+    padding: var(--space-12) var(--gutter) var(--space-8);
+  }
+
+  h2 {
+    font-size: var(--size-h2);
+  }
+
+  .display {
+    display: block;
+    font-size: min(calc(var(--size-display) * 1.3), 17vw);
+    line-height: 0.9;
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-4) var(--space-12);
+  }
+
+  li span:last-child:not(:first-child) {
+    display: block;
+    max-width: 18rem;
+    padding-top: var(--space-2);
+    font-size: var(--size-h3);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .gift :global(.button) {
+    min-height: 4rem;
+    padding-inline: var(--space-4);
+    font-size: var(--size-h3);
+  }
+
+  @media (min-width: 64rem) {
+    .many {
+      grid-auto-flow: column;
+    }
+  }
+</style>

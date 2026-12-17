@@ -1,0 +1,269 @@
+---
+/**
+ * The problem, told over time. A wall rises behind the chapters course by course, and breaks open on
+ * the last one. Without motion the open wall stays at the top, and the chapters follow in a row.
+ */
+import Plate from "./Plate.astro";
+import { art } from "../lib/art.ts";
+import { cutRight, rays } from "../lib/cuts.ts";
+
+interface Props {
+  title: string;
+  lede: string;
+  chapters: { title: string; body: string }[];
+}
+
+const { title, lede, chapters } = Astro.props;
+const { light, caption } = await art("wall-open-wide");
+const { light: tallLight } = await art("wall-open-tall");
+const place = ([x, y]: [number, number]) => `${x}% ${y}%`;
+const style = {
+  "--light": place(light),
+  "--light-tall": place(tallLight),
+  "--rays": rays(...light),
+  "--rays-tall": rays(...tallLight),
+};
+const sizes = "(min-width: 48rem) max(100vw, 178vh), 100vw";
+---
+
+<section class="wall">
+  <div class="stage" style={style}>
+    <Plate class="closed" id="wall-wide" tall="wall-tall" sizes={sizes} silent />
+    <Plate class="broken" id="wall-open-wide" tall="wall-open-tall" sizes={sizes} />
+    <p class="note">{caption}</p>
+  </div>
+  <div class="track">
+    <div class="title">
+      <h1 data-text={title}>{title}</h1>
+      <p class="lede">{lede}</p>
+    </div>
+    {
+      chapters.map((chapter, i) => (
+        <div class="chapter">
+          <div class="plate" style={{ "--cut": cutRight(20 + i) }}>
+            <h2>{chapter.title}</h2>
+            <p>{chapter.body}</p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  import { gsap, startMotion } from "../lib/motion.ts";
+
+  startMotion(() => {
+    const stage = document.querySelector<HTMLElement>(".wall .stage")!;
+    const chapters = document.querySelectorAll(".wall .chapter");
+    const last = chapters[chapters.length - 1];
+    const reach = Math.hypot(stage.clientWidth, stage.clientHeight) / 0.6;
+    gsap.fromTo(
+      stage,
+      { "--built": 0 },
+      {
+        "--built": 1,
+        ease: "steps(22)",
+        scrollTrigger: {
+          trigger: chapters[0],
+          start: "top 85%",
+          endTrigger: last,
+          end: "top 110%",
+          scrub: true,
+        },
+      },
+    );
+    gsap.fromTo(
+      stage,
+      { "--r": "0px" },
+      {
+        "--r": `${reach}px`,
+        ease: "steps(12)",
+        scrollTrigger: { trigger: last, start: "top 45%", end: "top -5%", scrub: true },
+      },
+    );
+  });
+</script>
+
+<style>
+  .wall {
+    position: relative;
+  }
+
+  /* Stays put while the chapters pass over it. */
+  .stage {
+    --built: 1;
+
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    margin-bottom: -100svh;
+    overflow: hidden;
+  }
+
+  .stage :global(picture) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .stage :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--light-tall);
+  }
+
+  .stage :global(.closed) {
+    clip-path: inset(calc(100% * (1 - var(--built))) 0 0 0);
+  }
+
+  .stage :global(.broken) {
+    background: var(--bg);
+    clip-path: var(--rays-tall);
+  }
+
+  .stage .note {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: var(--space-1) var(--space-2);
+    background: var(--bg);
+  }
+
+  .track {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .title {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    min-height: calc(100svh - var(--header));
+    padding: var(--space-8) var(--gutter);
+  }
+
+  h1 {
+    position: relative;
+    max-width: 8ch;
+    font-size: min(calc(var(--size-display) * 1.25), 30svh, 20vw);
+    line-height: 0.84;
+  }
+
+  /* The same strip of uncut black around the letters as in Opening.astro. */
+  h1::before {
+    content: attr(data-text) / "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    -webkit-text-stroke: 0.16em var(--bg);
+  }
+
+  .lede {
+    justify-self: start;
+    max-width: 24rem;
+    margin-left: calc(-1 * var(--gutter));
+    padding: var(--space-2) var(--space-3) var(--space-2) var(--gutter);
+    background: var(--bg);
+  }
+
+  .chapter {
+    display: grid;
+    align-content: start;
+    min-height: 100svh;
+  }
+
+  .chapter:last-child {
+    min-height: 150svh;
+  }
+
+  .plate {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--gutter) var(--space-6);
+    background: var(--bg);
+  }
+
+  .plate p {
+    max-width: 28rem;
+    font-size: var(--size-h3);
+    line-height: 1.3;
+  }
+
+  h2 {
+    font-size: calc(var(--size-h1) * 1.1);
+  }
+
+  @media (min-width: 48rem) {
+    .stage :global(img) {
+      object-position: var(--light);
+    }
+
+    .stage :global(.broken) {
+      clip-path: var(--rays);
+    }
+
+    .chapter {
+      align-content: center;
+    }
+
+    .chapter:last-child {
+      align-content: start;
+      padding-top: 24svh;
+    }
+
+    .plate {
+      justify-self: start;
+      box-sizing: content-box;
+      width: min(27rem, 40vw);
+      padding: var(--space-6) var(--space-8) var(--space-6) var(--gutter);
+      clip-path: var(--cut);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage {
+      position: relative;
+    }
+
+    .track {
+      display: grid;
+      grid-template-columns: repeat(var(--columns, 1), minmax(0, 1fr));
+    }
+
+    .title {
+      grid-column: 1 / -1;
+      min-height: 100svh;
+    }
+
+    .chapter,
+    .chapter:last-child {
+      align-content: start;
+      min-height: 0;
+      padding-top: var(--space-6);
+    }
+
+    .plate {
+      box-sizing: border-box;
+      width: auto;
+      padding: 0 var(--space-2) 0 var(--gutter);
+      clip-path: none;
+    }
+
+    h2 {
+      font-size: var(--size-h2);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .track {
+      --columns: 2;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .track {
+      --columns: 4;
+    }
+  }
+</style>

@@ -83,7 +83,7 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
   </section>
 
   <section class="section where">
-    <div class="split">
+    <div class="where-head">
       <h2>Where we serve</h2>
       <p>
         All four countries are on the 2026 World Watch List, which ranks the 50 places where it is
@@ -219,12 +219,12 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
     gap: var(--space-6);
   }
 
-  .split {
+  .where-head {
     display: grid;
     gap: var(--space-2);
   }
 
-  .split p {
+  .where-head p {
     max-width: var(--width-text);
   }
 
@@ -360,7 +360,7 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
       grid-template-columns: 1fr 1fr;
     }
 
-    .split {
+    .where-head {
       grid-template-columns: 1fr 1fr;
       align-items: end;
     }
