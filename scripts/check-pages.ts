@@ -23,7 +23,8 @@ const BROWSERS = 4;
 
 interface Options {
   width: number;
-  reduced?: boolean;
+  /** As if the visitor had turned the animations off in the footer. */
+  still?: boolean;
   scripts?: boolean;
 }
 
@@ -42,7 +43,7 @@ const server = await serve("dist");
 type Problems = Record<string, string[]>;
 
 /** Opens a page and collects everything the browser complains about on the way. */
-async function visit(chrome: Chrome, route: string, { width, reduced = false, scripts = true }: Options) {
+async function visit(chrome: Chrome, route: string, { width, still = false, scripts = true }: Options) {
   const page = await chrome.newPage();
   const errors: string[] = [];
   const loaded: { url: string; type: string }[] = [];
@@ -58,8 +59,8 @@ async function visit(chrome: Chrome, route: string, { width, reduced = false, sc
   await page.size(width, HEIGHTS[width]!);
   await page.send("Emulation.setFocusEmulationEnabled", { enabled: true });
   await page.send("Emulation.setScriptExecutionDisabled", { value: !scripts });
-  await page.send("Emulation.setEmulatedMedia", {
-    features: [{ name: "prefers-reduced-motion", value: reduced ? "reduce" : "no-preference" }],
+  await page.send("Page.addScriptToEvaluateOnNewDocument", {
+    source: `localStorage.motion = "${still ? "off" : "on"}"`,
   });
   await page.open(server.url + route);
   await page.evaluate("document.fonts.ready.then(() => true)");
@@ -71,7 +72,7 @@ type Chrome = Awaited<ReturnType<typeof launch>>;
 async function checkLayout(chrome: Chrome, route: string) {
   const problems: string[] = [];
   for (const width of Object.keys(HEIGHTS).map(Number)) {
-    const { page, errors } = await visit(chrome, route, { width, reduced: true });
+    const { page, errors } = await visit(chrome, route, { width, still: true });
     const overflow = await page.evaluate<number>(
       "document.documentElement.scrollWidth - document.documentElement.clientWidth",
     );
@@ -88,9 +89,16 @@ async function checkLayout(chrome: Chrome, route: string) {
       "main :is(h1, h2, h3, p, dt, dd, button, .button):not(.hidden-label)")]
       .filter((item) => {
         if (!item.checkVisibility() || getComputedStyle(item).display.startsWith("inline")) return false;
-        const words = document.createRange();
-        words.selectNodeContents(item);
-        return words.getBoundingClientRect().right > item.getBoundingClientRect().right + 1;
+        // Words only screen readers hear sit outside on purpose.
+        const texts = document.createTreeWalker(item, NodeFilter.SHOW_TEXT);
+        let right = -Infinity;
+        while (texts.nextNode()) {
+          if (texts.currentNode.parentElement.closest(".hidden-label")) continue;
+          const words = document.createRange();
+          words.selectNodeContents(texts.currentNode);
+          right = Math.max(right, words.getBoundingClientRect().right);
+        }
+        return right > item.getBoundingClientRect().right + 1;
       })
       .map((item) => item.textContent.trim().slice(0, 60))`);
     problems.push(...wide.map((text) => `${width} px: a word is wider than its column: ${text}`));
@@ -102,7 +110,7 @@ async function checkLayout(chrome: Chrome, route: string) {
 
 /** A title, a description, one h1, one way on, and links that lead somewhere. */
 async function checkBasics(chrome: Chrome, route: string) {
-  const { page } = await visit(chrome, route, { width: 1440, reduced: true });
+  const { page } = await visit(chrome, route, { width: 1440, still: true });
   const facts = await page.evaluate<Record<"title" | "description" | "image", string> & { h1: number }>(`({
     title: document.title,
     description: document.querySelector('meta[name="description"]')?.content ?? "",
@@ -176,7 +184,7 @@ async function checkWeight(chrome: Chrome, route: string) {
 async function checkAxe(chrome: Chrome, route: string) {
   const problems: string[] = [];
   for (const width of [375, 1440]) {
-    const { page } = await visit(chrome, route, { width, reduced: true });
+    const { page } = await visit(chrome, route, { width, still: true });
     await page.evaluate(`${axe}; true`);
     problems.push(
       ...(await page.evaluate<string[]>(`axe.run().then(({ violations }) =>
@@ -188,11 +196,11 @@ async function checkAxe(chrome: Chrome, route: string) {
   return problems;
 }
 
-/** The page has to be whole without JavaScript or motion. With reduced motion it also holds still. */
+/** The page has to be whole without JavaScript or motion. With the animations off it also holds still. */
 async function checkStill(chrome: Chrome, route: string) {
   const states: Record<string, Options> = {
-    "reduced motion": { width: 1440, reduced: true },
-    "reduced motion, phone": { width: 375, reduced: true },
+    "animations off": { width: 1440, still: true },
+    "animations off, phone": { width: 375, still: true },
     "no JavaScript": { width: 1440, scripts: false },
     "no JavaScript, phone": { width: 375, scripts: false },
   };
@@ -208,7 +216,7 @@ async function checkStill(chrome: Chrome, route: string) {
           width * height === 0;
       })
       .map((item) => item.outerHTML.slice(0, 90))`);
-    const moving = !options.reduced ? [] : await page.evaluate<string[]>(`
+    const moving = !options.still ? [] : await page.evaluate<string[]>(`
       document.getAnimations().filter((item) => item.playState === "running").map(String)`);
     problems.push(
       ...hidden.map((item) => `${name}: hidden: ${item}`),
@@ -343,7 +351,7 @@ async function click(page: Page, selector: string) {
 async function checkChoices(chrome: Chrome, route: string) {
   const problems: string[] = [];
   for (const width of [375, 1440]) {
-    const { page } = await visit(chrome, route, { width, reduced: true });
+    const { page } = await visit(chrome, route, { width, still: true });
     const lists = await page.evaluate<string[][]>(`[...document.querySelectorAll(".choice")].map((choice, i) => {
       choice.id = "choice-" + i;
       return [...choice.querySelectorAll("label")].map((item) => item.textContent.trim());
@@ -384,7 +392,7 @@ async function checkHeader(chrome: Chrome, route: string) {
 
 async function shoot(chrome: Chrome, route: string) {
   for (const width of [375, 1440]) {
-    const { page } = await visit(chrome, route, { width, reduced: true });
+    const { page } = await visit(chrome, route, { width, still: true });
     await page.evaluate(`document.querySelectorAll("img").forEach((i) => (i.loading = "eager"))`);
     await page.evaluate(`Promise.all([...document.images].map((i) => i.decode().catch(() => {}))).then(() => true)`);
     const height = await page.evaluate<number>("document.documentElement.scrollHeight");
