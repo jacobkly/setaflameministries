@@ -1,0 +1,140 @@
+---
+/**
+ * A two-ink block print. The lower plate shows the white ink only, the upper one shows both, cut to
+ * rays around the light in the picture. Growing --r prints the orange. Without motion both are whole.
+ */
+import Plate from "./Plate.astro";
+import { art } from "../lib/art.ts";
+import { rays } from "../lib/cuts.ts";
+
+interface Props {
+  id: string;
+  /** A taller version of the same scene for phones. */
+  tall?: string;
+  sizes: string;
+  /** Prints on load instead of on scroll. For the print at the top of a page. */
+  first?: boolean;
+  /** Fills its container and crops around the light. On phones it keeps its own shape. */
+  fill?: boolean;
+}
+
+const { id, tall, sizes, first = false, fill = false } = Astro.props;
+const { light, caption } = await art(id);
+const tallLight = tall ? (await art(tall)).light : light;
+const style = {
+  "--light": light.map((part) => `${part}%`).join(" "),
+  "--light-tall": tallLight.map((part) => `${part}%`).join(" "),
+  "--rays": rays(...light),
+  "--rays-tall": rays(...tallLight),
+};
+---
+
+<figure class:list={["print", { fill, tall }]} data-print={first ? "first" : "scroll"}>
+  <div class="plates" style={style}>
+    <Plate class="dark" id={id} tall={tall} sizes={sizes} first={first} silent />
+    <Plate class="both" id={id} tall={tall} sizes={sizes} first={first} />
+  </div>
+  <figcaption class="note">{caption}</figcaption>
+</figure>
+
+<script>
+  import { gsap, startMotion } from "../lib/motion.ts";
+
+  // The orange ink spreads from the light in each picture as it comes into view.
+  startMotion(() => {
+    for (const plates of document.querySelectorAll<HTMLElement>('[data-print="scroll"] .plates')) {
+      const reach = Math.hypot(plates.clientWidth, plates.clientHeight) / 0.6;
+      gsap.fromTo(
+        plates,
+        { "--r": "0px" },
+        {
+          "--r": `${reach}px`,
+          ease: "steps(12)",
+          scrollTrigger: { trigger: plates, start: "top 62%", end: "center 42%", scrub: true },
+        },
+      );
+    }
+  });
+</script>
+
+<style>
+  .print,
+  .plates {
+    position: relative;
+  }
+
+  .plates :global(picture) {
+    display: block;
+  }
+
+  .plates :global(img) {
+    width: 100%;
+    object-fit: cover;
+    object-position: var(--light);
+  }
+
+  .plates :global(.dark) {
+    filter: url("#white-ink");
+  }
+
+  .plates :global(.both) {
+    position: absolute;
+    inset: 0;
+    clip-path: var(--rays);
+  }
+
+  figcaption {
+    padding: var(--space-1) var(--gutter);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-print="first"] .plates {
+      animation: spread 1500ms steps(11, end) 500ms backwards;
+    }
+  }
+
+  @keyframes spread {
+    from {
+      --r: 0px;
+    }
+
+    to {
+      --r: 200vmax;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .plates :global(img) {
+      object-position: var(--light-tall);
+    }
+
+    .plates :global(.both) {
+      clip-path: var(--rays-tall);
+    }
+
+    .fill:not(.tall) :global(img) {
+      aspect-ratio: 1;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .fill,
+    .fill .plates {
+      position: absolute;
+      inset: 0;
+    }
+
+    .fill :global(:is(picture, img)) {
+      width: 100%;
+      height: 100%;
+    }
+
+    .fill figcaption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      padding: var(--space-1) var(--space-2);
+      background: var(--bg);
+    }
+  }
+</style>

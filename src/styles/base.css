@@ -1,0 +1,261 @@
+/* Shared by every page. Anything used by one component or page sits in that file. */
+@property --r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 6000px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--header) + var(--space-3));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: var(--size-body);
+  line-height: var(--leading-body);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+.display {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-heading);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--size-display);
+  line-height: var(--leading-display);
+}
+
+h2 {
+  font-size: var(--size-h1);
+}
+
+h3 {
+  font-size: var(--size-h3);
+}
+
+h4 {
+  font-size: var(--size-h4);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+button,
+input,
+select {
+  border-radius: var(--radius);
+  color: inherit;
+  font: inherit;
+}
+
+button,
+summary {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+main {
+  display: block;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--text);
+  color: var(--on-accent);
+  transform: translateY(-100%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.hidden-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Text */
+.lede {
+  max-width: var(--width-text);
+  font-size: var(--size-h3);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.prose {
+  display: grid;
+  gap: var(--space-2);
+  max-width: var(--width-text);
+}
+
+.prose blockquote {
+  margin-block: var(--space-2);
+  padding-left: var(--space-3);
+  border-left: var(--space-1) solid var(--accent);
+  font-size: var(--size-h3);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.note {
+  color: var(--text-muted);
+  font-size: var(--size-caption);
+}
+
+.more {
+  display: inline-block;
+  padding-block: var(--space-1);
+  font-weight: 600;
+}
+
+/* A fact nobody has given us yet. It stays visible until someone fills it in. */
+.todo {
+  display: block;
+  width: fit-content;
+  max-width: var(--width-text);
+  padding: var(--space-1) var(--space-2);
+  border: var(--rule) dashed currentcolor;
+  color: var(--text-muted);
+  font-size: var(--size-caption);
+  line-height: 1.4;
+}
+
+.todo::before {
+  content: "Still to add: ";
+  font-weight: 700;
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-display);
+  font-size: var(--size-h4);
+  font-weight: var(--weight-display);
+  letter-spacing: 0;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color var(--duration-quick) var(--ease-move);
+}
+
+.button:hover {
+  background: var(--text);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+/* Layout */
+.section {
+  padding: var(--space-8) var(--gutter);
+}
+
+@media (min-width: 64rem) {
+  .section {
+    padding-block: var(--space-12);
+  }
+}
+
+/* Solid orange ink with a cut top edge. Set --cut to a shape from cuts.ts. */
+.fire {
+  --focus: var(--on-warm);
+
+  position: relative;
+  background: var(--bg-warm);
+  color: var(--on-warm);
+  clip-path: var(--cut);
+}
+
+.fire :is(.note, .todo) {
+  color: inherit;
+}
+
+.fire .button {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.fire .button:hover {
+  background: var(--text);
+  color: var(--on-accent);
+}

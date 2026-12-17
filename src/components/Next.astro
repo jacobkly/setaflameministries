@@ -1,0 +1,64 @@
+---
+/** The last thing on a page: one step to take next. */
+import { countryNames } from "../lib/content.ts";
+import { cutTop } from "../lib/cuts.ts";
+
+interface Props {
+  step: "give" | "pray" | "go";
+  /** A line of its own for this page. */
+  text?: string;
+}
+
+const LINES = {
+  give: "Free a family, stand with a pastor or help build a church.",
+  pray: `Pray for ${countryNames}, and for the pastors who live there.`,
+  go: "Join a trip, volunteer or host a fundraiser.",
+};
+const { step, text = LINES[step] } = Astro.props;
+---
+
+<a class="next fire" href={`/${step}`} style={{ "--cut": cutTop(11) }}>
+  <span class="display">{step}</span>
+  <span class="line">{text}</span>
+</a>
+
+<style>
+  .next {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+    padding: var(--space-12) var(--gutter) var(--space-6);
+    text-decoration: none;
+    transition: background-color var(--duration-quick) var(--ease-move);
+  }
+
+  .next:hover {
+    background: var(--text);
+  }
+
+  .next:focus-visible {
+    outline-offset: calc(-1 * var(--space-2));
+    outline-width: 6px;
+  }
+
+  .display {
+    font-size: calc(var(--size-display) * 2);
+    line-height: 0.8;
+    text-transform: capitalize;
+  }
+
+  .line {
+    max-width: 24rem;
+    font-size: var(--size-h3);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  @media (min-width: 64rem) {
+    .next {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: end;
+      gap: var(--space-6);
+    }
+  }
+</style>

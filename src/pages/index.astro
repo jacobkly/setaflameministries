@@ -1,14 +1,386 @@
 ---
+/** Home: it starts dark, one lamp is lit, and by the end the whole page is orange. */
+import Countries from "../components/Countries.astro";
+import Give from "../components/Give.astro";
+import Newsletter from "../components/Newsletter.astro";
+import Opening from "../components/Opening.astro";
+import Print from "../components/Print.astro";
+import Stats from "../components/Stats.astro";
 import Base from "../layouts/Base.astro";
+import { countryNames, ministries, prices, stories } from "../lib/content.ts";
+import { cutTop } from "../lib/cuts.ts";
+
+const lede = `We free families held by debt, stand with local pastors and build churches. We work in ${countryNames}.`;
+const story = stories[0];
+const flagships = ministries.filter(({ data }) => data.flagship);
+const others = ministries.filter(({ data }) => !data.flagship);
+/** How wide each chapter's print is on a large screen. */
+const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churches: "100vw" };
 ---
 
-<Base
-  title="Set Aflame Ministries"
-  description="The new Set Aflame Ministries website is being built."
->
-  <main id="main">
-    <h1>Set Aflame Ministries</h1>
-    <p>The new website is being built.</p>
-    <p><a href="https://www.setaflameministries.org/">Visit the current website</a></p>
-  </main>
+<Base description={lede} newsletter={false}>
+  <Opening title="Setting a flame in the darkest of places" print="night-wide" tall="night-tall" measure={9}>
+    <p>{lede}</p>
+    <a class="more" href="#work">See what a gift does</a>
+  </Opening>
+
+  <section class="story">
+    <Print id="flame" sizes="(min-width: 64rem) 50vw, 100vw" />
+    <div class="story-text">
+      {
+        story.data.placeholder && (
+          <p class="note">Placeholder story. A real one goes here once there is consent to share it.</p>
+        )
+      }
+      <h2>{story.data.title}</h2>
+      <p>{story.body!.trim().split("\n\n")[0]}</p>
+      <a class="more" href={`/stories/${story.id}`}>Read the story</a>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="section head">
+      <h2 class="big">The fire spreads</h2>
+      <p class="lede">Every gift does one clear thing.</p>
+    </div>
+    {
+      flagships.map((ministry) => (
+        <article class:list={["chapter", ministry.id]}>
+          <Print id={ministry.data.printId} sizes={`(min-width: 64rem) ${WIDTHS[ministry.id]}, 100vw`} />
+          <h3>
+            <a href={`/work/${ministry.id}`}>{ministry.data.name}</a>
+          </h3>
+          <div class="text">
+            <p class="lede">{ministry.data.tagline}</p>
+            <p>{ministry.body!.trim().split("\n\n")[0]}</p>
+            <a class="more" href={`/work/${ministry.id}`}>
+              How it works<span class="hidden-label">: {ministry.data.name}</span>
+            </a>
+          </div>
+          <div class="gift">
+            <ul>
+              {prices(ministry).map((price) => (
+                <li>{price}</li>
+              ))}
+            </ul>
+            <Give form={ministry.data.zeffyFormUrl} label={ministry.data.givingUnit.label} />
+          </div>
+        </article>
+      ))
+    }
+    <ul class="others">
+      {
+        others.map(({ id, data }) => (
+          <li>
+            <h3>
+              <a href={`/work/${id}`}>{data.name}</a>
+            </h3>
+            <p>{data.tagline}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section where">
+    <div class="split">
+      <h2>Where we serve</h2>
+      <p>
+        All four countries are on the 2026 World Watch List, which ranks the 50 places where it is
+        hardest to follow Jesus.
+      </p>
+    </div>
+    <Countries />
+    <p class="note">Source: Open Doors, World Watch List 2026.</p>
+  </section>
+
+  <div class="fire" style={{ "--cut": cutTop(7) }}>
+    <section class="proof">
+      <h2>What has happened so far</h2>
+      <Stats ids={["people-reached", "salvations", "freed-from-slavery", "church-plants"]} />
+      <a class="more" href="/about/accountability">How we look after gifts</a>
+    </section>
+
+    <section class="part">
+      <h2>Your part</h2>
+      <div class="give">
+        <h3><a href="/give">Give</a></h3>
+        <p class="lede">Free a family, stand with a pastor or help build a church.</p>
+        <a class="button" href="/give">Give now</a>
+      </div>
+      <div class="ways">
+        <div>
+          <h3><a href="/pray">Pray</a></h3>
+          <p>Pray for {countryNames}, and for the pastors who live there.</p>
+        </div>
+        <div>
+          <h3><a href="/go">Go</a></h3>
+          <p>Join a trip, volunteer or host a fundraiser.</p>
+        </div>
+      </div>
+      <Newsletter />
+    </section>
+  </div>
 </Base>
+
+<style>
+  .big {
+    font-size: var(--size-display);
+    line-height: var(--leading-display);
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  h3 a:hover {
+    color: var(--accent-glow);
+  }
+
+  /* A spark */
+  .story {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-12);
+  }
+
+  .story-text {
+    display: grid;
+    gap: var(--space-2);
+    align-content: center;
+    justify-items: start;
+    max-width: calc(var(--width-text) + 2 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+
+  /* The fire spreads */
+  .head {
+    display: grid;
+    gap: var(--space-3);
+    padding-bottom: var(--space-8);
+  }
+
+  .chapter {
+    display: grid;
+    gap: var(--space-3) var(--space-4);
+    padding-bottom: var(--space-12);
+  }
+
+  .chapter > :global(:not(.print)) {
+    margin-inline: var(--gutter);
+  }
+
+  .chapter h3 {
+    font-size: var(--size-h1);
+  }
+
+  .text {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    justify-items: start;
+    max-width: var(--width-text);
+  }
+
+  .gift {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    align-content: start;
+  }
+
+  .gift li {
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: var(--size-h2);
+    font-weight: var(--weight-display);
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  .gift li + li {
+    margin-top: var(--space-1);
+  }
+
+  .others {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--gutter) var(--space-8);
+  }
+
+  .others h3 {
+    margin-bottom: var(--space-1);
+    font-size: var(--size-h2);
+  }
+
+  /* Where */
+  .where {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .split {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .split p {
+    max-width: var(--width-text);
+  }
+
+  /* Solid orange */
+  .proof {
+    display: grid;
+    gap: var(--space-6);
+    justify-items: start;
+    padding: var(--space-12) var(--gutter) var(--space-8);
+  }
+
+  .proof h2,
+  .part h2 {
+    font-size: var(--size-h2);
+  }
+
+  .part {
+    display: grid;
+    gap: var(--space-6);
+    padding: var(--space-8) var(--gutter) var(--space-12);
+  }
+
+  .part h3 a:hover {
+    color: var(--text);
+  }
+
+  .give {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+
+  .give h3 {
+    font-size: calc(var(--size-display) * 1.8);
+    line-height: var(--leading-display);
+  }
+
+  .give .lede {
+    max-width: 24rem;
+  }
+
+  .give .button {
+    min-height: 4rem;
+    padding-inline: var(--space-4);
+    font-size: var(--size-h3);
+  }
+
+  .ways {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .ways > div {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    max-width: var(--width-text);
+  }
+
+  .ways h3 {
+    font-size: var(--size-h1);
+  }
+
+  @media (min-width: 64rem) {
+    .story {
+      grid-template-columns: 1fr 1fr;
+      padding-block: var(--space-16);
+    }
+
+    .chapter {
+      padding-bottom: var(--space-16);
+    }
+
+    .freedom,
+    .pastors {
+      grid-template-rows: 1fr auto auto;
+      align-items: end;
+    }
+
+    .freedom {
+      grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
+    }
+
+    .pastors {
+      grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    }
+
+    .freedom > :global(.print) {
+      grid-row: 1 / 4;
+      align-self: start;
+    }
+
+    .pastors > :global(.print) {
+      grid-row: 1 / 3;
+      grid-column: 2;
+      align-self: start;
+    }
+
+    .freedom > :global(:not(.print)) {
+      margin-left: 0;
+    }
+
+    .pastors > :global(:not(.print)) {
+      grid-column: 1;
+      margin-right: 0;
+    }
+
+    .pastors > .gift {
+      grid-column: 2;
+      margin: 0 var(--gutter) 0 0;
+    }
+
+    /* The name sits in the print's own night sky. */
+    .churches {
+      grid-template-columns: 1fr 1fr;
+      padding-bottom: var(--space-12);
+    }
+
+    .churches > :global(.print),
+    .churches h3 {
+      grid-row: 1;
+      grid-column: 1 / -1;
+    }
+
+    .churches h3 {
+      z-index: 1;
+      align-self: start;
+      max-width: 6ch;
+      margin-top: var(--space-8);
+    }
+
+    .others {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .split {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+    }
+
+    .part {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-8);
+    }
+
+    .part h2 {
+      grid-column: 1 / -1;
+    }
+
+    .ways {
+      grid-template-columns: 1fr 1fr;
+      align-content: end;
+    }
+
+    .part > :global(.newsletter) {
+      grid-column: 2;
+    }
+  }
+</style>

@@ -1,13 +1,40 @@
 ---
+import { getImage } from "astro:assets";
+import "../styles/fonts.css";
+import "../styles/tokens.css";
+import "../styles/base.css";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
 import { contentChecked } from "../content/validate.ts";
+import { art } from "../lib/art.ts";
+import { known, settings } from "../lib/content.ts";
 
 interface Props {
-  title: string;
+  /** The page name. The ministry name is added after it, except on the home page. */
+  title?: string;
   description: string;
+  /** The print that shows when someone shares the page. */
+  share?: string;
+  /** Off on pages that already have the newsletter form. */
+  newsletter?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, share = "night-wide", newsletter = true } = Astro.props;
 await contentChecked;
+
+const fullTitle = title ? `${title} · ${settings.legalName}` : settings.legalName;
+const url = new URL(Astro.url.pathname, Astro.site);
+const picture = await art(share);
+const image = await getImage({ src: picture.src, format: "jpg", width: 1200, height: 630, fit: "cover", quality: 80 });
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  name: settings.legalName,
+  url: Astro.site,
+  email: settings.email,
+  sameAs: [settings.instagramUrl],
+  taxID: known(settings.ein),
+};
 ---
 
 <!doctype html>
@@ -17,14 +44,39 @@ await contentChecked;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Remove noindex at launch (M5), together with public/robots.txt. -->
     <meta name="robots" content="noindex, nofollow" />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <!-- TODO: the logo. Until then, this stops browsers asking for a favicon. -->
-    <link rel="icon" href="data:," />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(image.src, Astro.site)} />
+    <meta property="og:image:alt" content={picture.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- A flame that stands in until we have the logo. -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(organization)} />
     <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <slot />
+    <!-- Keeps the white ink of a print and turns its orange to --bg: only white has any blue in it. -->
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <filter id="white-ink" color-interpolation-filters="sRGB">
+        <feColorMatrix values="0 0 1.009 0 0.0113  0 0 1.009 0 0.0035  0 0 1 0 0  0 0 0 1 0"></feColorMatrix>
+      </filter>
+    </svg>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer newsletter={newsletter} />
   </body>
 </html>
+
+<script>
+  import { startSmoothScroll } from "../lib/motion.ts";
+
+  startSmoothScroll();
+</script>

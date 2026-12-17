@@ -1,0 +1,102 @@
+---
+/** The four countries in giant type. They light up one after another on the way down. */
+import { countries } from "../lib/content.ts";
+---
+
+<ol class="countries">
+  {
+    countries.map(({ id, data }) => (
+      <li>
+        <h3>
+          <a href={`/where-we-serve/${id}`}>{data.name}</a>
+        </h3>
+        <p class="rank">No. {data.wwlRank}</p>
+        <p class="line">{data.workLine}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<script>
+  import { ScrollTrigger, startMotion } from "../lib/motion.ts";
+
+  startMotion(() => {
+    const items = [...document.querySelectorAll<HTMLElement>(".countries li")];
+    for (const item of items) {
+      item.classList.add("is-dark");
+      ScrollTrigger.create({
+        trigger: item,
+        start: "top 64%",
+        end: "max",
+        onToggle: ({ isActive, direction }) =>
+          item.classList.toggle("is-dark", !isActive && direction < 0),
+      });
+    }
+    return () => items.forEach((item) => item.classList.remove("is-dark"));
+  });
+</script>
+
+<style>
+  li {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    align-items: end;
+    justify-content: space-between;
+    padding-block: var(--space-3);
+    border-top: var(--rule) solid var(--border);
+  }
+
+  h3 {
+    color: var(--accent);
+    font-size: var(--size-display);
+    line-height: var(--leading-display);
+    transition: color var(--duration-scene) var(--ease-move);
+  }
+
+  .is-dark h3 {
+    color: var(--text-muted);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  /* The whole row opens the country. */
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  li:hover h3 {
+    color: var(--text);
+    transition-duration: var(--duration-quick);
+  }
+
+  .rank {
+    font-family: var(--font-display);
+    font-size: var(--size-h2);
+    font-weight: var(--weight-display);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .line {
+    flex-basis: 100%;
+    padding-top: var(--space-2);
+  }
+
+  @media (min-width: 64rem) {
+    li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 13rem 20rem;
+      padding-block: var(--space-3) var(--space-4);
+    }
+
+    .line {
+      padding: 0;
+    }
+  }
+</style>

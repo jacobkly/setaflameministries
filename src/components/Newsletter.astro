@@ -1,0 +1,78 @@
+---
+/** The Mailchimp sign-up form. It stays off until settings.json has the form address. */
+import { known, settings, splitTodo } from "../lib/content.ts";
+
+interface Props {
+  title?: string;
+}
+
+const { title = "Get the newsletter" } = Astro.props;
+const action = known(settings.mailchimpActionUrl);
+const query = action ? new URL(action.replaceAll("&amp;", "&")).searchParams : undefined;
+---
+
+<form class="newsletter" action={action} method="post">
+  <fieldset disabled={!action}>
+    <legend>{title}</legend>
+    <label for="email">Email address</label>
+    <input id="email" name="EMAIL" type="email" autocomplete="email" required />
+    <label for="first-name">First name (optional)</label>
+    <input id="first-name" name="FNAME" type="text" autocomplete="given-name" />
+    {
+      /* People never see this field, so only a bot fills it in. Mailchimp picks the name. */
+      query && (
+        <input
+          class="hidden-label"
+          name={`b_${query.get("u")}_${query.get("id")}`}
+          tabindex="-1"
+          aria-hidden="true"
+          value=""
+        />
+      )
+    }
+    <button class="button" type="submit">Sign up</button>
+  </fieldset>
+  {!action && <p class="todo">{splitTodo(settings.mailchimpActionUrl).todo}</p>}
+</form>
+
+<style>
+  .newsletter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    max-width: 26rem;
+  }
+
+  fieldset {
+    display: grid;
+    gap: var(--space-1);
+    justify-items: start;
+    min-width: 0;
+  }
+
+  legend {
+    margin-bottom: var(--space-2);
+    padding: 0;
+    font-family: var(--font-display);
+    font-size: var(--size-h3);
+    font-weight: var(--weight-display);
+    line-height: var(--leading-heading);
+  }
+
+  label {
+    font-size: var(--size-small);
+  }
+
+  input:not(.hidden-label) {
+    width: 100%;
+    min-height: 3.25rem;
+    margin-bottom: var(--space-1);
+    padding: 0 var(--space-2);
+    border: 2px solid currentcolor;
+    background: transparent;
+  }
+
+  fieldset:disabled input {
+    cursor: not-allowed;
+  }
+</style>

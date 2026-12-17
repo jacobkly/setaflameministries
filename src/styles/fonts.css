@@ -1,12 +1,12 @@
 @font-face {
   font-family: "Big Shoulders Variable";
-  src: url("../../assets/fonts/big-shoulders-opsz.woff2") format("woff2");
+  src: url("../assets/fonts/big-shoulders-opsz.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: "Piazzolla Variable";
-  src: url("../../assets/fonts/piazzolla-wght.woff2") format("woff2");
+  src: url("../assets/fonts/piazzolla-wght.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }

@@ -1,0 +1,134 @@
+---
+/** Numbers with their source and date. The first one is the biggest. */
+import { getStat } from "../lib/content.ts";
+
+interface Props {
+  ids: string[];
+}
+
+const stats = await Promise.all(Astro.props.ids.map(getStat));
+---
+
+<dl class="stats" style={{ "--columns": Math.max(stats.length - 1, 1) }}>
+  {
+    stats.map(({ number, value, label, source, sourceUrl, asOf }) => (
+      <div>
+        <dt>{label}</dt>
+        <dd class="number" data-value={value}>
+          {number}
+        </dd>
+        <dd class="note">
+          {source ? (
+            <>
+              Source: {sourceUrl ? <a href={sourceUrl}>{source}</a> : source}, {asOf}.
+            </>
+          ) : (
+            <span class="sample">Made-up number. The real one is still to come.</span>
+          )}
+        </dd>
+      </div>
+    ))
+  }
+</dl>
+
+<script>
+  import { gsap, startMotion } from "../lib/motion.ts";
+
+  // Each number counts up once, the first time it comes into view.
+  startMotion(() => {
+    const numbers = [...document.querySelectorAll<HTMLElement>(".stats .number")];
+    const final = numbers.map((item) => item.textContent!.trim());
+    numbers.forEach((item, i) => {
+      const value = Number(item.dataset.value);
+      if (value < 10) return;
+      const count = { value: 0 };
+      const show = () => {
+        const now = Math.round(count.value).toLocaleString("en-US");
+        item.textContent = final[i].replace(value.toLocaleString("en-US"), now);
+      };
+      gsap.to(count, {
+        value,
+        duration: 1.2,
+        ease: "steps(14)",
+        onStart: show,
+        onUpdate: show,
+        onComplete: () => {
+          item.textContent = final[i];
+        },
+        scrollTrigger: { trigger: item, start: "top 90%", once: true },
+      });
+    });
+    return () => numbers.forEach((item, i) => (item.textContent = final[i]));
+  });
+</script>
+
+<style>
+  .stats {
+    display: grid;
+    gap: var(--space-6) var(--space-4);
+    width: 100%;
+  }
+
+  .stats div {
+    display: grid;
+    align-content: start;
+  }
+
+  .number {
+    font-family: var(--font-display);
+    font-size: var(--size-h1);
+    font-weight: var(--weight-display);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
+    white-space: nowrap;
+  }
+
+  /* Below the number, and clear of the comma's tail. */
+  dt {
+    order: 1;
+    max-width: 18rem;
+    padding-top: var(--space-2);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .note {
+    order: 2;
+    max-width: 24rem;
+    padding-top: var(--space-1);
+  }
+
+  .sample {
+    border-bottom: var(--rule) dashed currentcolor;
+  }
+
+  div:first-child .number {
+    font-size: calc(var(--size-display) * 1.15);
+  }
+
+  @media (min-width: 48rem) {
+    .stats {
+      grid-template-columns: repeat(min(var(--columns), 2), minmax(0, 1fr));
+    }
+
+    div:first-child {
+      grid-column: 1 / -1;
+    }
+
+    div:first-child .number {
+      font-size: calc(var(--size-display) * 1.8);
+    }
+
+    div:first-child dt {
+      max-width: 30rem;
+      padding-top: var(--space-4);
+      font-size: var(--size-h3);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .stats {
+      grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    }
+  }
+</style>

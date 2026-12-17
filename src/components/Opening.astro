@@ -1,0 +1,97 @@
+---
+/** The top of a page: a print over the whole screen, with the title and a few words cut into it. */
+import Print from "./Print.astro";
+import { cutLeft, cutRight } from "../lib/cuts.ts";
+
+interface Props {
+  title: string;
+  print: string;
+  tall?: string;
+  /** Widest line of the title, in characters. */
+  measure?: number;
+  /** The side with no light in it. */
+  side?: "left" | "right";
+}
+
+const { title, print, tall, measure = 11, side = "left" } = Astro.props;
+const cut = side === "left" ? cutRight(3) : cutLeft(3);
+---
+
+<section class:list={["opening", side]}>
+  <div class="text">
+    <h1 data-text={title} style={{ "max-width": `${measure}ch` }}>{title}</h1>
+    <div class="plate" style={{ "--cut": cut }}>
+      <slot />
+    </div>
+  </div>
+  <Print id={print} tall={tall} first fill sizes="(min-width: 48rem) max(100vw, 178vh), 100vw" />
+</section>
+
+<style>
+  .opening {
+    position: relative;
+  }
+
+  .text {
+    position: relative;
+    z-index: 1;
+    padding: var(--space-8) var(--gutter) var(--space-3);
+  }
+
+  h1 {
+    position: relative;
+    font-size: min(var(--size-display), 18svh);
+    line-height: 0.88;
+  }
+
+  .plate {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+    max-width: var(--width-text);
+    margin-top: var(--space-3);
+  }
+
+  @media (min-width: 48rem) {
+    .opening {
+      display: grid;
+      min-height: max(calc(100svh - var(--header)), 42rem);
+    }
+
+    .text {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      justify-content: space-between;
+      padding-bottom: 0;
+    }
+
+    .right .text {
+      align-items: end;
+    }
+
+    /* The letters keep a strip of uncut black around them, as they would on a real block. */
+    h1::before {
+      content: attr(data-text) / "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      -webkit-text-stroke: 0.16em var(--bg);
+      stroke-linejoin: miter;
+    }
+
+    .plate {
+      box-sizing: content-box;
+      max-width: 27rem;
+      margin: var(--space-4) 0 0 calc(-1 * var(--gutter));
+      padding: var(--space-3) var(--space-8) var(--space-4) var(--gutter);
+      background: var(--bg);
+      clip-path: var(--cut);
+    }
+
+    .right .plate {
+      margin: var(--space-4) calc(-1 * var(--gutter)) 0 0;
+      padding: var(--space-3) var(--gutter) var(--space-6) var(--space-8);
+    }
+  }
+</style>

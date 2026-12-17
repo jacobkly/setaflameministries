@@ -1,0 +1,15 @@
+---
+/** A paragraph from a content file. Whatever follows "TODO:" shows as a block that still needs an answer. */
+import { splitTodo } from "../lib/content.ts";
+
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: name } = Astro.props;
+const parts = splitTodo(text);
+---
+
+{parts.text && <p class={name}>{parts.text}</p>}
+{parts.todo && <p class="todo">{parts.todo}</p>}

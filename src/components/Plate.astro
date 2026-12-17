@@ -1,0 +1,50 @@
+---
+/** One print as a picture: a few sizes to pick from, and a taller version for phones if there is one. */
+import { getImage } from "astro:assets";
+import { art } from "../lib/art.ts";
+
+interface Props {
+  id: string;
+  tall?: string;
+  sizes: string;
+  /** Load it right away, because it's the first thing people see. */
+  first?: boolean;
+  /** Leave out the description, for a second copy of the same print. */
+  silent?: boolean;
+  class?: string;
+}
+
+const { id, tall, sizes, first = false, silent = false, class: name } = Astro.props;
+const { src, alt } = await art(id);
+const widths = [480, 800, 1200, 1600, 2400].filter((width) => width <= src.width);
+const options = { format: "webp", quality: 60 } as const;
+const image = await getImage({ ...options, src, widths, sizes });
+const phone = tall
+  ? await getImage({ ...options, src: (await art(tall)).src, widths: [480, 800, 1080], sizes: "100vw" })
+  : undefined;
+---
+
+<picture class={name}>
+  {
+    phone && (
+      <source
+        media="(max-width: 47.99rem)"
+        srcset={phone.srcSet.attribute}
+        sizes="100vw"
+        width={phone.attributes.width}
+        height={phone.attributes.height}
+      />
+    )
+  }
+  <img
+    src={image.src}
+    srcset={image.srcSet.attribute}
+    sizes={sizes}
+    width={src.width}
+    height={src.height}
+    alt={silent ? "" : alt}
+    loading={first ? "eager" : "lazy"}
+    fetchpriority={first ? "high" : undefined}
+    decoding="async"
+  />
+</picture>
