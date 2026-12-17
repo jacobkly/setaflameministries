@@ -18,8 +18,11 @@ const TYPES: Record<string, string> = {
   ".css": "text/css",
   ".js": "text/javascript",
   ".webp": "image/webp",
+  ".jpg": "image/jpeg",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
   ".woff2": "font/woff2",
-  ".mp4": "video/mp4",
+  ".xml": "text/xml",
 };
 
 export const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -69,7 +72,7 @@ export interface Page {
 
 export async function launch() {
   if (!CHROME) throw new Error("Chrome not found. Set CHROME_PATH to its program file");
-  const profile = await mkdtemp(path.join(tmpdir(), "lab-chrome-"));
+  const profile = await mkdtemp(path.join(tmpdir(), "site-chrome-"));
   const chrome = spawn(
     CHROME,
     [

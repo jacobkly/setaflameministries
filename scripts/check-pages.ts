@@ -1,37 +1,25 @@
-/** Checks the three lab pages in the installed Chrome, then saves their screenshots. Needs a build. */
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+/**
+ * Opens every built page in the installed Chrome and checks it. Needs a build.
+ *
+ *   npm run check:pages                     every page
+ *   npm run check:pages -- /give /pray      only these
+ *   npm run check:pages -- --shots          also saves a picture of each page in docs/screens/
+ */
+import { glob, mkdir, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
 import { launch, serve, sleep, type Page } from "./chrome.ts";
 
-const OUT = "docs/directions";
-const STYLES = ["a", "b", "c"];
+const OUT = "docs/screens";
 const HEIGHTS: Record<number, number> = { 320: 568, 375: 812, 768: 1024, 1440: 900 };
-const BEATS = {
-  "1-darkness": ".opening",
-  "2-a-spark": "#story",
-  "3-freedom": "#work article:nth-of-type(1)",
-  "3-pastors": "#work article:nth-of-type(2)",
-  "3-churches": "#work article:nth-of-type(3)",
-  "4-where": "#where",
-  "5-proof": ".proof",
-  "6-your-part": ".part, .give",
-};
+/** Shown one at a time, by hovering or by picking a size. CSS does that, so nothing is lost. */
+const SWAPS = ".works .print, .size";
 const MAX_FONTS = 4;
 const MAX_SCRIPT_KB = 150;
 const MAX_SHIFT = 0.1;
-
-const axe = await readFile(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
-const server = await serve("dist");
-const chrome = await launch();
-let failures = 0;
-
-function report(style: string, check: string, problems: string[], detail = "") {
-  failures += problems.length;
-  console.log(`${problems.length ? "✗" : "✓"} ${style} ${check}${detail && `: ${detail}`}`);
-  for (const problem of problems) console.log(`    ${problem}`);
-}
+/** Browsers open side by side, so the whole site takes minutes and not half an hour. */
+const BROWSERS = 4;
 
 interface Options {
   width: number;
@@ -39,75 +27,124 @@ interface Options {
   scripts?: boolean;
 }
 
-/** Opens a style and collects everything the browser complains about on the way. */
-async function visit(style: string, { width, reduced = false, scripts = true }: Options) {
+const args = process.argv.slice(2);
+const shots = args.includes("--shots");
+const wanted = args.filter((arg) => !arg.startsWith("--"));
+const files = await Array.fromAsync(glob("**/*.html", { cwd: "dist" }));
+const built = files.map((file) => `/${file.replaceAll("\\", "/").replace(/(^|\/)index\.html$/, "")}`).sort();
+const routes = wanted.length ? built.filter((route) => wanted.includes(route)) : built;
+
+const axe = await readFile(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
+const server = await serve("dist");
+/** Everything wrong with one page, by check. */
+type Problems = Record<string, string[]>;
+
+/** Opens a page and collects everything the browser complains about on the way. */
+async function visit(chrome: Chrome, route: string, { width, reduced = false, scripts = true }: Options) {
   const page = await chrome.newPage();
   const errors: string[] = [];
-  const files: { url: string; type: string }[] = [];
+  const loaded: { url: string; type: string }[] = [];
   page.on("Runtime.exceptionThrown", ({ exceptionDetails: e }) =>
     errors.push(e.exception?.description ?? e.text),
   );
   page.on("Log.entryAdded", ({ entry }) => {
     if (entry.level === "error") errors.push(`${entry.text} ${entry.url ?? ""}`);
   });
-  page.on("Network.responseReceived", ({ response, type }) =>
-    files.push({ url: response.url, type }),
-  );
+  page.on("Network.responseReceived", ({ response, type }) => loaded.push({ url: response.url, type }));
   await page.send("Log.enable");
   await page.send("Network.enable");
-  await page.size(width, HEIGHTS[width]);
+  await page.size(width, HEIGHTS[width]!);
+  await page.send("Emulation.setFocusEmulationEnabled", { enabled: true });
   await page.send("Emulation.setScriptExecutionDisabled", { value: !scripts });
   await page.send("Emulation.setEmulatedMedia", {
     features: [{ name: "prefers-reduced-motion", value: reduced ? "reduce" : "no-preference" }],
   });
-  await page.open(`${server.url}/lab/${style}/`);
+  await page.open(server.url + route);
   await page.evaluate("document.fonts.ready.then(() => true)");
-  await sleep(1500);
-  return { page, errors, files };
+  await sleep(700);
+  return { page, errors, loaded };
 }
+type Chrome = Awaited<ReturnType<typeof launch>>;
 
-const jpeg = { format: "jpeg", quality: 88 };
-
-async function scrollTo(page: Page, target: number) {
-  const start = await page.evaluate<number>("scrollY");
-  for (let i = 1; i <= 10; i++) {
-    const top = start + ((target - start) * i) / 10;
-    await page.evaluate(`window.scrollTo({ top: ${top}, behavior: "instant" })`);
-    await sleep(40);
-  }
-}
-
-async function checkLayout(style: string) {
+async function checkLayout(chrome: Chrome, route: string) {
   const problems: string[] = [];
   for (const width of Object.keys(HEIGHTS).map(Number)) {
-    const { page, errors } = await visit(style, { width, reduced: true });
+    const { page, errors } = await visit(chrome, route, { width, reduced: true });
     const overflow = await page.evaluate<number>(
       "document.documentElement.scrollWidth - document.documentElement.clientWidth",
     );
     if (overflow > 0) problems.push(`${width} px: scrolls sideways by ${overflow} px`);
+    const cut = await page.evaluate<string[]>(`[...document.querySelectorAll(
+      "main :is(h1, h2, h3, p, li, dt, dd, label, a, button), footer *")]
+      .filter((item) => {
+        const { left, right, width } = item.getBoundingClientRect();
+        return width > 1 && item.checkVisibility() && (left < -1 || right > innerWidth + 1);
+      })
+      .map((item) => item.textContent.trim().slice(0, 60))`);
+    problems.push(...cut.map((text) => `${width} px: runs off the side: ${text}`));
     problems.push(...errors.map((error) => `${width} px: ${error}`));
     await page.close();
   }
-  report(style, "fits every width with no errors", problems);
+  return problems;
 }
 
-async function checkWeight(style: string) {
+/** A title, a description, one h1, one way on, and links that lead somewhere. */
+async function checkBasics(chrome: Chrome, route: string) {
+  const { page } = await visit(chrome, route, { width: 1440, reduced: true });
+  const facts = await page.evaluate<Record<"title" | "description" | "image", string> & { h1: number }>(`({
+    title: document.title,
+    description: document.querySelector('meta[name="description"]')?.content ?? "",
+    image: document.querySelector('meta[property="og:image"]')?.content ?? "",
+    h1: document.querySelectorAll("h1").length,
+  })`);
   const problems: string[] = [];
-  const { page, errors, files } = await visit(style, { width: 375 });
-  const size = async (type: string) => {
-    let raw = 0;
-    let zipped = 0;
-    for (const { url } of files.filter((file) => file.type === type)) {
-      const body = await readFile(path.join("dist", decodeURIComponent(new URL(url).pathname)));
+  if (facts.h1 !== 1) problems.push(`${facts.h1} h1 headings`);
+  for (const name of ["title", "description"] as const) {
+    if (!facts[name]) problems.push(`no ${name}`);
+    const twin = seen[name].get(facts[name]);
+    if (twin) problems.push(`same ${name} as ${twin}`);
+    seen[name].set(facts[name], route);
+  }
+  if (!facts.image || !(await exists(new URL(facts.image).pathname))) problems.push("no share image");
+
+  const links = await page.evaluate<string[]>(
+    `[...new Set([...document.querySelectorAll("a[href]")].map((item) => item.getAttribute("href")))]`,
+  );
+  for (const link of links) {
+    if (link.startsWith("#")) {
+      if (!(await page.evaluate<boolean>(`!!document.getElementById("${link.slice(1)}")`))) {
+        problems.push(`nothing has the id ${link}`);
+      }
+    } else if (link.startsWith("/")) {
+      const [target, id] = link.split("#");
+      const html = await exists(target!);
+      if (!html) problems.push(`dead link: ${link}`);
+      else if (id && !html.includes(`id="${id}"`)) problems.push(`nothing has the id in ${link}`);
+    }
+  }
+  await page.close();
+  return problems;
+}
+const seen = { title: new Map<string, string>(), description: new Map<string, string>() };
+
+async function exists(target: string) {
+  const file = path.extname(target) ? target : path.join(target, "index.html");
+  return readFile(path.join("dist", file), "utf8").catch(() => null);
+}
+
+async function checkWeight(chrome: Chrome, route: string) {
+  const { page, errors, loaded } = await visit(chrome, route, { width: 375 });
+  let [raw, zipped, images] = [0, 0, 0];
+  for (const { url, type } of loaded) {
+    if (type !== "Script" && type !== "Image") continue;
+    const body = await readFile(path.join("dist", decodeURIComponent(new URL(url).pathname)));
+    if (type === "Image") images += body.length / 1000;
+    else {
       raw += body.length / 1000;
       zipped += gzipSync(body).length / 1000;
     }
-    return { raw, zipped };
-  };
-  const scripts = await size("Script");
-  const images = await size("Image");
-  const media = await size("Media");
-  const fonts = files.filter(({ type }) => type === "Font").length;
+  }
+  const fonts = loaded.filter(({ type }) => type === "Font").length;
   const shift = await page.evaluate<number>(`new Promise((resolve) => {
     let total = 0;
     new PerformanceObserver((list) => {
@@ -115,25 +152,19 @@ async function checkWeight(style: string) {
     }).observe({ type: "layout-shift", buffered: true });
     setTimeout(() => resolve(total), 200);
   })`);
-  if (scripts.raw > MAX_SCRIPT_KB) problems.push(`more than ${MAX_SCRIPT_KB} KB of JavaScript`);
-  if (fonts > MAX_FONTS) problems.push(`more than ${MAX_FONTS} font files`);
-  if (shift > MAX_SHIFT) problems.push("the layout moves while loading");
-  problems.push(...errors);
-  report(
-    style,
-    "first load on a phone",
-    problems,
-    `${scripts.raw.toFixed(0)} KB JavaScript (${scripts.zipped.toFixed(0)} KB zipped), ` +
-      `${fonts} font files, ${images.raw.toFixed(0)} KB images, ${media.raw.toFixed(0)} KB video, ` +
-      `layout shift ${shift.toFixed(3)}`,
-  );
   await page.close();
+  const problems = [...errors];
+  if (raw > MAX_SCRIPT_KB) problems.push(`${raw.toFixed(0)} KB of JavaScript`);
+  if (fonts > MAX_FONTS) problems.push(`${fonts} font files`);
+  if (shift > MAX_SHIFT) problems.push(`the layout moves while loading: ${shift.toFixed(3)}`);
+  const facts = `${raw.toFixed(0)} KB JS (${zipped.toFixed(0)} zipped), ${images.toFixed(0)} KB images, shift ${shift.toFixed(3)}`;
+  return { problems, facts };
 }
 
-async function checkAxe(style: string) {
+async function checkAxe(chrome: Chrome, route: string) {
   const problems: string[] = [];
   for (const width of [375, 1440]) {
-    const { page } = await visit(style, { width, reduced: true });
+    const { page } = await visit(chrome, route, { width, reduced: true });
     await page.evaluate(`${axe}; true`);
     problems.push(
       ...(await page.evaluate<string[]>(`axe.run().then(({ violations }) =>
@@ -142,148 +173,175 @@ async function checkAxe(style: string) {
     );
     await page.close();
   }
-  report(style, "axe", problems);
+  return problems;
 }
 
 /** The page has to be whole without JavaScript or motion. With reduced motion it also holds still. */
-async function checkStill(style: string) {
-  const whole = `[...document.querySelectorAll("main :is(h1, h2, h3, p, li, dt, dd, a, img)")]
-    .filter((item) => {
-      if (item.closest("[hidden], .print")) return false;
-      const { width, height } = item.getBoundingClientRect();
-      return !item.checkVisibility({ opacityProperty: true, visibilityProperty: true }) ||
-        width * height === 0;
-    })
-    .map((item) => item.outerHTML.slice(0, 90))`;
+async function checkStill(chrome: Chrome, route: string) {
   const states: Record<string, Options> = {
     "reduced motion": { width: 1440, reduced: true },
     "reduced motion, phone": { width: 375, reduced: true },
     "no JavaScript": { width: 1440, scripts: false },
     "no JavaScript, phone": { width: 375, scripts: false },
   };
+  const problems: string[] = [];
   for (const [name, options] of Object.entries(states)) {
-    const { page, errors } = await visit(style, options);
-    const problems = (await page.evaluate<string[]>(whole)).map((item) => `hidden: ${item}`);
-    const moving = !options.reduced ? [] : await page.evaluate<string[]>(`[
-      ...document.getAnimations().filter((item) => item.playState === "running").map(String),
-      ...[...document.querySelectorAll("video")].filter((item) => !item.paused).map(() => "video"),
-      ...[...document.querySelectorAll("canvas")].map(() => "canvas"),
-    ]`);
-    problems.push(...moving.map((item) => `still moving: ${item}`), ...errors);
-    report(style, name, problems);
+    const { page, errors } = await visit(chrome, route, options);
+    const hidden = await page.evaluate<string[]>(`[
+      ...document.querySelectorAll("main :is(h1, h2, h3, p, li, dt, dd, a, img)")]
+      .filter((item) => {
+        if (item.closest("[hidden], [popover], details, svg, ${SWAPS}")) return false;
+        const { width, height } = item.getBoundingClientRect();
+        return !item.checkVisibility({ opacityProperty: true, visibilityProperty: true }) ||
+          width * height === 0;
+      })
+      .map((item) => item.outerHTML.slice(0, 90))`);
+    const moving = !options.reduced ? [] : await page.evaluate<string[]>(`
+      document.getAnimations().filter((item) => item.playState === "running").map(String)`);
+    problems.push(
+      ...hidden.map((item) => `${name}: hidden: ${item}`),
+      ...moving.map((item) => `${name}: still moving: ${item}`),
+      ...errors.map((error) => `${name}: ${error}`),
+    );
     await page.close();
   }
+  return problems;
 }
 
-/** Presses Tab through the whole page and looks at every stop. */
-async function checkKeyboard(style: string) {
+async function press(page: Page, key: string, code: number, text?: string) {
+  const event = { key, code: key, windowsVirtualKeyCode: code };
+  await page.send("Input.dispatchKeyEvent", { type: text ? "keyDown" : "rawKeyDown", text, ...event });
+  await page.send("Input.dispatchKeyEvent", { type: "keyUp", ...event });
+  await sleep(90);
+}
+
+/** Presses Tab through the whole page and looks at every stop. Then opens the menu and the cards. */
+async function checkKeyboard(chrome: Chrome, route: string) {
+  const problems: string[] = [];
   for (const width of [375, 1440]) {
-    const { page } = await visit(style, { width });
-    const problems: string[] = [];
-    const names: string[] = [];
-    const press = async (key: string, code: number) => {
-      const event = { key, code: key, windowsVirtualKeyCode: code };
-      await page.send("Input.dispatchKeyEvent", { type: "rawKeyDown", ...event });
-      await page.send("Input.dispatchKeyEvent", { type: "keyUp", ...event });
-      await sleep(120);
-    };
-    const expected = await page.evaluate<number>(`[...document.querySelectorAll(
-      "a[href], button, input")].filter((item) => item.checkVisibility() &&
-      !item.matches(":disabled")).length`);
-    for (let i = 0; i < expected + 5; i++) {
-      await press("Tab", 9);
-      const stop = await page.evaluate<null | Record<string, any>>(`(() => {
+    const { page } = await visit(chrome, route, { width });
+    const say = (text: string) => problems.push(`${width} px: ${text}`);
+    const expected = await page.evaluate<string[]>(`[...document.querySelectorAll(
+      "a[href], button, input, select, summary")].filter((item) => item.checkVisibility() &&
+      !item.matches(":disabled, [tabindex='-1'], [type=radio]:not(:checked)")).map((item, i) => {
+        item.dataset.stop = i;
+        return item.textContent.trim().slice(0, 60) || item.name || item.outerHTML.slice(0, 60);
+      })`);
+    const reached = new Set<number>();
+    for (let i = 0; i < expected.length + 5; i++) {
+      await press(page, "Tab", 9);
+      const stop = await page.evaluate<null | Record<"stop" | "height", number> & Record<"ring" | "clear", boolean>>(`(() => {
         const item = document.activeElement;
-        if (!item || item === document.body || item.dataset.seen) return null;
-        item.dataset.seen = "yes";
+        if (item && item !== document.body && !item.dataset.stop) item.dataset.extra = "yes";
+        if (!item?.dataset.stop) return null;
         const { outlineStyle, outlineWidth } = getComputedStyle(item);
-        const box = item.getBoundingClientRect();
+        // A radio button is as big as its label.
+        const target = item.type === "radio" ? item.closest("label") : item;
+        const box = target.getBoundingClientRect();
+        // A link in a sentence is as tall as its line, which WCAG allows.
+        const inText = getComputedStyle(item).display === "inline" &&
+          item.parentElement.textContent.trim() !== item.textContent.trim();
         const found = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
         return {
-          name: item.textContent.trim() || item.name || item.outerHTML.slice(0, 60),
+          stop: Number(item.dataset.stop),
           ring: outlineStyle !== "none" && parseFloat(outlineWidth) >= 2,
-          clear: !!found && (item.contains(found) || found.contains(item)),
-          tall: box.height,
-          inline: getComputedStyle(item).display === "inline",
+          clear: !!found && (target.contains(found) || found.contains(target)),
+          height: inText ? 24 : box.height,
         };
       })()`);
-      if (!stop) break;
-      names.push(stop.name);
-      if (!stop.ring) problems.push(`no focus ring: ${stop.name}`);
-      if (!stop.clear) problems.push(`covered or off screen: ${stop.name}`);
-      if (stop.tall < 24) problems.push(`under 24 px tall: ${stop.name}`);
+      if (!stop || reached.has(stop.stop)) continue;
+      reached.add(stop.stop);
+      const name = expected[stop.stop];
+      if (!stop.ring) say(`no focus ring: ${name}`);
+      if (!stop.clear) say(`covered or off screen: ${name}`);
+      if (stop.height < 24) say(`under 24 px tall: ${name}`);
     }
-    if (names.length < expected) problems.push(`reached ${names.length} of ${expected} controls`);
-    if (width === 375) {
-      await page.evaluate(`document.querySelector(".header-menu").focus()`);
-      await press("Enter", 13);
-      const open = `document.getElementById("menu").matches(":popover-open")`;
-      await page.send("Input.dispatchKeyEvent", { type: "char", text: "\r" });
-      await sleep(100);
-      if (!(await page.evaluate<boolean>(open))) problems.push("Enter doesn't open the menu");
-      await press("Escape", 27);
-      if (await page.evaluate<boolean>(open)) problems.push("Escape doesn't close the menu");
+    const extra = await page.evaluate<number>("document.querySelectorAll('[data-extra]').length");
+    if (extra) say(`${extra} tab stops that aren't links, buttons or fields`);
+    for (const [i, name] of expected.entries()) if (!reached.has(i)) say(`Tab never reaches: ${name}`);
+
+    const openers = await page.evaluate<string[]>(`[...new Set([...document.querySelectorAll(
+      "button[popovertarget]:not([popovertargetaction])")].filter((item) => item.checkVisibility())
+      .map((item) => item.getAttribute("popovertarget")))]`);
+    for (const id of openers) {
+      const open = `document.getElementById("${id}").matches(":popover-open")`;
+      await page.evaluate(`[...document.querySelectorAll('button[popovertarget="${id}"]')]
+        .find((item) => item.checkVisibility()).focus()`);
+      await press(page, "Enter", 13, "\r");
+      if (!(await page.evaluate<boolean>(open))) say(`Enter doesn't open ${id}`);
+      await press(page, "Escape", 27);
+      if (await page.evaluate<boolean>(open)) say(`Escape doesn't close ${id}`);
     }
-    report(style, `keyboard at ${width} px`, problems, `${names.length} stops`);
+    await page.close();
+  }
+  return problems;
+}
+
+/** The bar leaves on the way down and is back after the first scroll up. */
+async function checkHeader(chrome: Chrome, route: string) {
+  const { page } = await visit(chrome, route, { width: 375 });
+  const problems: string[] = [];
+  const bottom = `Math.round(document.querySelector(".header").getBoundingClientRect().bottom)`;
+  const steps: [by: number, shown: boolean][] = [[700, false], [-60, true], [400, false], [-2000, true]];
+  for (const [by, shown] of steps) {
+    await page.evaluate(`window.scrollBy({ top: ${by}, behavior: "instant" })`);
+    await sleep(500);
+    const edge = await page.evaluate<number>(bottom);
+    if (edge > 0 !== shown) problems.push(`after scrolling ${by} px the bar is ${shown ? "gone" : "still there"}`);
+  }
+  await page.close();
+  return problems;
+}
+
+async function shoot(chrome: Chrome, route: string) {
+  for (const width of [375, 1440]) {
+    const { page } = await visit(chrome, route, { width, reduced: true });
+    await page.evaluate(`document.querySelectorAll("img").forEach((i) => (i.loading = "eager"))`);
+    await page.evaluate(`Promise.all([...document.images].map((i) => i.decode().catch(() => {}))).then(() => true)`);
+    const height = await page.evaluate<number>("document.documentElement.scrollHeight");
+    const clip = { x: 0, y: 0, width, height, scale: 1 };
+    const name = route === "/" ? "home" : route.slice(1).replace(".html", "").replaceAll("/", "-");
+    const options = { format: "jpeg", quality: 82, captureBeyondViewport: true, clip };
+    await writeFile(`${OUT}/${name}-${width}.jpg`, await page.shot(options));
     await page.close();
   }
 }
 
-async function shoot(style: string) {
-  for (const width of [375, 1440]) {
-    const height = HEIGHTS[width];
-    const still = await visit(style, { width, reduced: true });
-    await still.page.evaluate(`document.querySelectorAll("img").forEach((i) => (i.loading = "eager"))`);
-    await sleep(1200);
-    const full = await still.page.evaluate<number>("document.documentElement.scrollHeight");
-    const clip = { x: 0, y: 0, width, height: full, scale: 1 };
-    await writeFile(
-      `${OUT}/${style}-${width}-full.jpg`,
-      await still.page.shot({ ...jpeg, captureBeyondViewport: true, clip }),
-    );
-    await still.page.close();
+if (shots) await mkdir(OUT, { recursive: true });
+const queue = [...routes];
+let failures = 0;
 
-    const { page } = await visit(style, { width });
-    await sleep(1500);
-    for (const [beat, selector] of Object.entries(BEATS)) {
-      const top = await page.evaluate<number>(`(() => {
-        const box = document.querySelector("${selector}").getBoundingClientRect();
-        const spare = Math.max(0, (${height} - box.height) / 2);
-        return Math.max(0, Math.round(scrollY + box.top - spare));
-      })()`);
-      await scrollTo(page, top);
-      await sleep(1800);
-      await writeFile(`${OUT}/${style}-${width}-${beat}.jpg`, await page.shot(jpeg));
+async function work() {
+  const chrome = await launch();
+  try {
+    for (let route = queue.shift(); route; route = queue.shift()) {
+      const weight = await checkWeight(chrome, route);
+      const results: Problems = {
+        layout: await checkLayout(chrome, route),
+        basics: await checkBasics(chrome, route),
+        weight: weight.problems,
+        axe: await checkAxe(chrome, route),
+        "without motion or JavaScript": await checkStill(chrome, route),
+        keyboard: await checkKeyboard(chrome, route),
+        header: await checkHeader(chrome, route),
+      };
+      if (shots) await shoot(chrome, route);
+      const problems = Object.entries(results).flatMap(([check, list]) =>
+        list.map((problem) => `    ${check}: ${problem}`),
+      );
+      failures += problems.length;
+      console.log([`${problems.length ? "✗" : "✓"} ${route}  ${weight.facts}`, ...problems].join("\n"));
     }
-    await page.close();
+  } finally {
+    await chrome.close();
   }
 }
 
 try {
-  for (const style of STYLES) {
-    await checkLayout(style);
-    await checkWeight(style);
-    await checkAxe(style);
-    await checkStill(style);
-    await checkKeyboard(style);
-  }
-  if (!process.argv.includes("--check")) {
-    await mkdir(OUT, { recursive: true });
-    for (const style of STYLES) {
-      for (const width of [375, 1440]) {
-        for (const name of ["full", ...Object.keys(BEATS)]) {
-          await rm(`${OUT}/${style}-${width}-${name}.jpg`, { force: true });
-        }
-      }
-      await shoot(style);
-    }
-    console.log(`\nScreenshots are in ${OUT}/`);
-  }
+  await Promise.all(Array.from({ length: Math.min(BROWSERS, routes.length) }, work));
 } finally {
-  await chrome.close();
   server.close();
 }
-if (failures) {
-  console.error(`\n${failures} ${failures === 1 ? "problem" : "problems"}`);
-  process.exit(1);
-}
+if (shots) console.log(`\nPictures are in ${OUT}/`);
+console.log(`\n${routes.length} pages, ${failures} ${failures === 1 ? "problem" : "problems"}`);
+if (failures) process.exit(1);
