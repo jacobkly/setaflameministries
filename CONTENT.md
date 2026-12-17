@@ -13,7 +13,8 @@ Rules for every word, name, number and picture on the site.
 
 ## Facts
 
-- Never invent a number, a name, a place or a quote.
+- Never invent a name, a place or a quote.
+- Never invent a number either, with one exception until launch: a made-up number that holds its place, marked `sample: true`. The page says it's made up, and `npm run check:launch` fails until it's gone.
 - An unknown fact is written as `TODO: what is missing`, and the page shows it. `npm run check:launch` lists them all.
 - Every stat needs a `source` and an `asOf` date. The current figures come from the old website and carry a temporary source until the leaders confirm them.
 - A story that isn't ready uses lorem ipsum with `placeholder: true`. Never write a made-up story that reads like a real one.

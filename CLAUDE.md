@@ -10,7 +10,7 @@ The new setaflameministries.org: a static, story-first Astro site that turns vis
 - [CONTENT.md](CONTENT.md): voice, names, places, privacy levels, photo review and funding discretion.
 - `docs/` is local and not in git. `docs/prd.md` is the source of truth. If it's silent or unclear, ask.
 
-**Now:** M1, art direction. The home page exists in three styles at `/lab/a`, `/lab/b` and `/lab/c`. Build no real pages until the leaders pick one.
+**Now:** the style is picked (block print) and every page is built, with made-up numbers and visible TODOs where facts are missing. Next: real content from the leaders, then M3 (Zeffy forms and the totals service) and M5 (launch). The site stays `noindex` until launch.
 
 ## Commands
 
@@ -21,14 +21,15 @@ npm run preview         # serve the built site
 npm test                # schema and privacy tests (node --test)
 npm run check:contrast -- --table   # print every ratio
 npm run check:launch    # list every TODO that's left. Fails until launch
-npm run lab:shots       # check and screenshot the lab pages, needs Chrome and a build
+npm run check:pages     # open every built page in Chrome and check it, needs a build
+npm run check:pages -- /give --shots   # one page, with pictures in docs/screens/
 ```
 
 ## Rules
 
 - Read DESIGN.md and CONTENT.md before writing any UI or copy.
 - Use tokens only. No raw hex values, font names or pixel radii outside the tokens file.
-- Never invent a number, a name, a place or a quote. Use the content files or leave a visible TODO.
+- Never invent a name, a place or a quote. Use the content files or leave a visible TODO. Made-up numbers are allowed until launch, only with `sample: true`.
 - Every new image goes through `media` with a privacy level and an origin.
 - Every component gets built for 375, 768 and 1440 px, keyboard use and reduced motion before it's done.
 - No new runtime dependencies without a note below explaining why.
@@ -44,19 +45,20 @@ npm run lab:shots       # check and screenshot the lab pages, needs Chrome and a
 - Schemas are in `src/content/schemas.ts`. References between files are checked in `src/content/integrity.ts`, which the base layout runs on every page.
 - JSON collections are objects keyed by id, not arrays.
 - `TODO: …` is allowed while building. An empty or missing field never is.
+- `sample: true` marks a made-up number or church. The page says so, and `check:launch` fails on it.
 
-## Lab art
+## Prints
 
-The pictures in `src/assets/lab/` are drawn by scripts. Change the script and run it again, don't edit the picture.
+Every picture in `src/assets/prints/` is drawn by our own scripts. Change the script and run it again, don't edit the picture.
 
 ```bash
-python scripts/art/fire.py          # A: fire video and stills, needs ffmpeg
-python scripts/art/blockprint.py    # B: prints
-python scripts/art/candle.py        # C: candle parts
-node scripts/art/vigil.ts           # C: stills. Run it after changing src/lab/vigil.ts
+python scripts/art/prints.py              # all of them
+python scripts/art/prints.py kiln door    # only these
 ```
 
-The Python scripts need `numpy`, `scipy` and `Pillow`. The site build doesn't need Python.
+To add one: draw it in a `scenes_*.py` file, name it in `SCENES` in `prints.py`, give it an entry in `src/content/media.json` and say where its light is in `src/lib/art.ts`.
+
+The scripts need `numpy`, `scipy` and `Pillow`. The site build doesn't need Python: it draws the church (`src/lib/church-drawing.ts`) and the map (`src/lib/map.ts`) itself.
 
 ## Packages
 
@@ -66,7 +68,9 @@ The Python scripts need `numpy`, `scipy` and `Pillow`. The site build doesn't ne
 | `typescript` 6 | `@astrojs/check` doesn't support 7 yet |
 | `@astrojs/check` | Type-checks `.astro` files |
 | `sharp` | Reads image metadata in the privacy check. Astro uses it too |
-| `axe-core` | Accessibility checks on the lab pages |
+| `@astrojs/sitemap` | Writes the sitemap |
+| `d3-geo`, `topojson-client`, `world-atlas` | Draw the map at build time from public-domain data. Nothing of them reaches the browser |
+| `axe-core` | Accessibility checks in `check:pages` |
 
 ## Deploy
 
