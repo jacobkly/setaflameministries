@@ -52,8 +52,12 @@ const letters = name
     background: var(--bg);
   }
 
-  /* Next to a name on a phone there's only room for a thin label. */
+  /* Next to a name on a phone there's only room for a small letter and a thin label. */
   @container (max-width: 12rem) {
+    .display {
+      font-size: min(72cqi, calc(88cqi / var(--characters) / 0.5));
+    }
+
     .todo {
       right: 0;
       bottom: 0;
