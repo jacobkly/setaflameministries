@@ -7,9 +7,12 @@ import { fundParts, leftToRaise } from "../lib/funding.ts";
 interface Props {
   projects: typeof churches;
   finished?: boolean;
+  /** The page has no full-size drawing for these to copy. */
+  alone?: boolean;
 }
 
-const { projects, finished = false } = Astro.props;
+const { projects, finished = false, alone = false } = Astro.props;
+const tiers = [...new Set(projects.map(({ data }) => data.tier))];
 const STATUS = {
   waiting: "Waiting for its first gift",
   funding: "Raising money",
@@ -18,6 +21,7 @@ const STATUS = {
 };
 ---
 
+{alone && tiers.map((tier) => <ChurchDrawing id={`blocks-${tier}`} tier={tier} blocks />)}
 <ul class:list={["churches", { finished }]} style={{ "--count": projects.length }}>
   {
     projects.map(({ id, data, parts }) => (

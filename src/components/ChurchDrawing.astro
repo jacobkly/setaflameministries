@@ -14,70 +14,86 @@ interface Props {
   finished?: boolean;
   /** Draw it again from a full-size drawing of the same size on this page, which keeps the page small. */
   copy?: boolean;
+  /** Shows nothing. It only puts the parts on a page that has copies but no full-size drawing. */
+  blocks?: boolean;
   /** Different for every drawing on a page. */
   id: string;
 }
 
-const { tier, parts = [], finished = false, copy = false, id } = Astro.props;
+const { tier, parts = [], finished = false, copy = false, blocks = false, id } = Astro.props;
 const { layers, box } = drawChurch(tier, { apart: !finished });
 const pad = finished ? 8 : 34;
 const viewBox = [box.x - pad, box.y - 12, box.width + 2 * pad, box.height + 24].map(Math.round);
 ---
 
-<svg class:list={["church", { finished }]} viewBox={viewBox.join(" ")} aria-hidden="true">
-  {
-    layers.map((layer) => {
-      const part = parts.find((item) => item.layer === layer.id);
-      const state = finished ? "funded" : (part?.state ?? "plain");
-      const clip = `${id}-${layer.id}-share`;
-      const source = `church-${tier}-${layer.id}`;
-      const own = !copy && !finished;
-      const toLeft = layer.label[0] < 0;
-      return (
-        <g transform={`translate(${layer.shift.join(" ")})`} data-shift={own ? layer.shift[1] : undefined}>
-          <g class={`layer ${state}`} data-layer={layer.id} data-sheet={part?.sheet}>
-            {state !== "plain" && state !== "funded" && (
-              <path
-                class="outline"
-                d={layer.shapes
-                  .filter(({ kind }) => kind !== "cut")
-                  .map(({ d }) => d)
-                  .join("")}
-              />
-            )}
-            {state === "partial" && (
-              <clipPath id={clip}>
-                <path d={layer.share((part!.percent ?? 0) / 100)} />
-              </clipPath>
-            )}
-            {!(copy && state === "open") && (
-              <g class="ink" clip-path={state === "partial" ? `url(#${clip})` : undefined}>
-                {copy ? (
-                  <use href={`#${source}`} />
-                ) : (
-                  <g id={own ? source : undefined}>
-                    {layer.shapes.map(({ kind, d }) => (
-                      <path class={kind} d={d} />
-                    ))}
+{
+  blocks ? (
+    <svg class="blocks" aria-hidden="true">
+      {layers.map((layer) => (
+        <g id={`church-${tier}-${layer.id}`}>
+          {layer.shapes.map(({ kind, d }) => (
+            <path class={kind} d={d} />
+          ))}
+        </g>
+      ))}
+    </svg>
+  ) : (
+    <svg class:list={["church", { finished }]} viewBox={viewBox.join(" ")} aria-hidden="true">
+      {
+        layers.map((layer) => {
+          const part = parts.find((item) => item.layer === layer.id);
+          const state = finished ? "funded" : (part?.state ?? "plain");
+          const clip = `${id}-${layer.id}-share`;
+          const source = `church-${tier}-${layer.id}`;
+          const own = !copy && !finished;
+          const toLeft = layer.label[0] < 0;
+          return (
+            <g transform={`translate(${layer.shift.join(" ")})`} data-shift={own ? layer.shift[1] : undefined}>
+              <g class={`layer ${state}`} data-layer={layer.id} data-sheet={part?.sheet}>
+                {state !== "plain" && state !== "funded" && (
+                  <path
+                    class="outline"
+                    d={layer.shapes
+                      .filter(({ kind }) => kind !== "cut")
+                      .map(({ d }) => d)
+                      .join("")}
+                  />
+                )}
+                {state === "partial" && (
+                  <clipPath id={clip}>
+                    <path d={layer.share((part!.percent ?? 0) / 100)} />
+                  </clipPath>
+                )}
+                {!(copy && state === "open") && (
+                  <g class="ink" clip-path={state === "partial" ? `url(#${clip})` : undefined}>
+                    {copy ? (
+                      <use href={`#${source}`} />
+                    ) : (
+                      <g id={own ? source : undefined}>
+                        {layer.shapes.map(({ kind, d }) => (
+                          <path class={kind} d={d} />
+                        ))}
+                      </g>
+                    )}
                   </g>
                 )}
+                {part && own && (
+                  <text
+                    x={Math.round(layer.label[0] + (toLeft ? -10 : 12))}
+                    y={Math.round(layer.label[1] + 8)}
+                    text-anchor={toLeft ? "end" : "start"}
+                  >
+                    {part.order}
+                  </text>
+                )}
               </g>
-            )}
-            {part && own && (
-              <text
-                x={Math.round(layer.label[0] + (toLeft ? -10 : 12))}
-                y={Math.round(layer.label[1] + 8)}
-                text-anchor={toLeft ? "end" : "start"}
-              >
-                {part.order}
-              </text>
-            )}
-          </g>
-        </g>
-      );
-    })
-  }
-</svg>
+            </g>
+          );
+        })
+      }
+    </svg>
+  )
+}
 
 <script>
   import { ScrollTrigger, startMotion } from "../lib/motion.ts";
@@ -120,6 +136,12 @@ const viewBox = [box.x - pad, box.y - 12, box.width + 2 * pad, box.height + 24].
   .church {
     width: 100%;
     overflow: visible;
+  }
+
+  .blocks {
+    position: absolute;
+    width: 0;
+    height: 0;
   }
 
   .layer {

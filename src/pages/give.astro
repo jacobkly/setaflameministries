@@ -1,0 +1,187 @@
+---
+/** Every way to give, with what it does and what it costs. The trust facts stay beside them. */
+import Banner from "../components/Banner.astro";
+import ChurchRow from "../components/ChurchRow.astro";
+import Facts from "../components/Facts.astro";
+import Faq from "../components/Faq.astro";
+import Give from "../components/Give.astro";
+import Next from "../components/Next.astro";
+import Base from "../layouts/Base.astro";
+import { churches, ministry, prices, settings } from "../lib/content.ts";
+
+const ways = ["freedom", "pastors"].map(ministry).map((entry) => ({
+  id: entry.id,
+  title: entry.data.givingUnit.label,
+  prices: prices(entry),
+  text: entry.data.tagline,
+  form: entry.data.zeffyFormUrl,
+}));
+const active = churches.filter(({ data }) => data.status !== "complete");
+const QUESTIONS = [
+  {
+    q: "Does all of it reach the mission?",
+    a: "Yes. Zeffy charges us no fees. It asks you for an optional tip to keep itself running, and you can set that to nothing.",
+  },
+  { q: "Can I choose which family or pastor my gift helps?", a: "TODO: answer from the leaders" },
+  {
+    q: "Does my gift pay for the exact part I picked?",
+    a: "Your gift goes to that church. Parts are built in order, from the ground up, so your gift moves the whole building forward.",
+  },
+  { q: "How do I change or stop a monthly gift?", a: "TODO: the steps in Zeffy" },
+  { q: "Can I give by check, or in someone’s name?", a: "TODO: answer from the leaders, with the mailing address" },
+];
+---
+
+<Base
+  title="Give"
+  description="Free a family, stand with a pastor or help build a church. All of it goes to the mission."
+  share="flame"
+>
+  <Banner title="Give">
+    <p class="lede">Every gift does one clear thing, and 100% of it goes to the mission.</p>
+  </Banner>
+
+  <div class="section desk">
+    <div class="ways">
+      {
+        ways.map(({ id, title, prices, text, form }) => (
+          <section>
+            <h2>{title}</h2>
+            <ul>
+              {prices.map((price) => (
+                <li>{price}</li>
+              ))}
+            </ul>
+            <p>{text}</p>
+            <div class="act">
+              <Give form={form} label={title} />
+              <a class="more" href={`/work/${id}`}>
+                How it works<span class="hidden-label">: {title}</span>
+              </a>
+            </div>
+          </section>
+        ))
+      }
+      <section>
+        <h2>Where it’s needed most</h2>
+        <ul>
+          <li>Any amount</li>
+        </ul>
+        <p>Youth gatherings, outreach, mission trips, and needs that come up in the field.</p>
+        <div class="act">
+          <Give form={settings.generalFundUrl} label="Give to the general fund" />
+        </div>
+      </section>
+    </div>
+    <aside aria-labelledby="trust">
+      <h2 id="trust">100% goes to the mission, through Zeffy</h2>
+      <Facts />
+      <a class="more" href="/about/accountability">What happens to a gift</a>
+    </aside>
+  </div>
+
+  <section class="section churches">
+    <h2>Help build a church</h2>
+    <p class="lede">Pick one, then pick a part of it. Orange is already paid for.</p>
+    <div><ChurchRow projects={active} alone /></div>
+    <a class="more" href="/work/churches">How a church gets its building</a>
+  </section>
+
+  <section class="section split">
+    <h2>Before you give</h2>
+    <Faq items={QUESTIONS} />
+  </section>
+
+  <Next step="pray" text="Not able to give right now? Pray with us, one country or ministry a day." />
+</Base>
+
+<style>
+  .ways section {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+    padding-block: var(--space-4) var(--space-8);
+    border-top: var(--rule) solid var(--border);
+  }
+
+  .ways section:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .ways h2 {
+    font-size: var(--size-h1);
+  }
+
+  .ways li {
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: var(--size-h2);
+    font-weight: var(--weight-display);
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  .ways li + li {
+    margin-top: var(--space-1);
+  }
+
+  .ways p {
+    max-width: var(--width-text);
+  }
+
+  .act {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    align-items: center;
+    margin-top: var(--space-1);
+  }
+
+  .act :global(.button) {
+    min-height: 4rem;
+    padding-inline: var(--space-4);
+    font-size: var(--size-h3);
+  }
+
+  aside {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    padding: var(--space-4) var(--space-3);
+    background: var(--bg-raised);
+  }
+
+  aside h2 {
+    font-size: var(--size-h3);
+    line-height: 1;
+  }
+
+  aside > :global(.facts) {
+    width: 100%;
+  }
+
+  .churches {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+
+  .churches > div {
+    width: 100%;
+  }
+
+  @media (min-width: 64rem) {
+    .desk {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 24rem;
+      gap: var(--space-8);
+      align-items: start;
+    }
+
+    aside {
+      position: sticky;
+      top: calc(var(--header) + var(--space-4));
+    }
+  }
+</style>
