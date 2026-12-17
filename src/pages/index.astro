@@ -6,6 +6,7 @@ import Newsletter from "../components/Newsletter.astro";
 import Opening from "../components/Opening.astro";
 import Print from "../components/Print.astro";
 import Stats from "../components/Stats.astro";
+import WorldMap from "../components/WorldMap.astro";
 import Base from "../layouts/Base.astro";
 import { countryNames, ministries, prices, stories } from "../lib/content.ts";
 import { cutTop } from "../lib/cuts.ts";
@@ -90,6 +91,10 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
         hardest to follow Jesus.
       </p>
     </div>
+    <a class="atlas" href="/where-we-serve">
+      <WorldMap />
+      <span class="button">Open the map</span>
+    </a>
     <Countries />
     <p class="note">Source: Open Doors, World Watch List 2026.</p>
   </section>
@@ -228,6 +233,24 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
     max-width: var(--width-text);
   }
 
+  .atlas {
+    position: relative;
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    margin-inline: calc(var(--gutter) * -1);
+    text-decoration: none;
+  }
+
+  .atlas > :global(.map) {
+    height: auto;
+    aspect-ratio: 1.08;
+  }
+
+  .atlas .button {
+    margin-left: var(--gutter);
+  }
+
   /* Solid orange */
   .proof {
     display: grid;
@@ -363,6 +386,15 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
     .where-head {
       grid-template-columns: 1fr 1fr;
       align-items: end;
+    }
+
+    .atlas > :global(.map) {
+      aspect-ratio: 2.1;
+    }
+
+    .atlas .button {
+      position: absolute;
+      bottom: var(--space-4);
     }
 
     .part {
