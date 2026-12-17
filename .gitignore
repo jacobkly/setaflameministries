@@ -1,0 +1,31 @@
+# planning docs, kept local
+docs/
+CLAUDE.local.md
+
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+*.tsbuildinfo
+
+# environment
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+
+# Claude Code, per machine
+.claude/settings.local.json
+.claude/worktrees/
+.worktrees/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.sw?
