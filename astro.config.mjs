@@ -9,6 +9,10 @@ export default defineConfig({
   build: { format: "directory", inlineStylesheets: "always" },
   integrations: [sitemap({ filter: (page) => !page.includes("/newsletter/thanks") })],
   devToolbar: { enabled: false },
-  // Inlined images would skip the media review in scripts/check-privacy.ts.
-  vite: { build: { assetsInlineLimit: 0 } },
+  vite: {
+    // Inlined images would skip the media review in scripts/check-privacy.ts.
+    build: { assetsInlineLimit: 0 },
+    // `npm run preview` only serves the finished files, so a tunnel with any address may show it.
+    preview: { allowedHosts: true },
+  },
 });
