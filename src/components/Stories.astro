@@ -26,6 +26,10 @@ interface Props {
 </ul>
 
 <style>
+  .stories {
+    container-type: inline-size;
+  }
+
   li {
     position: relative;
     display: grid;
@@ -61,7 +65,7 @@ interface Props {
     display: block;
   }
 
-  @media (min-width: 64rem) {
+  @container (min-width: 44rem) {
     li {
       grid-template-columns: minmax(0, 1fr) 18rem;
       align-items: end;

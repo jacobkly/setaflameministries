@@ -49,6 +49,7 @@ interface Props {
 
 <style>
   .stages {
+    container-type: inline-size;
     counter-reset: stage;
   }
 
@@ -101,9 +102,9 @@ interface Props {
     max-width: var(--width-text);
   }
 
-  @media (min-width: 64rem) {
+  @container (min-width: 44rem) {
     li {
-      grid-template-columns: 8rem minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: 7rem minmax(0, 6fr) minmax(0, 5fr);
       gap: var(--space-4);
       min-height: 13rem;
     }

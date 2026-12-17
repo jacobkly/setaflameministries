@@ -274,6 +274,7 @@ main {
   }
 
   .split > h2 {
+    font-size: min(var(--size-h1), 8vw);
     position: sticky;
     top: calc(var(--header) + var(--space-4));
     align-self: start;
