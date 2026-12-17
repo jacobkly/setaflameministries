@@ -1,0 +1,129 @@
+---
+/** One country: what we know, what we do there, who we stand with and what to pray for. */
+import Copy from "../../components/Copy.astro";
+import Flames from "../../components/Flames.astro";
+import Next from "../../components/Next.astro";
+import Opening from "../../components/Opening.astro";
+import Stats from "../../components/Stats.astro";
+import Stories from "../../components/Stories.astro";
+import Todo from "../../components/Todo.astro";
+import Base from "../../layouts/Base.astro";
+import { countries, splitTodo, stories } from "../../lib/content.ts";
+
+export const getStaticPaths = () => countries.map((country) => ({ params: { country: country.id }, props: { country } }));
+
+const { id, data } = Astro.props.country;
+const { name, summary, workLine, wwlRank, wwlYear, statIds, heroMediaId, prayer } = data;
+const { text, todo } = splitTodo(summary);
+const here = stories.filter((story) => story.data.country === id);
+const others = countries.filter((country) => country.id !== id);
+/** The light stands on the left in this print, so the title goes to the right. */
+const side = id === "nepal" ? "right" : "left";
+---
+
+<Base title={name} description={`${workLine} Number ${wwlRank} on the ${wwlYear} World Watch List.`} share={heroMediaId}>
+  <Opening title={name} print={heroMediaId} side={side}>
+    <p class="lede">{workLine}</p>
+    <p class="note">
+      No. {wwlRank} on the Open Doors World Watch List {wwlYear}, which ranks the 50 places where it is hardest to
+      follow Jesus.
+    </p>
+  </Opening>
+
+  <section class="section know">
+    <p class="display">{text}</p>
+    {todo && <Todo text={`TODO: ${todo}`} />}
+    <Stats ids={statIds} />
+  </section>
+
+  <section class="section stand">
+    <h2>Who we stand with in {name}</h2>
+    <Flames only={[id]} />
+    <a class="more" href="/work/pastors">How a pastor is sent</a>
+  </section>
+
+  <section class="section split">
+    <h2>Pray for {name}</h2>
+    <ul class="prayer">
+      {prayer.map((point) => <li>{point}</li>)}
+    </ul>
+  </section>
+
+  <section class="section split">
+    <h2>Stories from {name}</h2>
+    <div>
+      {here.length ? <Stories stories={here} /> : <Copy text={`TODO: a story from ${name}, with consent to share it`} />}
+    </div>
+  </section>
+
+  <nav class="section others" aria-label="The other countries">
+    {others.map((country) => <a href={`/where-we-serve/${country.id}`}>{country.data.name}</a>)}
+    <a class="all" href="/where-we-serve">See the map</a>
+  </nav>
+
+  <Next step="pray" text={`Pray for ${name} with us, one country or ministry a day.`} />
+</Base>
+
+<style>
+  .know,
+  .stand {
+    display: grid;
+    gap: var(--space-6);
+    justify-items: start;
+  }
+
+  .know .display {
+    max-width: 24ch;
+    font-size: var(--size-h1);
+    line-height: 0.95;
+  }
+
+  .know > :global(.stats),
+  .stand > :global(.flames) {
+    width: 100%;
+  }
+
+  .know > :global(.stats) {
+    margin-top: var(--space-6);
+  }
+
+  .stand h2 {
+    max-width: 14ch;
+  }
+
+  .prayer li {
+    padding-block: var(--space-3);
+    border-top: var(--rule) solid var(--border);
+    font-size: var(--size-h3);
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .others {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    align-items: baseline;
+    font-family: var(--font-display);
+    font-size: var(--size-h2);
+    font-weight: var(--weight-display);
+    line-height: 1;
+  }
+
+  .others a {
+    padding-block: var(--space-1);
+    text-decoration: none;
+  }
+
+  .others a:hover {
+    color: var(--accent);
+  }
+
+  .others .all {
+    font-family: var(--font-text);
+    font-size: var(--size-body);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+</style>
