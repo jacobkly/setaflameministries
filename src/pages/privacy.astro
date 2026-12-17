@@ -1,0 +1,105 @@
+---
+import Next from "../components/Next.astro";
+import Todo from "../components/Todo.astro";
+import Base from "../layouts/Base.astro";
+import { settings } from "../lib/content.ts";
+
+const PARTS = [
+  {
+    title: "When you visit",
+    body: [
+      "This website sets no cookies, has no ads and doesn’t track you.",
+      "Like any website, the server sees your IP address while it sends you a page.",
+    ],
+    todo: "TODO: how long the server and the network in front of it keep their logs",
+  },
+  {
+    title: "When you sign up",
+    body: [
+      "The newsletter form sends your email address, and your first name if you add it, to Mailchimp. It sends the newsletter for us. Every email has a link to stop it.",
+    ],
+    todo: "TODO: link to Mailchimp's privacy policy",
+  },
+  {
+    title: "When you give",
+    body: [
+      "Gifts go through Zeffy. We never see your card number. We do see your name, your email address and the amount, so we can thank you and keep our books.",
+    ],
+    todo: "TODO: link to Zeffy's privacy policy, and what Zeffy shows us about a gift",
+  },
+  {
+    title: "When you write to us",
+    body: ["We read your email, answer it, and don’t pass it on."],
+  },
+  {
+    title: "The people in our stories",
+    body: ["They’re the ones most at risk, so they have rules of their own."],
+    link: { href: "/about/accountability", text: "See how we tell stories" },
+  },
+];
+---
+
+<Base title="Privacy" description="What this website knows about you, which is very little, and what we do with it.">
+  <header class="section top">
+    <h1>Privacy</h1>
+    <p class="lede">This website knows very little about you. Here is all of it.</p>
+  </header>
+
+  {
+    PARTS.map(({ title, body, link, todo }) => (
+      <section class="part">
+        <h2>{title}</h2>
+        <div class="prose">
+          {body.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+          {link && (
+            <a class="more" href={link.href}>
+              {link.text}
+            </a>
+          )}
+          {todo && <Todo text={todo} />}
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="part">
+    <h2>What you can ask for</h2>
+    <div class="prose">
+      <p>
+        Write to <a href={`mailto:${settings.email}?subject=Privacy`}>{settings.email}</a> to see what we have about you,
+        to correct it or to have it deleted.
+      </p>
+      <Todo text="TODO: the leaders read this page and agree to it. Then it gets a date" />
+    </div>
+  </section>
+
+  <Next step="pray" />
+</Base>
+
+<style>
+  .top {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .part {
+    display: grid;
+    gap: var(--space-3);
+    margin-inline: var(--gutter);
+    padding-block: var(--space-4) var(--space-6);
+    border-top: var(--rule) solid var(--border);
+  }
+
+  .part h2 {
+    font-size: var(--size-h2);
+  }
+
+  @media (min-width: 64rem) {
+    .part {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-8);
+    }
+  }
+</style>

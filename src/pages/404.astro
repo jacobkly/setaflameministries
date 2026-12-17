@@ -1,0 +1,22 @@
+---
+import Opening from "../components/Opening.astro";
+import Rows from "../components/Rows.astro";
+import Base from "../layouts/Base.astro";
+
+const ROWS = [
+  { href: "/work", title: "Our work", text: "Free families, send pastors and build churches." },
+  { href: "/stories", title: "Stories", text: "What has happened in people’s lives." },
+  { href: "/give", title: "Give", text: "Every way to give, and what it does." },
+  { href: "/contact", title: "Contact", text: "Tell us what you were looking for." },
+];
+---
+
+<Base title="Page not found" description="This page isn’t here." share="lamp">
+  <Opening title="We can’t find that page" print="lamp" measure={9}>
+    <p class="lede">It may have moved when we built the new website. <a href="/">Go to the home page</a>.</p>
+  </Opening>
+  <section class="section">
+    <h2 class="hidden-label">Other places to go</h2>
+    <Rows rows={ROWS} />
+  </section>
+</Base>

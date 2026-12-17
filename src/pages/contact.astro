@@ -1,0 +1,56 @@
+---
+import Letterhead from "../components/Letterhead.astro";
+import Next from "../components/Next.astro";
+import Rows from "../components/Rows.astro";
+import Todo from "../components/Todo.astro";
+import Base from "../layouts/Base.astro";
+import { settings } from "../lib/content.ts";
+
+const [box, host] = settings.email.split("@");
+const ROWS = [
+  { href: "/give", title: "Giving", text: "Every way to give, and answers about receipts and monthly gifts." },
+  { href: "/go", title: "Going", text: "Trips, volunteering and fundraisers." },
+  { href: "/pray", title: "Praying", text: "This week’s prayer points, and how to ask for prayer." },
+];
+---
+
+<Base title="Contact" description="Write to Set Aflame Ministries by email or on Instagram." share="letter">
+  <Letterhead title="Write to us">
+    <a class="display mail" style={{ "--longest": Math.max(box.length, host.length + 1) }} href={`mailto:${settings.email}`}>{box}<wbr />@{host}</a>
+    <p>We’re also on <a href={settings.instagramUrl}>Instagram</a>.</p>
+    <Todo text="TODO: who answers, how soon, and a mailing address" />
+    <p class="note">
+      Please leave out the names and places of people in the field when you write. Email isn’t a safe place for them.
+    </p>
+  </Letterhead>
+
+  <section class="section">
+    <h2>Looking for something else?</h2>
+    <div class="rows-top"><Rows rows={ROWS} /></div>
+  </section>
+
+  <Next step="pray" />
+</Base>
+
+<style>
+  .mail {
+    font-size: min(var(--size-h2), calc(100cqi / var(--longest) / 0.48));
+    line-height: 1;
+    overflow-wrap: anywhere;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.14em;
+  }
+
+  .mail:hover {
+    color: var(--accent);
+  }
+
+  h2 {
+    font-size: var(--size-h2);
+  }
+
+  .rows-top {
+    margin-top: var(--space-4);
+  }
+</style>

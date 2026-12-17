@@ -1,0 +1,24 @@
+---
+import Letterhead from "../../components/Letterhead.astro";
+import Next from "../../components/Next.astro";
+import Base from "../../layouts/Base.astro";
+import { settings } from "../../lib/content.ts";
+---
+
+<Base
+  title="Thank you"
+  description="You’re signed up for the Set Aflame Ministries newsletter."
+  share="letter"
+  newsletter={false}
+>
+  <Letterhead title="Thank you">
+    <p class="lede">You’re on the list. The next newsletter will come to your inbox.</p>
+    <p>
+      If it doesn’t show up, look in your spam folder, or write to <a href={`mailto:${settings.email}`}
+        >{settings.email}</a
+      >.
+    </p>
+    <a class="more" href="/stories">Read a story while you’re here</a>
+  </Letterhead>
+  <Next step="pray" />
+</Base>

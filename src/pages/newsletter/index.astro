@@ -1,0 +1,22 @@
+---
+import Letterhead from "../../components/Letterhead.astro";
+import Newsletter from "../../components/Newsletter.astro";
+import Next from "../../components/Next.astro";
+import Todo from "../../components/Todo.astro";
+import Base from "../../layouts/Base.astro";
+---
+
+<Base
+  title="Newsletter"
+  description="Stories, prayer points and news about the churches being built, by email."
+  share="letter"
+  newsletter={false}
+>
+  <Letterhead title="Newsletter">
+    <p class="lede">Stories, prayer points and news about the churches being built.</p>
+    <Newsletter title="Sign up" />
+    <Todo text="TODO: how often it goes out" />
+    <p class="note">We use your address for the newsletter and nothing else. Every email has a link to stop it.</p>
+  </Letterhead>
+  <Next step="pray" text="You don’t have to wait for the first email. See what to pray for today." />
+</Base>
