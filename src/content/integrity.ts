@@ -15,28 +15,6 @@ interface Reference {
   read: (data: Record<string, any>) => (string | undefined)[];
 }
 
-/** The parts of one church, in the order they are built, with that project's own prices. */
-export function projectParts(project: Record<string, any>, components: Entry[]) {
-  const overrides: { componentId: string; priceUsd?: number; zeffyFormUrl?: string }[] =
-    project.componentOverrides ?? [];
-  return components
-    .filter(({ data }) => data.tier === project.tier)
-    .map(({ id, data }) => {
-      const own = overrides.find(({ componentId }) => componentId === id);
-      return {
-        id,
-        name: data.name as string,
-        what: data.what as string,
-        why: data.why as string,
-        layer: data.svgLayerId as string,
-        order: data.constructionOrder as number,
-        priceUsd: (own?.priceUsd ?? data.priceUsd) as number,
-        formUrl: own?.zeffyFormUrl,
-      };
-    })
-    .sort((a, b) => a.order - b.order);
-}
-
 const isTodo = (value: string) => value.startsWith("TODO: ");
 
 const REFERENCES: Reference[] = [
@@ -44,13 +22,6 @@ const REFERENCES: Reference[] = [
   { from: "ministries", to: "stats", read: (d) => d.statIds },
   { from: "ministries", to: "stories", read: (d) => [d.featuredStory] },
   { from: "ministries", to: "media", read: (d) => [d.printId] },
-  { from: "churchProjects", to: "countries", read: (d) => [d.country] },
-  { from: "churchProjects", to: "media", read: (d) => d.mediaIds },
-  {
-    from: "churchProjects",
-    to: "buildingComponents",
-    read: (d) => (d.componentOverrides ?? []).map((o: { componentId: string }) => o.componentId),
-  },
   { from: "stories", to: "ministries", read: (d) => [d.ministry] },
   { from: "stories", to: "countries", read: (d) => [d.country] },
   { from: "stories", to: "media", read: (d) => d.mediaIds },
@@ -76,15 +47,13 @@ export function findProblems(collections: Collections): string[] {
     }
   }
 
-  // The parts of a building have to add up to the goal, or the drawing would lie about what is left.
-  for (const { id, data } of collections.churchProjects ?? []) {
-    const total = projectParts(data, collections.buildingComponents ?? []).reduce(
-      (sum, part) => sum + part.priceUsd,
-      0,
-    );
-    if (total !== data.goalUsd) {
-      problems.push(`churchProjects/${id} has a goal of ${data.goalUsd}, but its parts cost ${total}`);
-    }
+  // A church costs its size, so its parts have to add up to that.
+  const totals = new Map<number, number>();
+  for (const { data } of collections.buildingComponents ?? []) {
+    totals.set(data.tier, (totals.get(data.tier) ?? 0) + data.priceUsd);
+  }
+  for (const [tier, total] of totals) {
+    if (total !== tier) problems.push(`The parts of a $${tier} church cost $${total}`);
   }
 
   return problems;

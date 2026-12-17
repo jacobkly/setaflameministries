@@ -22,9 +22,6 @@ const PAIRS: [string, string, number][] = [
   ["on-warm", "bg-warm", TEXT],
   ["focus", "bg", GRAPHIC],
   ["focus", "bg-raised", GRAPHIC],
-  ["status-funded", "bg", TEXT],
-  ["status-partial", "bg", TEXT],
-  ["status-open", "bg", TEXT],
 ];
 
 export function luminance(hex: string): number {

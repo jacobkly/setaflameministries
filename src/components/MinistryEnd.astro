@@ -4,9 +4,10 @@ import type { CollectionEntry } from "astro:content";
 import Faq from "./Faq.astro";
 import Gift from "./Gift.astro";
 import Next from "./Next.astro";
+import Others from "./Others.astro";
 import Stats from "./Stats.astro";
 import Stories from "./Stories.astro";
-import { stories } from "../lib/content.ts";
+import { ministries, stories } from "../lib/content.ts";
 
 interface Props {
   ministry: CollectionEntry<"ministries">;
@@ -28,7 +29,7 @@ const related = stories
   <Stats ids={statIds} />
 </section>
 
-<Gift ministry={ministry}><slot name="gift" /></Gift>
+<Gift ministry={ministry} />
 
 {
   faq.length > 0 && (
@@ -50,6 +51,12 @@ const related = stories
     </section>
   )
 }
+
+<Others
+  label="More of our work"
+  links={ministries.filter(({ id }) => id !== ministry.id).map(({ id, data }) => ({ href: `/work/${id}`, text: data.name }))}
+  all={{ href: "/work", text: "See all of it" }}
+/>
 
 <Next
   step={next}

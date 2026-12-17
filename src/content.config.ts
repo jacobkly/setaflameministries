@@ -10,7 +10,6 @@ export const collections = {
   stories: defineCollection({ loader: markdown("stories"), schema: schemas.story }),
   leaders: defineCollection({ loader: markdown("leaders"), schema: schemas.leader }),
   stats: defineCollection({ loader: json("stats"), schema: schemas.stat }),
-  churchProjects: defineCollection({ loader: json("churchProjects"), schema: schemas.churchProject }),
   buildingComponents: defineCollection({
     loader: json("buildingComponents"),
     schema: schemas.buildingComponent,

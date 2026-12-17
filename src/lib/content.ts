@@ -1,6 +1,5 @@
 /** Reads the content files and turns them into words for the pages. */
 import { getCollection, getEntry, type CollectionEntry } from "astro:content";
-import { projectParts } from "../content/integrity.ts";
 
 const money = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -75,11 +74,10 @@ function asOf(value: string) {
   return value.length === 4 ? `as of ${value}` : `as of ${date(value)}`;
 }
 
-/** Every church project with its parts, in order. */
 const components = await getCollection("buildingComponents");
-export const churches = (await getCollection("churchProjects")).map((entry) => ({
-  ...entry,
-  parts: projectParts(entry.data, components),
-}));
-/** The parts of a church of one size, before anyone has given to it. */
-export const tierParts = (tier: number) => projectParts({ tier }, components);
+/** The parts of a church of one size, in the order they are built. */
+export const tierParts = (tier: number) =>
+  components
+    .filter(({ data }) => data.tier === tier)
+    .map(({ data: { svgLayerId, constructionOrder, ...part } }) => ({ ...part, layer: svgLayerId, order: constructionOrder }))
+    .sort((a, b) => a.order - b.order);

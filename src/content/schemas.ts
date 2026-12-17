@@ -119,31 +119,6 @@ export const buildingComponent = z.strictObject({
   sample,
 });
 
-export const churchProject = z.strictObject({
-  displayName: text,
-  country,
-  believers: z.number().int().positive(),
-  tier,
-  goalUsd: usd,
-  zeffyFormUrl: orTodo(zeffyFormUrl),
-  componentOverrides: z
-    .array(
-      z.strictObject({
-        componentId: id,
-        priceUsd: usd.optional(),
-        zeffyFormUrl: zeffyFormUrl.optional(),
-      }),
-    )
-    .optional(),
-  status: z.enum(["waiting", "funding", "building", "complete"]),
-  /** Typed in by hand from Zeffy, with the day it was read. The page shows both. */
-  raisedUsd: z.number().nonnegative(),
-  raisedAsOf: isoDate,
-  mediaIds: z.array(id),
-  updates: z.array(z.strictObject({ date: isoDate, body: text })),
-  sample,
-});
-
 export const story = z
   .strictObject({
     title: text,

@@ -1,15 +1,13 @@
 ---
 import Builder from "../../../components/Builder.astro";
-import ChurchRow from "../../../components/ChurchRow.astro";
 import MinistryEnd from "../../../components/MinistryEnd.astro";
 import Opening from "../../../components/Opening.astro";
 import Stages from "../../../components/Stages.astro";
 import Base from "../../../layouts/Base.astro";
-import { churches, ministry, tierParts } from "../../../lib/content.ts";
+import { ministry } from "../../../lib/content.ts";
 
 const building = ministry("churches");
 const { name, tagline, stages } = building.data;
-const active = churches.filter(({ data }) => data.status !== "complete");
 const SIZES = [
   { tier: 2000, price: "$2,000", people: "50 to 100 people" },
   { tier: 10000, price: "About $10,000", people: "200 to 350 people" },
@@ -47,22 +45,13 @@ const SIZES = [
     {
       SIZES.map(({ tier }) => (
         <div class={`size size-${tier}`}>
-          <Builder id={`size-${tier}`} tier={tier} parts={tierParts(tier)} />
+          <Builder tier={tier} />
         </div>
       ))
     }
   </section>
 
-  <section class="section active" id="churches">
-    <h2>Churches being built now</h2>
-    <p class="lede">Orange parts are paid for. Gifts fill each building from the ground up.</p>
-    <div><ChurchRow projects={active} /></div>
-    <a class="more" href="/work/churches/completed">See the churches that are finished</a>
-  </section>
-
-  <MinistryEnd ministry={building} numbers="Churches that have started so far">
-    <a class="button" href="#churches" slot="gift">Pick a church</a>
-  </MinistryEnd>
+  <MinistryEnd ministry={building} numbers="Churches that have started so far" />
 </Base>
 
 <script>
@@ -81,8 +70,7 @@ const SIZES = [
     line-height: 1.02;
   }
 
-  .sizes,
-  .active {
+  .sizes {
     display: grid;
     gap: var(--space-4);
   }

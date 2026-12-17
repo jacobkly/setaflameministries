@@ -7,7 +7,6 @@ async function validate() {
     stories: await getCollection("stories"),
     leaders: await getCollection("leaders"),
     stats: await getCollection("stats"),
-    churchProjects: await getCollection("churchProjects"),
     buildingComponents: await getCollection("buildingComponents"),
     pastors: await getCollection("pastors"),
     countries: await getCollection("countries"),

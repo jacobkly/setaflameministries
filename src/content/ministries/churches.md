@@ -7,7 +7,7 @@ printId: church
 givingUnit:
   label: Build a church
   rangeUsd: [2000, 10000]
-zeffyFormUrl: "TODO: each church project gets its own Zeffy form, needs admin access"
+zeffyFormUrl: "TODO: the Build a Church form on Zeffy, needs admin access"
 stages:
   - title: Bible school
     body: Believers are trained in Bible school.
@@ -20,15 +20,13 @@ stages:
   - title: An application
     body: The leader applies to the partner ministry and must meet its requirements.
   - title: A building
-    body: Approved churches get a building, funded project by project.
+    body: Approved churches get a building.
 faq:
   - q: Can I pay for one part of the building?
-    a: You can pick any part to see what it is and what it costs. Gifts to a church fill the building in order of construction, so we can’t promise that yours buys one exact part.
+    a: You can pick any part to see what it is and what it costs. Your gift goes toward building a church, so we can’t promise that it buys that exact part.
   - q: Can I give to one specific church?
-    a: "TODO: confirm with the leaders. The plan is one giving form for each church"
-  - q: Who owns the building?
     a: "TODO: answer from the leaders"
-  - q: What happens if a church gets more than it needs?
+  - q: Who owns the building?
     a: "TODO: answer from the leaders"
 statIds: [church-plants, believers-in-plants]
 prayer:

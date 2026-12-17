@@ -1,6 +1,6 @@
 /**
- * Draws a church as an isometric block print, one layer for each part. The layers can stand apart,
- * so every part can be seen, or stand together as a finished building. Runs at build time.
+ * Draws a church as an isometric block print, one layer for each part, standing apart so that every
+ * part can be seen. Runs at build time.
  */
 
 type Point = [x: number, y: number];
@@ -19,8 +19,6 @@ export interface Layer {
   label: Point;
   /** How far the layer is moved to stand apart from the one below it. */
   shift: Point;
-  /** The area that is inked when the part is paid for by this share, from 0 to 1. */
-  share: (part: number) => string;
 }
 
 const UNIT = 30;
@@ -47,7 +45,7 @@ function randomFrom(seed: number) {
   return () => (state = (state * 48271) % 2147483647) / 2147483647;
 }
 
-export function drawChurch(tier: Tier, { apart }: { apart: boolean }) {
+export function drawChurch(tier: Tier) {
   const { width, depth, rise, windows, trusses } = SIZES[tier];
   const random = randomFrom(tier + 7);
   const big = tier === 10000;
@@ -119,22 +117,8 @@ export function drawChurch(tier: Tier, { apart }: { apart: boolean }) {
   };
 
   const layers: Layer[] = [];
-  const left = iso([0, depth, 0]);
-  const right = iso([width, 0, 0]);
-  const add = (
-    id: string,
-    { shapes }: { shapes: Shape[] },
-    shift: Point,
-    label: Point,
-    share?: Layer["share"],
-  ) => {
-    // Most parts fill from left to right.
-    const across = (part: number) => {
-      const x = left[0] - 60 + (right[0] - left[0] + 120) * part;
-      return `M${left[0] - 200} -900H${x.toFixed(0)}L${(x - 18).toFixed(0)} 900H${left[0] - 200}z`;
-    };
-    layers.push({ id, shapes, shift: apart ? shift : [0, 0], label, share: share ?? across });
-  };
+  const add = (id: string, { shapes }: { shapes: Shape[] }, shift: Point, label: Point) =>
+    layers.push({ id, shapes, shift, label });
 
   // Foundation: a ring of stone with packed earth inside.
   {
@@ -271,28 +255,26 @@ export function drawChurch(tier: Tier, { apart }: { apart: boolean }) {
   ];
   {
     const { shapes, face, hole, cuts } = layer();
-    if (apart) {
-      face(...gable(0));
-      cuts(
-        Array.from({ length: 16 }, (_, i): [Spot, Spot] => {
-          const y = (depth * (i + 0.5)) / 16;
-          const top = HEIGHT + rise * (1 - Math.abs(y - depth / 2) / (depth / 2));
-          return [
-            [0, y, 0.1],
-            [0, y, top * (0.75 + random() * 0.2)],
-          ];
-        }),
-        7,
-      );
-      face([0, 0, 0], [width, 0, 0], [width, 0, HEIGHT], [0, 0, HEIGHT]);
-      cuts(
-        Array.from({ length: width * 2 }, (_, i): [Spot, Spot] => [
-          [(i + 0.5) / 2, 0, 0.1],
-          [(i + 0.5) / 2, 0, HEIGHT * (0.6 + random() * 0.35)],
-        ]),
-        7,
-      );
-    }
+    face(...gable(0));
+    cuts(
+      Array.from({ length: 16 }, (_, i): [Spot, Spot] => {
+        const y = (depth * (i + 0.5)) / 16;
+        const top = HEIGHT + rise * (1 - Math.abs(y - depth / 2) / (depth / 2));
+        return [
+          [0, y, 0.1],
+          [0, y, top * (0.75 + random() * 0.2)],
+        ];
+      }),
+      7,
+    );
+    face([0, 0, 0], [width, 0, 0], [width, 0, HEIGHT], [0, 0, HEIGHT]);
+    cuts(
+      Array.from({ length: width * 2 }, (_, i): [Spot, Spot] => [
+        [(i + 0.5) / 2, 0, 0.1],
+        [(i + 0.5) / 2, 0, HEIGHT * (0.6 + random() * 0.35)],
+      ]),
+      7,
+    );
     face([0, depth, 0], [width, depth, 0], [width, depth, HEIGHT], [0, depth, HEIGHT]);
     cuts(bricks(width, HEIGHT, (x, z) => [x, depth, z], false), 4.2);
     for (const opening of openings) hole(...windowAt(opening, depth));
@@ -305,19 +287,13 @@ export function drawChurch(tier: Tier, { apart }: { apart: boolean }) {
       2.4,
     );
     hole(...doorAt(width));
-    // Walls fill from the ground up.
-    const share = (part: number) => {
-      const z = (HEIGHT + rise) * part;
-      const top = [iso([0, depth, z]), iso([width, depth, z]), iso([width, 0, z])];
-      return path([...top, [right[0] + 40, 900], [left[0] - 40, 900]]);
-    };
-    add("walls", { shapes }, [0, -gaps.walls], iso([0, depth, HEIGHT / 2]), share);
+    add("walls", { shapes }, [0, -gaps.walls], iso([0, depth, HEIGHT / 2]));
   }
 
   // Doors and windows stand just outside the holes they fit in.
   {
     const { shapes, face, hole, cuts } = layer();
-    const out = apart ? 1.5 : 0;
+    const out = 1.5;
     for (const opening of openings) {
       const [x0, x1] = opening;
       face(...windowAt(opening, depth + out, 0.12));
@@ -360,7 +336,7 @@ export function drawChurch(tier: Tier, { apart }: { apart: boolean }) {
       });
       shapes.push({ kind: "face", d: path(star) });
     }
-    if (apart) add("lights", { shapes }, [0, -gaps.lights], iso([width - 0.6, y, z]));
+    add("lights", { shapes }, [0, -gaps.lights], iso([width - 0.6, y, z]));
   }
 
   // Roof structure: a row of trusses, tied together along the top and the sides.
@@ -384,7 +360,7 @@ export function drawChurch(tier: Tier, { apart }: { apart: boolean }) {
     ]) {
       beam([0, y, z], [width, y, z], 5);
     }
-    if (apart) add("roof-structure", { shapes }, [0, -gaps.trusses], iso([0, depth, HEIGHT]));
+    add("roof-structure", { shapes }, [0, -gaps.trusses], iso([0, depth, HEIGHT]));
   }
 
   // Roofing: metal sheets, with a cut along every fold.

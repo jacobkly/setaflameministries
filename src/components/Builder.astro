@@ -3,77 +3,51 @@
 import ChurchDrawing from "./ChurchDrawing.astro";
 import Give from "./Give.astro";
 import Sheet from "./Sheet.astro";
-import { usd } from "../lib/content.ts";
+import { known, ministry, tierParts, usd } from "../lib/content.ts";
 import type { Tier } from "../lib/church-drawing.ts";
-import type { State } from "../lib/funding.ts";
-
-interface Part {
-  id: string;
-  name: string;
-  what: string;
-  why: string;
-  layer: string;
-  order: number;
-  priceUsd: number;
-  /** This part's own giving form, if it has one. */
-  formUrl?: string;
-  state?: State;
-  percent?: number;
-}
 
 interface Props {
-  id: string;
   tier: Tier;
-  /** With a state for each part if this is a real church. */
-  parts: Part[];
-  /** The giving form of this church. Leave it out to point to the churches being built instead. */
-  form?: string;
-  name?: string;
 }
 
-const { id, tier, parts, form, name } = Astro.props;
-const words = ({ state, percent }: Part) =>
-  ({ funded: "Funded", partial: `${percent}% funded`, open: "Not funded yet" })[state!];
-const items = parts.map((part) => ({ ...part, sheet: `${id}-${part.layer}`, said: part.state && words(part) }));
+const { tier } = Astro.props;
+const parts = tierParts(tier).map((part) => ({ ...part, sheet: `${tier}-${part.layer}` }));
+const form = known(ministry("churches").data.zeffyFormUrl);
 ---
 
 <div class="builder">
   <div class="drawing">
-    <ChurchDrawing id={id} tier={tier} parts={items} />
+    <ChurchDrawing tier={tier} parts={parts} />
   </div>
-  <div class:list={["list", { tall: form !== undefined }]}>
-    <slot />
+  <div class="list">
     <ol>
       {
-        items.map((part) => (
+        parts.map(({ sheet, order, name, priceUsd }) => (
           <li>
-            <button class={part.state} type="button" popovertarget={part.sheet}>
-              <span class="order" style={{ "--part": `${part.percent ?? 0}%` }}>
-                {part.order}
-              </span>
-              <span class="name">{part.name}</span>
-              <span class="price">{usd(part.priceUsd)}</span>
-              {part.said && <span class="said">{part.said}</span>}
+            <button type="button" popovertarget={sheet}>
+              <span class="order">{order}</span>
+              <span class="name">{name}</span>
+              <span class="price">{usd(priceUsd)}</span>
             </button>
           </li>
         ))
       }
     </ol>
+    {parts.some(({ sample }) => sample) && <p class="note">Made-up prices. The real ones are still to come.</p>}
   </div>
   {
-    items.map((part) => (
-      <Sheet id={part.sheet} title={part.name}>
-        <p class="amount display">{usd(part.priceUsd)}</p>
+    parts.map(({ sheet, name, what, why, priceUsd }) => (
+      <Sheet id={sheet} title={name}>
+        <p class="amount display">{usd(priceUsd)}</p>
         <p>
-          {part.what} {part.why}
+          {what} {why}
         </p>
-        {part.said && <p class="note">{part.said}. Gifts fill the building in order of construction.</p>}
-        {form === undefined ? (
-          <a class="button" href="#churches">
-            See the churches being built
-          </a>
+        {form ? (
+          <Give form={form} label="Help build a church" />
         ) : (
-          part.state !== "funded" && <Give form={part.formUrl ?? form} label={`Give to ${name}`} />
+          <a class="button" href="#gift">
+            Help build a church
+          </a>
         )}
       </Sheet>
     ))
@@ -96,6 +70,10 @@ const items = parts.map((part) => ({ ...part, sheet: `${id}-${part.layer}`, said
     display: grid;
     gap: var(--space-3);
     align-content: start;
+  }
+
+  .note {
+    margin-top: calc(-1 * var(--space-1));
   }
 
   li {
@@ -131,33 +109,12 @@ const items = parts.map((part) => ({ ...part, sheet: `${id}-${part.layer}`, said
     line-height: 1;
   }
 
-  .funded .order {
-    background: var(--status-funded);
-  }
-
-  .partial .order {
-    background: linear-gradient(to top, var(--status-partial) var(--part), var(--text) var(--part));
-  }
-
-  .open .order {
-    background: none;
-    border: 2px dashed var(--status-open);
-    color: var(--text);
-  }
-
   .name,
   .price {
     font-family: var(--font-display);
     font-size: var(--size-h3);
     font-weight: var(--weight-display);
     line-height: 1;
-  }
-
-  .said {
-    grid-column: 2 / 4;
-    color: var(--text-muted);
-    font-size: var(--size-caption);
-    line-height: 1.3;
   }
 
   li button:is(:hover, .is-on) :is(.name, .price) {
@@ -184,13 +141,6 @@ const items = parts.map((part) => ({ ...part, sheet: `${id}-${part.layer}`, said
       position: sticky;
       top: calc(var(--header) + var(--space-2));
       align-self: start;
-    }
-
-    /* Taller than most windows, so it scrolls to its end first and then stays there. */
-    .tall {
-      top: auto;
-      bottom: var(--space-4);
-      align-self: end;
     }
 
     li button {
