@@ -1,0 +1,42 @@
+---
+import { copy } from "../../lab/copy.ts";
+
+interface Props {
+  current: "a" | "b" | "c";
+}
+
+const styles = [
+  ["a", "Afterglow"],
+  ["b", "Block print"],
+  ["c", "Vigil"],
+];
+const { settings } = copy;
+const { current } = Astro.props;
+---
+
+<footer class="footer" id="about">
+  <p class="footer-name">{settings.legalName}</p>
+  <dl class="footer-legal">
+    <div><dt>EIN</dt><dd>{settings.ein}</dd></div>
+    <div><dt>Nonprofit status</dt><dd>{settings.nonprofitStatement}</dd></div>
+    <div><dt>Privacy</dt><dd>TODO: the privacy page comes in M5</dd></div>
+  </dl>
+  <ul class="footer-links">
+    <li><a href={`mailto:${settings.email}`}>{settings.email}</a></li>
+    <li><a href={settings.instagramUrl}>Instagram</a></li>
+  </ul>
+  <nav class="footer-lab" aria-label="Draft styles">
+    <p>This is a draft in one of three styles.</p>
+    <ul>
+      {
+        styles.map(([id, name]) => (
+          <li>
+            <a href={`/lab/${id}/`} aria-current={id === current ? "page" : undefined}>
+              {id.toUpperCase()}. {name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</footer>

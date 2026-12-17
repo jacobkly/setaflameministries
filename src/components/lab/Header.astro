@@ -1,0 +1,32 @@
+---
+import { copy } from "../../lab/copy.ts";
+
+const links = [
+  ["Work", "#work"],
+  ["Where we serve", "#where"],
+  ["Stories", "#story"],
+  ["About", "#about"],
+];
+---
+
+<header class="header">
+  <a class="header-name" href="#main">Set Aflame</a>
+  <button class="header-menu" type="button" popovertarget="menu">Menu</button>
+  <nav class="header-nav" id="menu" popover aria-label="Main">
+    <button class="header-close" type="button" popovertarget="menu" popovertargetaction="hide">
+      Close
+    </button>
+    <ul>
+      {links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+    </ul>
+  </nav>
+  <a class="button header-give" href={copy.settings.generalFundUrl}>Give</a>
+</header>
+
+<script>
+  // The links stay on this page, so the phone menu has to close itself.
+  const menu = document.getElementById("menu")!;
+  menu.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("a") && menu.matches(":popover-open")) menu.hidePopover();
+  });
+</script>

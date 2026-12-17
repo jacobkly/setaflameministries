@@ -1,0 +1,16 @@
+---
+import { copy } from "../../lab/copy.ts";
+---
+
+<form class="newsletter">
+  <!-- Disabled until settings.json holds the Mailchimp address. -->
+  <fieldset disabled>
+    <legend>Get the newsletter</legend>
+    <label for="email">Email address</label>
+    <div class="newsletter-row">
+      <input id="email" name="EMAIL" type="email" autocomplete="email" required />
+      <button class="button" type="submit">Sign up</button>
+    </div>
+  </fieldset>
+  <p class="note">{copy.settings.mailchimpActionUrl}</p>
+</form>
