@@ -6,7 +6,8 @@ const problems: string[] = [];
 for (const file of await listFiles("src")) {
   if (!/\.(md|json|astro)$/.test(file)) continue;
   const text = await readFile(file, "utf8");
-  const todos = text.match(/TODO: [^"<\n]+/g) ?? [];
+  // Code that only passes a TODO on, as in `TODO: ${line}`, isn't one itself.
+  const todos = text.match(/TODO: (?!\$)[^"<\n]+/g) ?? [];
   problems.push(...todos.map((todo) => `${file}: ${todo}`));
   if (/^placeholder: true$/m.test(text)) problems.push(`${file}: is a placeholder`);
   const samples = text.match(/"sample": true/g)?.length ?? 0;
@@ -14,6 +15,9 @@ for (const file of await listFiles("src")) {
 }
 if (/noindex/.test(await readFile("src/layouts/Base.astro", "utf8"))) {
   problems.push("src/layouts/Base.astro: still tells search engines to stay away");
+}
+if (/^Disallow: \/$/m.test(await readFile("public/robots.txt", "utf8"))) {
+  problems.push("public/robots.txt: still tells search engines to stay away");
 }
 
 if (problems.length > 0) {
