@@ -289,6 +289,43 @@ async function checkKeyboard(chrome: Chrome, route: string) {
   return problems;
 }
 
+/** A Give button opens Zeffy's form in a pop-up. Zeffy itself is blocked, so nothing is sent there. */
+async function checkGiving(chrome: Chrome, route: string) {
+  const problems: string[] = [];
+  for (const width of [375, 1440]) {
+    const { page } = await visit(chrome, route, { width });
+    const say = (text: string) => problems.push(`${width} px: ${text}`);
+    await page.send("Network.setBlockedURLs", { urls: ["*zeffy.com*"] });
+    // Opening a church part's form closes its card, so there the focus goes back to what opened the card.
+    const names = await page.evaluate<string[]>(`(() => {
+      window.gifts = [...document.querySelectorAll("a[data-form]")].map((item) => {
+        const card = item.closest("[popover]");
+        return { item, card, from: card ? document.querySelector('[popovertarget="' + card.id + '"]') : item };
+      });
+      return gifts.map(({ item }) => item.textContent.trim());
+    })()`);
+    for (const [i, name] of names.entries()) {
+      await page.evaluate(`gifts[${i}].card?.showPopover(); gifts[${i}].item.focus()`);
+      await press(page, "Enter", 13, "\r");
+      const opened = await page.evaluate<boolean>(`(() => {
+        const dialog = document.querySelector(".give-form");
+        const frames = [...dialog.querySelectorAll("iframe")].map(({ src }) => src);
+        return dialog.open && dialog.contains(document.activeElement) &&
+          frames.join() === gifts[${i}].item.dataset.form &&
+          dialog.querySelector("h2").textContent === gifts[${i}].item.textContent.trim();
+      })()`);
+      if (!opened) say(`Enter doesn't open the form: ${name}`);
+      await press(page, "Escape", 27);
+      const back = await page.evaluate<boolean>(
+        `!document.querySelector(".give-form").open && document.activeElement === gifts[${i}].from`,
+      );
+      if (!back) say(`Escape doesn't close the form and go back to its button: ${name}`);
+    }
+    await page.close();
+  }
+  return problems;
+}
+
 /** The bar leaves on the way down and is back after the first scroll up. */
 async function checkHeader(chrome: Chrome, route: string) {
   const { page } = await visit(chrome, route, { width: 375 });
@@ -335,6 +372,7 @@ async function work() {
         axe: await checkAxe(chrome, route),
         "without motion or JavaScript": await checkStill(chrome, route),
         keyboard: await checkKeyboard(chrome, route),
+        giving: await checkGiving(chrome, route),
         header: await checkHeader(chrome, route),
       };
       if (shots) await shoot(chrome, route);
