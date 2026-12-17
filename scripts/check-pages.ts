@@ -12,7 +12,7 @@ import { gzipSync } from "node:zlib";
 import { launch, serve, sleep, type Page } from "./chrome.ts";
 
 const OUT = "docs/screens";
-const HEIGHTS: Record<number, number> = { 320: 568, 375: 812, 768: 1024, 1440: 900 };
+const HEIGHTS: Record<number, number> = { 320: 568, 375: 812, 768: 1024, 1024: 768, 1440: 900 };
 /** Shown one at a time, by hovering or by picking a size. CSS does that, so nothing is lost. */
 const SWAPS = ".works .print, .size";
 const MAX_FONTS = 4;
@@ -32,7 +32,9 @@ const shots = args.includes("--shots");
 const wanted = args.filter((arg) => !arg.startsWith("--"));
 const files = await Array.fromAsync(glob("**/*.html", { cwd: "dist" }));
 const built = files.map((file) => `/${file.replaceAll("\\", "/").replace(/(^|\/)index\.html$/, "")}`).sort();
-const routes = wanted.length ? built.filter((route) => wanted.includes(route)) : built;
+const unknown = wanted.filter((route) => !built.includes(route));
+if (unknown.length || !built.length) throw new Error(`Not in dist/: ${unknown.join(", ") || "any page"}`);
+const routes = wanted.length ? wanted : built;
 
 const axe = await readFile(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const server = await serve("dist");
@@ -82,6 +84,16 @@ async function checkLayout(chrome: Chrome, route: string) {
       })
       .map((item) => item.textContent.trim().slice(0, 60))`);
     problems.push(...cut.map((text) => `${width} px: runs off the side: ${text}`));
+    const wide = await page.evaluate<string[]>(`[...document.querySelectorAll(
+      "main :is(h1, h2, h3, p, dt, dd, button, .button):not(.hidden-label)")]
+      .filter((item) => {
+        if (!item.checkVisibility() || getComputedStyle(item).display.startsWith("inline")) return false;
+        const words = document.createRange();
+        words.selectNodeContents(item);
+        return words.getBoundingClientRect().right > item.getBoundingClientRect().right + 1;
+      })
+      .map((item) => item.textContent.trim().slice(0, 60))`);
+    problems.push(...wide.map((text) => `${width} px: a word is wider than its column: ${text}`));
     problems.push(...errors.map((error) => `${width} px: ${error}`));
     await page.close();
   }
