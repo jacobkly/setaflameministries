@@ -1,16 +1,20 @@
 ---
 import Next from "../../components/Next.astro";
 import Opening from "../../components/Opening.astro";
+import Plate from "../../components/Plate.astro";
 import Rows from "../../components/Rows.astro";
 import Todo from "../../components/Todo.astro";
+import WithArrow from "../../components/WithArrow.astro";
 import Base from "../../layouts/Base.astro";
+import { isTodo, leaders } from "../../lib/content.ts";
 import { cutTop } from "../../lib/cuts.ts";
 
 const ROWS = [
-  { href: "/about/leadership", title: "Leadership", text: "Who leads the ministry, and the local church each of them serves in." },
   { href: "/about/beliefs", title: "What we believe", text: "Jesus, the Bible, the local church and who we work with." },
   { href: "/about/accountability", title: "Accountability", text: "What happens to a gift, and who holds us to it." },
 ];
+/** The people who lead. The whole team is on its own page. */
+const faces = leaders.filter(({ data }) => data.core && !isTodo(data.portraitId));
 ---
 
 <Base
@@ -28,6 +32,24 @@ const ROWS = [
       To set a flame in the darkest of places by proclaiming Jesus to the unreached, serving the persecuted, and
       equipping the church.
     </p>
+  </section>
+
+  <section class="section leaders">
+    <h2>
+      <a href="/about/leadership"><WithArrow text="Leadership" /></a>
+    </h2>
+    <p>Meet the people who lead the ministry, and see which local church each of them serves in.</p>
+    <span class="button" aria-hidden="true">Meet the leaders</span>
+    <ul>
+      {
+        faces.map(({ data }) => (
+          <li>
+            <Plate id={data.portraitId} sizes="(min-width: 64rem) 22vw, 32vw" silent />
+            <p>{data.name}</p>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section class="section split">
@@ -88,6 +110,52 @@ const ROWS = [
     line-height: 0.95;
   }
 
+  /* All of it is one link, and the button says so. */
+  .leaders {
+    position: relative;
+    display: grid;
+    gap: var(--space-2) var(--space-4);
+    justify-items: start;
+  }
+
+  .leaders a {
+    text-decoration: none;
+  }
+
+  .leaders a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .leaders:hover h2 {
+    color: var(--accent);
+  }
+
+  .leaders:hover .button {
+    background: var(--text);
+  }
+
+  .leaders > p {
+    max-width: 26rem;
+  }
+
+  .leaders ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-1);
+    width: 100%;
+    margin-top: var(--space-2);
+  }
+
+  .leaders li {
+    display: grid;
+    gap: var(--space-1);
+    align-content: start;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
   .ways div {
     display: grid;
     gap: var(--space-1) var(--space-4);
@@ -125,6 +193,25 @@ const ROWS = [
   @media (min-width: 64rem) {
     .ways div {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    /* The words on the left, the faces beside them. */
+    .leaders {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-rows: 1fr auto auto;
+      column-gap: var(--space-8);
+    }
+
+    .leaders h2 {
+      align-self: end;
+      font-size: min(var(--size-h1), 7vw);
+    }
+
+    .leaders ul {
+      grid-row: 1 / 4;
+      grid-column: 2;
+      gap: var(--space-2);
+      margin: 0;
     }
 
     .light {
