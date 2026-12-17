@@ -23,9 +23,10 @@ const { step, text = LINES[step] } = Astro.props;
 </a>
 
 <style>
+  /* The gap leaves room for the tail of the y in "Pray". */
   .next {
     display: grid;
-    gap: var(--space-3);
+    gap: calc(var(--size-display) * 0.5);
     margin-top: var(--space-8);
     padding: var(--space-12) var(--gutter) var(--space-6);
     text-decoration: none;
