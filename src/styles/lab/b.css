@@ -405,10 +405,10 @@
 /* 5 and 6. Solid orange */
 .proof,
 .part {
-  --focus: var(--on-accent);
+  --focus: var(--on-warm);
 
   background: var(--bg-warm);
-  color: var(--on-accent);
+  color: var(--on-warm);
 }
 
 .proof {
