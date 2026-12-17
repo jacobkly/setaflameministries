@@ -1,10 +1,13 @@
 ---
+import { contentChecked } from "../content/validate.ts";
+
 interface Props {
   title: string;
   description: string;
 }
 
 const { title, description } = Astro.props;
+await contentChecked;
 ---
 
 <!doctype html>
