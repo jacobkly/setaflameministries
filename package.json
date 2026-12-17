@@ -13,6 +13,7 @@
     "check:contrast": "node scripts/check-contrast.ts",
     "check:privacy": "node scripts/check-privacy.ts",
     "check:launch": "node scripts/check-launch.ts",
+    "lab:shots": "node scripts/lab-shots.ts",
     "build": "npm run typecheck && npm run check:contrast && astro build && npm run check:privacy",
     "preview": "astro preview"
   },
