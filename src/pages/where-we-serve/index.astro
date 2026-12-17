@@ -1,0 +1,283 @@
+---
+/** The four countries: on the map, in a list next to it, and one print each further down. */
+import Next from "../../components/Next.astro";
+import Plate from "../../components/Plate.astro";
+import Sheet from "../../components/Sheet.astro";
+import WorldMap from "../../components/WorldMap.astro";
+import Base from "../../layouts/Base.astro";
+import { art } from "../../lib/art.ts";
+import { countries, countryNames } from "../../lib/content.ts";
+import { cutBottom, cutRight } from "../../lib/cuts.ts";
+
+const places = await Promise.all(
+  countries.map(async ({ id, data }) => {
+    const { light, caption } = await art(data.heroMediaId);
+    return { id, ...data, light: light.map((part) => `${part}%`).join(" "), caption };
+  }),
+);
+const year = places[0]!.wwlYear;
+---
+
+<Base
+  title="Where we serve"
+  description={`We work in ${countryNames}, four of the hardest places in the world to follow Jesus.`}
+  share="nepal"
+>
+  <section class="atlas" style={{ "--cut": cutBottom(12) }}>
+    <h1>Where we serve</h1>
+    <div class="map"><WorldMap sheets="map" /></div>
+    <div class="plate" style={{ "--side": cutRight(17) }}>
+      <p>All four countries are on the {year} World Watch List. Pick one to see what we do there.</p>
+      <ol>
+        {
+          places.map(({ id, name, wwlRank }) => (
+            <li>
+              <button type="button" popovertarget={`map-${id}`} aria-label={`${name}, number ${wwlRank}`}>
+                <span class="name">{name}</span>
+                <span class="rank">No. {wwlRank}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="note">
+        Ranks: Open Doors, World Watch List {year}. Borders are approximate and imply no position.
+      </p>
+    </div>
+  </section>
+  {
+    places.map(({ id, name, wwlRank, wwlYear, workLine, heroMediaId, light }) => (
+      <Sheet id={`map-${id}`} title={name}>
+        <div class="view" style={{ "--light": light }}>
+          <Plate id={heroMediaId} sizes="(min-width: 64rem) 22rem, 90vw" />
+        </div>
+        <p class="note">
+          No. {wwlRank} on the {wwlYear} World Watch List
+        </p>
+        <p>{workLine}</p>
+        <a class="button" href={`/where-we-serve/${id}`}>
+          Open {name}
+        </a>
+      </Sheet>
+    ))
+  }
+
+  <section class="strip" aria-label="The four countries">
+    {
+      places.map(({ id, name, workLine, heroMediaId, light, caption }) => (
+        <article style={{ "--light": light }}>
+          <Plate id={heroMediaId} sizes="(min-width: 64rem) 60vw, 100vw" />
+          <h2>
+            <a href={`/where-we-serve/${id}`}>{name}</a>
+          </h2>
+          <p>{workLine}</p>
+          <p class="note">{caption}</p>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="section split">
+    <h2>Why we only name the country</h2>
+    <div class="prose">
+      <p class="lede">In these places, a name or a town is enough to find someone.</p>
+      <p>
+        So this site says which country we work in and nothing smaller. Pastors have changed names,
+        and we draw them instead of showing their faces. We ask before we tell anyone’s story.
+      </p>
+      <p>
+        If you give and want to know more about the work, write to us. Some things we can say in a
+        conversation that we can’t say here.
+      </p>
+      <p><a class="more" href="/about/accountability">How we protect people in the field</a></p>
+    </div>
+  </section>
+
+  <Next step="pray" />
+</Base>
+
+<style>
+  .atlas {
+    position: relative;
+    padding-top: var(--space-6);
+  }
+
+  h1 {
+    position: relative;
+    z-index: 1;
+    padding-inline: var(--gutter);
+  }
+
+  .map {
+    aspect-ratio: 1.08;
+    margin-top: var(--space-2);
+  }
+
+  .plate {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--gutter) var(--space-6);
+  }
+
+  .plate p {
+    max-width: var(--width-text);
+  }
+
+  li {
+    border-top: var(--rule) solid var(--border);
+  }
+
+  li:last-child {
+    border-bottom: var(--rule) solid var(--border);
+  }
+
+  li button {
+    display: flex;
+    gap: var(--space-2);
+    align-items: baseline;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.625rem 0 0.375rem;
+    border: 0;
+    background: none;
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    line-height: 1;
+    text-align: left;
+  }
+
+  .name {
+    font-size: var(--size-h2);
+  }
+
+  .rank {
+    font-size: var(--size-h3);
+  }
+
+  li button:is(:hover, .is-on) .name {
+    color: var(--accent-glow);
+  }
+
+  .view {
+    width: 100%;
+    background: var(--bg);
+  }
+
+  .view :global(img) {
+    width: 100%;
+    aspect-ratio: 2;
+    object-fit: cover;
+    object-position: var(--light);
+  }
+
+  /* One print each */
+  .strip {
+    display: grid;
+    gap: var(--space-8);
+    padding-top: var(--space-8);
+  }
+
+  .strip article {
+    position: relative;
+    display: grid;
+    gap: var(--space-1);
+    align-content: start;
+  }
+
+  .strip article > :global(:not(picture)) {
+    padding-inline: var(--gutter);
+  }
+
+  .strip :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: var(--light);
+  }
+
+  .strip h2 {
+    padding-top: var(--space-2);
+    font-size: var(--size-h1);
+  }
+
+  .strip a {
+    text-decoration: none;
+  }
+
+  .strip a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .strip article:hover h2 {
+    color: var(--accent);
+  }
+
+  @media (min-width: 64rem) {
+    .atlas {
+      height: max(calc(100svh - var(--header)), 54vw);
+      padding: 0;
+      clip-path: var(--cut);
+    }
+
+    /* Letters with a strip of uncut black around them, over the cut lines of the land. */
+    h1 {
+      max-width: 9ch;
+      padding-top: var(--space-6);
+      font-size: min(10vw, 22svh);
+      -webkit-text-stroke: 0.2em var(--bg);
+      paint-order: stroke fill;
+      pointer-events: none;
+    }
+
+    .map {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+      margin: 0;
+    }
+
+    .plate {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 33rem;
+      padding: var(--space-3) var(--space-8) var(--space-4) var(--gutter);
+      background: var(--bg);
+      clip-path: var(--side);
+    }
+
+    li button {
+      min-height: 3rem;
+      padding-block: 0.375rem 0.125rem;
+    }
+
+    .name {
+      font-size: 2.5rem;
+    }
+
+    .rank {
+      font-size: var(--size-h4);
+    }
+
+    .strip {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.375rem;
+    }
+
+    .strip :global(img) {
+      aspect-ratio: auto;
+      height: min(38rem, 76svh);
+    }
+
+    .strip article > :global(:not(picture)) {
+      padding-inline: var(--space-3);
+    }
+
+    .strip h2 {
+      font-size: clamp(3rem, 5.4vw, 6rem);
+    }
+  }
+</style>

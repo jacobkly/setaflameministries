@@ -181,7 +181,7 @@ export const countryEntry = z.strictObject({
   statIds: z.array(id),
   /** How many pastors and evangelists are supported here. */
   pastorStatId: id,
-  heroMediaId: id.optional(),
+  heroMediaId: id,
   prayer: z.array(text).min(1),
 });
 

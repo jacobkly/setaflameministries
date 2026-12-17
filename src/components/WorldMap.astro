@@ -1,0 +1,131 @@
+---
+/** The map. Screen readers skip it, because the list of countries next to it says the same. */
+import { countries } from "../lib/content.ts";
+import { HEIGHT, map, WIDTH } from "../lib/map.ts";
+
+interface Props {
+  /** Opens the card with this prefix and the country's id, such as "map-nepal". */
+  sheets?: string;
+}
+
+const { sheets } = Astro.props;
+/** Where each name goes. The small countries have theirs outside, at the end of a line. */
+const LABELS: Record<string, { at: [number, number]; line?: [number, number, number, number]; size: number }> = {
+  pakistan: { at: [712, 432], size: 46 },
+  india: { at: [905, 600], size: 96 },
+  nepal: { at: [1140, 282], line: [1140, 294, 1132, 362], size: 46 },
+  bhutan: { at: [1335, 300], line: [1318, 312, 1284, 374], size: 46 },
+};
+const enabled = map.served.filter(({ id }) => countries.some((country) => country.id === id));
+---
+
+<svg class="map" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  <defs>
+    <clipPath id="map-land"><path d={map.land}></path></clipPath>
+    <clipPath id="map-served"><path d={enabled.map(({ outline }) => outline).join("")}></path></clipPath>
+    <clipPath id="map-disputed"><path d={map.disputed.area}></path></clipPath>
+  </defs>
+  <path class="sea" d={map.waves}></path>
+  <path class="land" d={map.rows} clip-path="url(#map-land)"></path>
+  {
+    enabled.map(({ id, outline }) => (
+      <path class="country" d={outline} data-sheet={sheets && `${sheets}-${id}`} data-country={id} />
+    ))
+  }
+  <path class="marks" d={map.marks} clip-path="url(#map-served)"></path>
+  <path class="borders" d={map.borders}></path>
+  <g clip-path="url(#map-disputed)">
+    <path class="blank" d={map.disputed.area}></path>
+    <path class="hatch" d={map.disputed.hatch}></path>
+  </g>
+  {
+    enabled.map(({ id }) => {
+      const { at, line, size } = LABELS[id]!;
+      return (
+        <g class:list={["label", { outside: line }]}>
+          {line && <path d={`M${line[0]} ${line[1]}L${line[2]} ${line[3]}`} />}
+          <text x={at[0]} y={at[1]} font-size={size} text-anchor="middle">
+            {countries.find((country) => country.id === id)!.data.name}
+          </text>
+        </g>
+      );
+    })
+  }
+</svg>
+
+<style>
+  /* It fills its container, and loses the far west first when there isn't enough room. */
+  .map {
+    width: 100%;
+    height: 100%;
+  }
+
+  .sea {
+    fill: var(--border);
+  }
+
+  .land {
+    fill: var(--text);
+  }
+
+  .country {
+    fill: var(--accent);
+    transition: fill var(--duration-quick) var(--ease-move);
+  }
+
+  .country[data-sheet] {
+    cursor: pointer;
+  }
+
+  .country:is(:hover, .is-on) {
+    fill: var(--text);
+  }
+
+  .marks {
+    fill: var(--bg);
+    pointer-events: none;
+  }
+
+  .borders {
+    fill: none;
+    stroke: var(--bg);
+    stroke-width: 4;
+    pointer-events: none;
+  }
+
+  .blank {
+    fill: var(--bg);
+  }
+
+  .hatch {
+    fill: var(--text-muted);
+  }
+
+  .label {
+    pointer-events: none;
+  }
+
+  text {
+    fill: var(--on-accent);
+    stroke: var(--accent);
+    stroke-width: 10;
+    paint-order: stroke;
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+  }
+
+  .country.is-on ~ .label:not(.outside) text {
+    stroke: none;
+  }
+
+  .outside text {
+    fill: var(--text);
+    stroke: var(--bg);
+    stroke-width: 12;
+  }
+
+  .outside path {
+    stroke: var(--text);
+    stroke-width: 3;
+  }
+</style>
