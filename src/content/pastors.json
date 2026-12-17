@@ -1,1 +1,26 @@
-{}
+{
+  "pastor-1": {
+    "displayName": "TODO: a changed name",
+    "country": "pakistan",
+    "line": "TODO: one line about this pastor’s work",
+    "illustrationId": "road",
+    "monthlyUsd": 100,
+    "sample": true
+  },
+  "pastor-2": {
+    "displayName": "TODO: a changed name",
+    "country": "india",
+    "line": "TODO: one line about this pastor’s work",
+    "illustrationId": "road",
+    "monthlyUsd": 150,
+    "sample": true
+  },
+  "pastor-3": {
+    "displayName": "TODO: a changed name",
+    "country": "nepal",
+    "line": "TODO: one line about this pastor’s work",
+    "illustrationId": "road",
+    "monthlyUsd": 150,
+    "sample": true
+  }
+}

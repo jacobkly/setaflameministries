@@ -4,10 +4,19 @@
     "enabled": true,
     "wwlRank": 8,
     "wwlYear": 2026,
-    "summary": "TODO: two or three sentences on Pakistan, approved by the leaders",
+    "summary": "Nearly every people group in Pakistan is unreached, and Christians are a very small part of the country. TODO: two sentences from the leaders on what they have seen here",
     "workLine": "Frees families held in brick kilns by debt, and supports local pastors and evangelists.",
     "statIds": [
+      "unreached-groups-pakistan",
+      "christians-pakistan",
+      "slavery-pakistan",
       "freed-from-slavery"
+    ],
+    "pastorStatId": "pastors-pakistan",
+    "prayer": [
+      "For families still held at the kilns by a debt they can’t pay.",
+      "For freed families, as they learn to live and work without fear.",
+      "For the safety of local pastors, and for people hearing about Jesus for the first time."
     ]
   },
   "india": {
@@ -15,26 +24,53 @@
     "enabled": true,
     "wwlRank": 12,
     "wwlYear": 2026,
-    "summary": "TODO: two or three sentences on India, approved by the leaders",
+    "summary": "India has more than two thousand people groups, and about nine in ten of them are unreached. TODO: two sentences from the leaders on what they have seen here",
     "workLine": "Supports local pastors and evangelists sent to unreached people.",
-    "statIds": []
+    "statIds": [
+      "unreached-groups-india",
+      "christians-india"
+    ],
+    "pastorStatId": "pastors-india",
+    "prayer": [
+      "For local evangelists who go where no church has been planted.",
+      "For believers who are rejected by the people closest to them.",
+      "For house churches that have outgrown the homes they meet in."
+    ]
   },
   "nepal": {
     "name": "Nepal",
     "enabled": true,
     "wwlRank": 46,
     "wwlYear": 2026,
-    "summary": "TODO: two or three sentences on Nepal, approved by the leaders",
+    "summary": "Most people groups in Nepal are unreached, and the church there is small. TODO: two sentences from the leaders on what they have seen here",
     "workLine": "Supports local pastors and evangelists sent to unreached people.",
-    "statIds": []
+    "statIds": [
+      "unreached-groups-nepal",
+      "christians-nepal"
+    ],
+    "pastorStatId": "pastors-nepal",
+    "prayer": [
+      "For strength for pastors who travel far to reach people.",
+      "For new believers, that they grow deep roots.",
+      "For more workers who are ready to be sent."
+    ]
   },
   "bhutan": {
     "name": "Bhutan",
     "enabled": true,
     "wwlRank": 34,
     "wwlYear": 2026,
-    "summary": "TODO: two or three sentences on Bhutan, approved by the leaders",
+    "summary": "All but one of the people groups in Bhutan are unreached, and very few people there are Christian. TODO: two sentences from the leaders on what they have seen here",
     "workLine": "Supports local pastors and evangelists sent to unreached people.",
-    "statIds": []
+    "statIds": [
+      "unreached-groups-bhutan",
+      "christians-bhutan"
+    ],
+    "pastorStatId": "pastors-bhutan",
+    "prayer": [
+      "For the few believers there, that they know they aren’t alone.",
+      "For courage and wisdom for local pastors.",
+      "For people who have never met a follower of Jesus."
+    ]
   }
 }

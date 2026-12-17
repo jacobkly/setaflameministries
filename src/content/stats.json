@@ -14,7 +14,7 @@
     "asOf": "TODO: the date this was counted"
   },
   "freed-from-slavery": {
-    "label": "Freed from slavery (TODO: people or families?)",
+    "label": "People freed from slavery",
     "value": 100,
     "suffix": "+",
     "source": "TODO: leaders to confirm. For now this is the figure on the current website, checked 2026-12-16",
@@ -65,5 +65,181 @@
     "source": "Joshua Project, as quoted on the current website",
     "asOf": "TODO: the date Joshua Project published this",
     "ministry": "pastors"
+  },
+  "slavery-pakistan": {
+    "label": "People in modern slavery in Pakistan",
+    "value": 2349000,
+    "source": "Walk Free, Global Slavery Index 2023",
+    "sourceUrl": "https://cdn.walkfree.org/content/uploads/2023/09/27164917/GSI-Snapshot-Pakistan.pdf",
+    "asOf": "2021",
+    "ministry": "freedom"
+  },
+  "unreached-groups-pakistan": {
+    "label": "Unreached people groups, out of 773",
+    "value": 765,
+    "source": "Joshua Project",
+    "sourceUrl": "https://joshuaproject.net/countries/PK",
+    "asOf": "2026-12-16"
+  },
+  "christians-pakistan": {
+    "label": "Of the people are Christian",
+    "value": 0.9,
+    "suffix": "%",
+    "source": "Joshua Project",
+    "sourceUrl": "https://joshuaproject.net/countries/PK",
+    "asOf": "2026-12-16"
+  },
+  "unreached-groups-india": {
+    "label": "Unreached people groups, out of 2,263",
+    "value": 2033,
+    "source": "Joshua Project",
+    "sourceUrl": "https://joshuaproject.net/countries/IN",
+    "asOf": "2026-12-16"
+  },
+  "christians-india": {
+    "label": "Of the people are Christian",
+    "value": 2.0,
+    "suffix": "%",
+    "source": "Joshua Project",
+    "sourceUrl": "https://joshuaproject.net/countries/IN",
+    "asOf": "2026-12-16"
+  },
+  "unreached-groups-nepal": {
+    "label": "Unreached people groups, out of 194",
+    "value": 183,
+    "source": "Joshua Project",
+    "sourceUrl": "https://joshuaproject.net/countries/NP",
+    "asOf": "2026-12-16"
+  },
+  "christians-nepal": {
+    "label": "Of the people are Christian",
+    "value": 1.4,
+    "suffix": "%",
+    "source": "Joshua Project",
+    "sourceUrl": "https://joshuaproject.net/countries/NP",
+    "asOf": "2026-12-16"
+  },
+  "unreached-groups-bhutan": {
+    "label": "Unreached people groups, out of 52",
+    "value": 51,
+    "source": "Joshua Project",
+    "sourceUrl": "https://joshuaproject.net/countries/BT",
+    "asOf": "2026-12-16"
+  },
+  "christians-bhutan": {
+    "label": "Of the people are Christian",
+    "value": 0.2,
+    "suffix": "%",
+    "source": "Joshua Project",
+    "sourceUrl": "https://joshuaproject.net/countries/BT",
+    "asOf": "2026-12-16"
+  },
+  "families-freed": {
+    "label": "Families freed",
+    "value": 24,
+    "source": "TODO: made up to hold the layout. The leaders have the real number",
+    "asOf": "TODO: the date this was counted",
+    "ministry": "freedom",
+    "sample": true
+  },
+  "average-debt": {
+    "label": "Average debt paid for one family",
+    "value": 900,
+    "prefix": "$",
+    "source": "TODO: made up to hold the layout. The leaders have the real number",
+    "asOf": "TODO: the date this was counted",
+    "ministry": "freedom",
+    "sample": true
+  },
+  "children-in-school": {
+    "label": "Children from freed families now in school",
+    "value": 31,
+    "source": "TODO: made up to hold the layout. The leaders have the real number",
+    "asOf": "TODO: the date this was counted",
+    "ministry": "freedom",
+    "sample": true
+  },
+  "pastors-pakistan": {
+    "label": "Pastors and evangelists supported in Pakistan",
+    "value": 12,
+    "source": "TODO: made up to hold the layout. The leaders have the real number",
+    "asOf": "TODO: the date this was counted",
+    "ministry": "pastors",
+    "sample": true
+  },
+  "pastors-india": {
+    "label": "Pastors and evangelists supported in India",
+    "value": 9,
+    "source": "TODO: made up to hold the layout. The leaders have the real number",
+    "asOf": "TODO: the date this was counted",
+    "ministry": "pastors",
+    "sample": true
+  },
+  "pastors-nepal": {
+    "label": "Pastors and evangelists supported in Nepal",
+    "value": 4,
+    "source": "TODO: made up to hold the layout. The leaders have the real number",
+    "asOf": "TODO: the date this was counted",
+    "ministry": "pastors",
+    "sample": true
+  },
+  "pastors-bhutan": {
+    "label": "Pastors and evangelists supported in Bhutan",
+    "value": 3,
+    "source": "TODO: made up to hold the layout. The leaders have the real number",
+    "asOf": "TODO: the date this was counted",
+    "ministry": "pastors",
+    "sample": true
+  },
+  "crusades": {
+    "label": "Gospel crusades held",
+    "value": 6,
+    "source": "TODO: made up to hold the layout. The leaders have the real number",
+    "asOf": "TODO: the date this was counted",
+    "ministry": "pastors",
+    "sample": true
+  },
+  "believers-in-plants": {
+    "label": "Believers meeting in the churches we helped plant",
+    "value": 420,
+    "source": "TODO: made up to hold the layout. The leaders have the real number",
+    "asOf": "TODO: the date this was counted",
+    "ministry": "churches",
+    "sample": true
+  },
+  "bibles-given": {
+    "label": "Bibles given",
+    "value": 1200,
+    "suffix": "+",
+    "source": "TODO: made up to hold the layout. The leaders have the real number",
+    "asOf": "TODO: the date this was counted",
+    "ministry": "outreach",
+    "sample": true
+  },
+  "people-helped": {
+    "label": "People given food and practical help",
+    "value": 850,
+    "suffix": "+",
+    "source": "TODO: made up to hold the layout. The leaders have the real number",
+    "asOf": "TODO: the date this was counted",
+    "ministry": "outreach",
+    "sample": true
+  },
+  "young-people": {
+    "label": "Young people at our gatherings",
+    "value": 400,
+    "suffix": "+",
+    "source": "TODO: made up to hold the layout. The leaders have the real number",
+    "asOf": "TODO: the date this was counted",
+    "ministry": "revive",
+    "sample": true
+  },
+  "mission-trips": {
+    "label": "Mission trips taken",
+    "value": 5,
+    "source": "TODO: made up to hold the layout. The leaders have the real number",
+    "asOf": "TODO: the date this was counted",
+    "ministry": "revive",
+    "sample": true
   }
 }

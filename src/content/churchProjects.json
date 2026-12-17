@@ -1,1 +1,115 @@
-{}
+{
+  "church-2": {
+    "displayName": "Church 2",
+    "country": "pakistan",
+    "believers": 70,
+    "tier": 2000,
+    "goalUsd": 2000,
+    "zeffyCampaignId": "TODO: campaign id, needs Zeffy admin access",
+    "zeffyFormUrl": "TODO: this church’s own Zeffy form, needs admin access",
+    "status": "complete",
+    "amountRaisedAtBuildUsd": 2000,
+    "mediaIds": [],
+    "updates": [
+      {
+        "date": "2026-12-16",
+        "body": "TODO: a real update from this church, checked for privacy"
+      }
+    ],
+    "sample": true
+  },
+  "church-3": {
+    "displayName": "Church 3",
+    "country": "india",
+    "believers": 85,
+    "tier": 2000,
+    "goalUsd": 2000,
+    "zeffyCampaignId": "TODO: campaign id, needs Zeffy admin access",
+    "zeffyFormUrl": "TODO: this church’s own Zeffy form, needs admin access",
+    "status": "complete",
+    "amountRaisedAtBuildUsd": 2000,
+    "mediaIds": [],
+    "updates": [
+      {
+        "date": "2026-12-16",
+        "body": "TODO: a real update from this church, checked for privacy"
+      }
+    ],
+    "sample": true
+  },
+  "church-4": {
+    "displayName": "Church 4",
+    "country": "pakistan",
+    "believers": 230,
+    "tier": 10000,
+    "goalUsd": 10000,
+    "zeffyCampaignId": "TODO: campaign id, needs Zeffy admin access",
+    "zeffyFormUrl": "TODO: this church’s own Zeffy form, needs admin access",
+    "status": "building",
+    "amountRaisedAtBuildUsd": 10000,
+    "mediaIds": [],
+    "updates": [
+      {
+        "date": "2026-12-16",
+        "body": "TODO: a real update from this church, checked for privacy"
+      }
+    ],
+    "sample": true
+  },
+  "church-5": {
+    "displayName": "Church 5",
+    "country": "india",
+    "believers": 54,
+    "tier": 2000,
+    "goalUsd": 2000,
+    "zeffyCampaignId": "TODO: campaign id, needs Zeffy admin access",
+    "zeffyFormUrl": "TODO: this church’s own Zeffy form, needs admin access",
+    "status": "funding",
+    "amountRaisedAtBuildUsd": 1660,
+    "mediaIds": [],
+    "updates": [],
+    "sample": true
+  },
+  "church-6": {
+    "displayName": "Church 6",
+    "country": "pakistan",
+    "believers": 62,
+    "tier": 2000,
+    "goalUsd": 2000,
+    "zeffyCampaignId": "TODO: campaign id, needs Zeffy admin access",
+    "zeffyFormUrl": "TODO: this church’s own Zeffy form, needs admin access",
+    "status": "funding",
+    "amountRaisedAtBuildUsd": 1250,
+    "mediaIds": [],
+    "updates": [],
+    "sample": true
+  },
+  "church-7": {
+    "displayName": "Church 7",
+    "country": "nepal",
+    "believers": 210,
+    "tier": 10000,
+    "goalUsd": 10000,
+    "zeffyCampaignId": "TODO: campaign id, needs Zeffy admin access",
+    "zeffyFormUrl": "TODO: this church’s own Zeffy form, needs admin access",
+    "status": "funding",
+    "amountRaisedAtBuildUsd": 3100,
+    "mediaIds": [],
+    "updates": [],
+    "sample": true
+  },
+  "church-8": {
+    "displayName": "Church 8",
+    "country": "india",
+    "believers": 58,
+    "tier": 2000,
+    "goalUsd": 2000,
+    "zeffyCampaignId": "TODO: campaign id, needs Zeffy admin access",
+    "zeffyFormUrl": "TODO: this church’s own Zeffy form, needs admin access",
+    "status": "waiting",
+    "amountRaisedAtBuildUsd": 0,
+    "mediaIds": [],
+    "updates": [],
+    "sample": true
+  }
+}

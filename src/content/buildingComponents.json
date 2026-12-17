@@ -1,1 +1,192 @@
-{}
+{
+  "foundation-2000": {
+    "tier": 2000,
+    "name": "Foundation",
+    "what": "Trenches filled with stone and concrete.",
+    "why": "It keeps the walls from cracking and the floor dry when the rains come.",
+    "priceUsd": 450,
+    "constructionOrder": 1,
+    "svgLayerId": "foundation",
+    "sample": true
+  },
+  "floor-2000": {
+    "tier": 2000,
+    "name": "Floor",
+    "what": "A level concrete floor.",
+    "why": "People sit on it every week, and bare ground turns to mud.",
+    "priceUsd": 200,
+    "constructionOrder": 2,
+    "svgLayerId": "floor",
+    "sample": true
+  },
+  "walls-2000": {
+    "tier": 2000,
+    "name": "Walls",
+    "what": "Brick walls on all four sides.",
+    "why": "The church can meet in any weather, and what is said inside stays inside.",
+    "priceUsd": 500,
+    "constructionOrder": 3,
+    "svgLayerId": "walls",
+    "sample": true
+  },
+  "roof-structure-2000": {
+    "tier": 2000,
+    "name": "Roof structure",
+    "what": "The beams that carry the roof.",
+    "why": "They hold the roof up in wind and heavy rain.",
+    "priceUsd": 250,
+    "constructionOrder": 4,
+    "svgLayerId": "roof-structure",
+    "sample": true
+  },
+  "roofing-2000": {
+    "tier": 2000,
+    "name": "Roofing",
+    "what": "Metal sheets over the beams.",
+    "why": "They keep out the sun and the rain.",
+    "priceUsd": 250,
+    "constructionOrder": 5,
+    "svgLayerId": "roofing",
+    "sample": true
+  },
+  "doors-windows-2000": {
+    "tier": 2000,
+    "name": "Doors and windows",
+    "what": "A door that locks, and windows that open.",
+    "why": "They let in air and light, and the building can be closed at night.",
+    "priceUsd": 150,
+    "constructionOrder": 6,
+    "svgLayerId": "doors-windows",
+    "sample": true
+  },
+  "lights-2000": {
+    "tier": 2000,
+    "name": "Electrical and lights",
+    "what": "Wiring, lights and fans.",
+    "why": "Many people work all day, so the church often meets after dark.",
+    "priceUsd": 80,
+    "constructionOrder": 7,
+    "svgLayerId": "lights",
+    "sample": true
+  },
+  "seating-2000": {
+    "tier": 2000,
+    "name": "Mats",
+    "what": "Woven mats to sit on.",
+    "why": "Everyone sits together on the floor.",
+    "priceUsd": 50,
+    "constructionOrder": 8,
+    "svgLayerId": "seating",
+    "sample": true
+  },
+  "bibles-2000": {
+    "tier": 2000,
+    "name": "Bibles",
+    "what": "Bibles in the language people speak.",
+    "why": "Many believers have never owned one.",
+    "priceUsd": 70,
+    "constructionOrder": 9,
+    "svgLayerId": "bibles",
+    "sample": true
+  },
+  "foundation-10000": {
+    "tier": 10000,
+    "name": "Foundation",
+    "what": "Trenches filled with stone and concrete.",
+    "why": "It keeps the walls from cracking and the floor dry when the rains come.",
+    "priceUsd": 1800,
+    "constructionOrder": 1,
+    "svgLayerId": "foundation",
+    "sample": true
+  },
+  "floor-10000": {
+    "tier": 10000,
+    "name": "Floor",
+    "what": "A level concrete floor.",
+    "why": "People sit on it every week, and bare ground turns to mud.",
+    "priceUsd": 900,
+    "constructionOrder": 2,
+    "svgLayerId": "floor",
+    "sample": true
+  },
+  "walls-10000": {
+    "tier": 10000,
+    "name": "Walls",
+    "what": "Brick walls on all four sides.",
+    "why": "The church can meet in any weather, and what is said inside stays inside.",
+    "priceUsd": 2500,
+    "constructionOrder": 3,
+    "svgLayerId": "walls",
+    "sample": true
+  },
+  "roof-structure-10000": {
+    "tier": 10000,
+    "name": "Roof structure",
+    "what": "The beams that carry the roof.",
+    "why": "They hold the roof up in wind and heavy rain.",
+    "priceUsd": 1400,
+    "constructionOrder": 4,
+    "svgLayerId": "roof-structure",
+    "sample": true
+  },
+  "roofing-10000": {
+    "tier": 10000,
+    "name": "Roofing",
+    "what": "Metal sheets over the beams.",
+    "why": "They keep out the sun and the rain.",
+    "priceUsd": 1200,
+    "constructionOrder": 5,
+    "svgLayerId": "roofing",
+    "sample": true
+  },
+  "doors-windows-10000": {
+    "tier": 10000,
+    "name": "Doors and windows",
+    "what": "A door that locks, and windows that open.",
+    "why": "They let in air and light, and the building can be closed at night.",
+    "priceUsd": 700,
+    "constructionOrder": 6,
+    "svgLayerId": "doors-windows",
+    "sample": true
+  },
+  "lights-10000": {
+    "tier": 10000,
+    "name": "Electrical and lights",
+    "what": "Wiring, lights and fans.",
+    "why": "Many people work all day, so the church often meets after dark.",
+    "priceUsd": 500,
+    "constructionOrder": 7,
+    "svgLayerId": "lights",
+    "sample": true
+  },
+  "seating-10000": {
+    "tier": 10000,
+    "name": "Benches",
+    "what": "Plain wooden benches.",
+    "why": "Older people don’t have to sit on the floor.",
+    "priceUsd": 400,
+    "constructionOrder": 8,
+    "svgLayerId": "seating",
+    "sample": true
+  },
+  "sound-10000": {
+    "tier": 10000,
+    "name": "Sound",
+    "what": "A speaker and a microphone.",
+    "why": "Two hundred people or more need to hear every word.",
+    "priceUsd": 350,
+    "constructionOrder": 9,
+    "svgLayerId": "sound",
+    "sample": true
+  },
+  "bibles-10000": {
+    "tier": 10000,
+    "name": "Bibles",
+    "what": "Bibles in the language people speak.",
+    "why": "Many believers have never owned one.",
+    "priceUsd": 250,
+    "constructionOrder": 10,
+    "svgLayerId": "bibles",
+    "sample": true
+  }
+}
