@@ -1,4 +1,5 @@
-/* What all three lab styles share. Every value comes from the style's token file. */
+/* What all three lab styles share. Every value comes from the style's token file. Each style imports
+   this in a layer, so its own rules always win. */
 *,
 *::before,
 *::after {

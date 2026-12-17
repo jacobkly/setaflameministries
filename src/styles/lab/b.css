@@ -1,4 +1,6 @@
 /* B · Block print. Two flat inks on black. Orange grows from a lamp to the whole page. */
+@import "./shell.css" layer(shell);
+
 @property --r {
   syntax: "<length>";
   inherits: true;

@@ -1,4 +1,6 @@
 /* A · Afterglow. Crisp wide type over slow, soft fire. The fire takes more of the page each time. */
+@import "./shell.css" layer(shell);
+
 .header-name {
   font-weight: 500;
 }
