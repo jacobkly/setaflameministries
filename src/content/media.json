@@ -161,7 +161,7 @@
   },
   "pakistan": {
     "file": "src/assets/prints/pakistan.webp",
-    "alt": "Block print of a road across a plain toward mountains and a low orange sun. Tall, narrow trees stand next to it",
+    "alt": "Block print of a painted truck on a road from the mountains. Behind it stand the Minar-e-Pakistan and a low orange sun",
     "origin": "illustration",
     "caption": "Illustration",
     "privacyLevel": "anonymous",
@@ -169,7 +169,7 @@
   },
   "india": {
     "file": "src/assets/prints/india.webp",
-    "alt": "Block print of palm trees and flooded fields under a low orange sun",
+    "alt": "Block print of the Taj Mahal across the water, with palm trees next to it and an orange sun behind its dome",
     "origin": "illustration",
     "caption": "Illustration",
     "privacyLevel": "anonymous",
@@ -185,7 +185,7 @@
   },
   "bhutan": {
     "file": "src/assets/prints/bhutan.webp",
-    "alt": "Block print of a forest filling a valley, with mountains and an orange sun behind it",
+    "alt": "Block print of a dzong, a white fortress with wide roofs, above a wooded valley. Mountains and an orange sun stand behind it",
     "origin": "illustration",
     "caption": "Illustration",
     "privacyLevel": "anonymous",

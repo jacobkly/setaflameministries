@@ -1,9 +1,10 @@
-"""Land, and nothing that says where: a lit town on a hill, and one landscape per country."""
+"""A lit town on a hill, and one landscape per country with what that country is known for."""
 
 import numpy as np
 
 from engrave import Block
 from figures import FIRE, PAPER, ground
+from landmarks import dzong, minar, taj, truck
 
 
 def sunrise(b, sun, radius, reach, horizon, gap=13):
@@ -69,17 +70,17 @@ def hill(width=1800, height=1200):
 
 
 def plain(width=1800, height=1200):
-    """Dry hills, a wide slow river and a row of poplars."""
+    """A painted truck on the road from the mountains, past the Minar-e-Pakistan."""
     b = Block(width, height, seed=137)
     sun = (1180, 560)
     sunrise(b, sun, 92, 900, 720)
     ridge(b, [(0, 560), (150, 500), (330, 600), (520, 520), (720, 640), (880, 600), (1060, 690), (1330, 690), (1500, 590), (1640, 640), (width, 560)], sun, 11, 210, .9)
     land = ground(b, [(0, 730), (500, 705), (900, 722), (1300, 706), (width, 735)], sun, 1250, 9, 1.12, .5)
-    river = b.polygon([(1120, 712), (1240, 712), (1330, 760), (1150, 820), (1230, 900), (1420, 1010), (1300, 1210), (520, 1210), (760, 1040), (900, 930), (870, 840), (1010, 770)], True) & land
-    b.fill(river, 0)
-    shine = np.clip(1.1 - np.abs(b.x - 1180 + (b.y - 712) * .55) / (90 + (b.y - 712) * .42), 0, .92)
-    b.cut(river, shine, b.y, b.x, 15, 74, FIRE)
-    b.cut(river & (shine < .12), np.full_like(shine, .34), b.y, b.x, 21, 120, PAPER)
+    road = b.polygon([(1120, 712), (1220, 712), (1330, 790), (1520, 930), (1720, 1210), (300, 1210), (640, 1010), (930, 850)], True) & land
+    b.fill(road, 0)
+    shine = np.clip(1.1 - np.abs(b.x - 1180 + (b.y - 712) * .5) / (120 + (b.y - 712) * .95), 0, .92)
+    b.cut(road, shine, b.y, b.x, 15, 74, FIRE)
+    minar(b, 850, 775, 590)
     for i, x in enumerate((215, 290, 372, 448, 540, 618)):
         tall = 300 + (i * 67) % 90
         base = 905 - i * 9
@@ -87,6 +88,7 @@ def plain(width=1800, height=1200):
                           (x - 24, base - tall * .72)], True) | b.polygon([(x - 5, base), (x - 4, base - 50), (x + 4, base - 50), (x + 5, base)])
         b.fill(tree, 0)
         b.cut(b.rim(tree, sun, 22, .1), np.full_like(shine, .7), b.y * .9 + b.x * .5, b.x, 11, 40, PAPER)
+    truck(b, 1216, 1146, 440)
     b.wear()
     return b
 
@@ -112,10 +114,10 @@ def palm(b, x, y, tall, lean, light):
 
 
 def coast(width=1800, height=1200):
-    """Palms over flooded rice fields."""
+    """The Taj Mahal across the water, with the sun behind its dome."""
     b = Block(width, height, seed=139)
-    sun = (760, 520)
-    r = sunrise(b, sun, 128, 980, 735)
+    sun = (760, 400)
+    r = sunrise(b, sun, 172, 1000, 735)
     trees, crest = b.below([(0, 690), (200, 660), (420, 700), (640, 682), (900, 705), (1200, 676), (1500, 700), (width, 668)])
     b.fill(trees & (b.y < 760), 0)
     b.cut(trees & (b.y < 752), np.clip(.8 - r / 1500, 0, .6), b.x * .7 + b.y * .7, b.y, 12, 34, PAPER)
@@ -124,15 +126,15 @@ def coast(width=1800, height=1200):
     shine = np.clip(1.12 - np.abs(b.x - sun[0]) / (110 + (b.y - 742) * .75), 0, .92)
     b.cut(water, shine, b.y, b.x, 13, 92, FIRE)
     b.cut(water & (shine < .1), np.clip(.62 - np.abs(b.x - sun[0]) / 2400, 0, .6), b.y, b.x, 17, 130, PAPER)
-    # Raised banks divide the fields.
-    for pts in ([(0, 812), (700, 792), (1240, 806), (width, 786), (width, 800), (1240, 822), (700, 808), (0, 830)],
-                [(0, 946), (560, 902), (1180, 930), (width, 892), (width, 916), (1180, 958), (560, 928), (0, 978)]):
-        bank = b.polygon(pts)
-        b.fill(bank, 0)
-        b.fill(b.rim(bank, sun, 5, .1), PAPER)
+    hall = taj(b, 760, 744, 400)
+    # The water holds it upside down, broken up by the ripples.
+    rows = np.clip(744 * b.s - (np.arange(b.H) - 744 * b.s) * 1.25, 0, b.H - 1).astype(int)
+    mirror = hall[rows] & (b.y > 756)
+    b.fill(mirror, 0)
+    b.cut(mirror, np.clip(1 - (b.y - 750) / 420, .2, .8), b.y, b.x, 13, 92, PAPER)
     rng = np.random.default_rng(9)
     for _ in range(330):
-        x, y = rng.uniform(0, width), rng.uniform(985, 1200)
+        x, y = rng.uniform(0, width), rng.uniform(1040, 1200)
         n = 10 + (y - 800) * .075
         for lean in (-.5, 0, .5):
             b.fill(b.polygon([(x - 2, y), (x + lean * n, y - n), (x + 2.6, y)]), PAPER if abs(x - sun[0]) > 260 else 0)
@@ -173,14 +175,16 @@ def terraces(width=1800, height=1200):
 
 
 def forest(width=1800, height=1200):
-    """Steep wooded valleys, with mist between them."""
+    """A dzong above a wooded valley, with mist between the slopes."""
     b = Block(width, height, seed=151)
-    sun = (1010, 430)
-    sunrise(b, sun, 100, 900, 800)
+    sun = (1010, 400)
+    sunrise(b, sun, 172, 940, 800)
     ridge(b, [(0, 330), (170, 250), (420, 430), (600, 380), (860, 590), (1010, 640), (1180, 590), (1400, 350), (1520, 420), (1690, 240), (width, 330)], sun, 12, 330, .8)
     rng = np.random.default_rng(17)
     for layer, (pts, size) in enumerate((([(0, 560), (420, 640), (900, 790), (1350, 660), (width, 560)], 76), ([(0, 760), (520, 850), (950, 930), (1300, 850), (width, 740)], 118),
                                          ([(0, 980), (500, 1060), (950, 1110), (1400, 1050), (width, 950)], 190))):
+        if layer == 1:
+            dzong(b, 1010, 830, 560)
         mask, line = b.below(pts)
         # Mist lies behind each wooded slope.
         mist = (b.y > line[None, :] - size * 1.5) & ~mask
@@ -190,6 +194,8 @@ def forest(width=1800, height=1200):
         xs = np.arange(-size * .2, width + size, size * .36)
         for x in xs:
             x += rng.uniform(-.1, .1) * size
+            if layer == 0 and abs(x - 1010) < 300:
+                continue
             base = np.interp(x, b.x[0], line) + size * .24
             n = size * rng.uniform(.8, 1.35)
             side = []
