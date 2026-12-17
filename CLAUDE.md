@@ -10,7 +10,7 @@ The new setaflameministries.org: a static, story-first Astro site that turns vis
 - [CONTENT.md](CONTENT.md): voice, names, places, privacy levels, photo review and funding discretion.
 - `docs/` is local and not in git. `docs/prd.md` is the source of truth. If it's silent or unclear, ask.
 
-**Now:** the style is picked (block print) and every page is built, with made-up numbers and visible TODOs where facts are missing. Next: real content from the leaders, then M3 (Zeffy forms and the totals service) and M5 (launch). The site stays `noindex` until launch.
+**Now:** the style is picked (block print) and every page is built, with made-up numbers and visible TODOs where facts are missing. Next: real content from the leaders, then M3 (the churches' own Zeffy forms and the totals service) and M5 (launch). The site stays `noindex` until launch.
 
 ## Commands
 
@@ -71,6 +71,12 @@ The scripts need `numpy`, `scipy` and `Pillow`. The site build doesn't need Pyth
 | `@astrojs/sitemap` | Writes the sitemap |
 | `d3-geo`, `topojson-client`, `world-atlas` | Draw the map at build time from public-domain data. Nothing of them reaches the browser |
 | `axe-core` | Accessibility checks in `check:pages` |
+
+## Giving
+
+`GiveForm.astro` opens Zeffy's form in our own `<dialog>`. We don't use Zeffy's embed script: it loads every form on the page before anyone clicks, lets the link open too, and never moves keyboard focus.
+
+Zeffy blocks automated browsers, so `check:pages` checks the pop-up with Zeffy's address blocked. Look at the real form in a normal browser.
 
 ## Deploy
 
