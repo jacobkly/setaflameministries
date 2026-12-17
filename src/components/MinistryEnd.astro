@@ -30,13 +30,17 @@ const related = stories
 
 <Gift ministry={ministry}><slot name="gift" /></Gift>
 
-<section class="section split">
-  <h2>Questions people ask</h2>
-  <div class="answers">
-    <Faq items={faq} />
-    <p class="note">Names marked * have been changed for security reasons.</p>
-  </div>
-</section>
+{
+  faq.length > 0 && (
+    <section class="section split">
+      <h2>Questions people ask</h2>
+      <div class="answers">
+        <Faq items={faq} />
+        <p class="note">Names marked * have been changed for security reasons.</p>
+      </div>
+    </section>
+  )
+}
 
 {
   related.length > 0 && (

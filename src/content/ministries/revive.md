@@ -14,13 +14,7 @@ stages:
     body: Mission trips where young leaders serve next to local believers.
   - title: Grow
     body: Mentorship that goes on after the gathering ends and the trip is over.
-faq:
-  - q: When is the next gathering?
-    a: "TODO: dates from the leaders"
-  - q: How old do I have to be to come?
-    a: "TODO: answer from the leaders"
-  - q: Can my church or youth group host one?
-    a: "TODO: answer from the leaders"
+faq: []
 statIds: [young-people, mission-trips]
 prayer:
   - For young people who are meeting God for the first time.

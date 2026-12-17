@@ -8,7 +8,6 @@ bioShort: "Ruvim grew up in a Slavic family and church in Washington State. He s
 portraitId: ruvim-kravchuk
 order: 6
 source: "About page on the current website, checked 2026-12-16"
-note: "TODO: confirm whether this is the Ruvim Borovets on the board list"
 ---
 
 Ruvim grew up in a Slavic family and church community in Washington State, where he came to know the Lord. Early on, God gave him a burden for reaching the lost and helping people in need. It began with sharing the gospel on local streets and joining mission trips through his church, and it led to serving at larger evangelistic events.

@@ -8,7 +8,6 @@ bioShort: "As a child, Mark was healed of a disability in his legs. At 13 he met
 portraitId: mark-andriyuk
 order: 1
 source: "About page on the current website, checked 2026-12-16"
-note: "TODO: confirm the spelling Andriyuk"
 ---
 
 Mark is a minister from the Seattle area. At a very young age he was healed of a disability in his legs. Even so, he never thought he would commit his life to ministry. He had other dreams growing up.
