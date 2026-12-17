@@ -1,5 +1,7 @@
 ---
 import { getImage } from "astro:assets";
+import displayFont from "../assets/fonts/big-shoulders-opsz.woff2?url";
+import textFont from "../assets/fonts/piazzolla-wght.woff2?url";
 import "../styles/fonts.css";
 import "../styles/tokens.css";
 import "../styles/base.css";
@@ -57,6 +59,7 @@ const organization = {
     <meta property="og:image:alt" content={picture.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {[displayFont, textFont].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <script type="application/ld+json" is:inline set:html={JSON.stringify(organization)} />
     <slot name="head" />
   </head>
