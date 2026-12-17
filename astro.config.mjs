@@ -6,4 +6,6 @@ export default defineConfig({
   trailingSlash: "ignore",
   build: { format: "directory" },
   devToolbar: { enabled: false },
+  // Inlined images would skip the media review in scripts/check-privacy.ts.
+  vite: { build: { assetsInlineLimit: 0 } },
 });

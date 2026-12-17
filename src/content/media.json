@@ -1,1 +1,106 @@
-{}
+{
+  "a-fire": {
+    "file": "src/assets/lab/a-fire.mp4",
+    "alt": "Flames moving slowly against a black background",
+    "origin": "illustration",
+    "caption": "Illustration. Simulated fire that stands in for our own flame footage",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "a-fire-still": {
+    "file": "src/assets/lab/a-fire-still.webp",
+    "alt": "Flames rising at the right against a black background",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "a-spark": {
+    "file": "src/assets/lab/a-spark.webp",
+    "alt": "Tall flames close up, some of them out of focus",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "a-ember": {
+    "file": "src/assets/lab/a-ember.webp",
+    "alt": "Soft, out-of-focus fire along the bottom of a black frame",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "b-night-wide": {
+    "file": "src/assets/lab/b-night-wide.webp",
+    "alt": "Block print of a person walking over dark hills with a lamp. Orange light spreads out from it across the night sky",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "b-night-tall": {
+    "file": "src/assets/lab/b-night-tall.webp",
+    "alt": "Block print of a person walking over dark hills with a lamp. Orange light spreads out from it across the night sky",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "b-flame": {
+    "file": "src/assets/lab/b-flame.webp",
+    "alt": "Block print of a single flame with a white heart",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "b-kiln": {
+    "file": "src/assets/lab/b-kiln.webp",
+    "alt": "Block print of a burning brick kiln at night. Two people carry bricks on their heads in front of it",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "b-road": {
+    "file": "src/assets/lab/b-road.webp",
+    "alt": "Block print of a person walking a road toward mountains at sunrise",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "b-church": {
+    "file": "src/assets/lab/b-church.webp",
+    "alt": "Block print of a small church at night with lit windows. People walk toward its open door",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "c-flame": {
+    "file": "src/assets/lab/c-flame.webp",
+    "alt": "A candle flame in the dark",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "c-wax": {
+    "file": "src/assets/lab/c-wax.webp",
+    "alt": "The top of a wax candle in the dark",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "c-field": {
+    "file": "src/assets/lab/c-field.webp",
+    "alt": "Four candle flames, from sharp to fully out of focus",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  }
+}
