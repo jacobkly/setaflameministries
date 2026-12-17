@@ -1,0 +1,162 @@
+---
+import Next from "../../components/Next.astro";
+import Print from "../../components/Print.astro";
+import Base from "../../layouts/Base.astro";
+import { ministries } from "../../lib/content.ts";
+---
+
+<Base
+  title="Our work"
+  description="We free families from slavery, stand with local pastors, build churches, train young people and help people in need."
+  share="kiln"
+>
+  <section class="works">
+    <h1>Our work</h1>
+    <ul>
+      {
+        ministries.map(({ id, data }, i) => (
+          <li>
+            <div class="text">
+              <h2>
+                <a href={`/work/${id}`} data-text={data.name}>
+                  {data.name}
+                </a>
+              </h2>
+              <p>{data.tagline}</p>
+            </div>
+            <Print id={data.printId} ink="show" first={i === 0} sizes="(min-width: 64rem) 58vw, 100vw" />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <Next step="give" />
+</Base>
+
+<style>
+  .works {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-8);
+  }
+
+  h1 {
+    padding-inline: var(--gutter);
+    font-size: var(--size-h2);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  li {
+    position: relative;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .text {
+    display: grid;
+    gap: var(--space-2);
+    padding-inline: var(--gutter);
+  }
+
+  .text p {
+    max-width: 24rem;
+  }
+
+  h2 {
+    font-size: calc(var(--size-h1) * 1.1);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  /* The whole row opens the page. */
+  a::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+  }
+
+  li:hover h2 {
+    color: var(--accent);
+  }
+
+  /* One print at a time: the first ministry's, or the one under the mouse or keyboard. */
+  @media (min-width: 64rem) {
+    .works {
+      position: relative;
+      align-content: start;
+      gap: var(--space-4);
+      min-height: max(calc(100svh - var(--header)), 48rem);
+      padding-block: var(--space-6);
+    }
+
+    ul {
+      gap: 0;
+    }
+
+    li {
+      position: static;
+    }
+
+    .text {
+      position: relative;
+      z-index: 1;
+      gap: 0;
+      justify-self: start;
+      padding-block: var(--space-2);
+    }
+
+    h2 {
+      position: relative;
+      font-size: calc(var(--size-h1) * 0.78);
+      white-space: nowrap;
+    }
+
+    h2 a::before {
+      content: attr(data-text) / "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      color: var(--bg);
+      -webkit-text-stroke: 0.2em var(--bg);
+    }
+
+    .text p {
+      justify-self: start;
+      max-width: none;
+      padding: 0.25rem var(--space-1) 0 0;
+      background: var(--bg);
+    }
+
+    .works :global(.print) {
+      position: absolute;
+      inset: 0 0 0 42%;
+      display: none;
+    }
+
+    .works :global(:is(.plates, picture, img)) {
+      width: 100%;
+      height: 100%;
+    }
+
+    .works :global(figcaption) {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      padding: var(--space-1) var(--space-2);
+      background: var(--bg);
+    }
+
+    li:is(:hover, :has(:focus-visible)) :global(.print),
+    ul:not(:has(li:hover, :focus-visible)) li:first-child :global(.print) {
+      display: block;
+    }
+  }
+</style>

@@ -12,13 +12,15 @@ interface Props {
   /** A taller version of the same scene for phones. */
   tall?: string;
   sizes: string;
-  /** Prints on load instead of on scroll. For the print at the top of a page. */
+  /** The print at the top of a page. It loads right away and isn't tied to scrolling. */
   first?: boolean;
+  /** When the orange is printed. "show" does it every time the print appears. */
+  ink?: "scroll" | "show";
   /** Fills its container and crops around the light. On phones it keeps its own shape. */
   fill?: boolean;
 }
 
-const { id, tall, sizes, first = false, fill = false } = Astro.props;
+const { id, tall, sizes, first = false, fill = false, ink = first ? "show" : "scroll" } = Astro.props;
 const { light, caption } = await art(id);
 const tallLight = tall ? (await art(tall)).light : light;
 const style = {
@@ -29,7 +31,7 @@ const style = {
 };
 ---
 
-<figure class:list={["print", { fill, tall }]} data-print={first ? "first" : "scroll"}>
+<figure class:list={["print", { fill, tall }]} data-print={ink}>
   <div class="plates" style={style}>
     <Plate class="dark" id={id} tall={tall} sizes={sizes} first={first} silent />
     <Plate class="both" id={id} tall={tall} sizes={sizes} first={first} />
@@ -88,7 +90,7 @@ const style = {
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    [data-print="first"] .plates {
+    [data-print="show"] .plates {
       animation: spread 1500ms steps(11, end) 500ms backwards;
     }
   }

@@ -11,7 +11,7 @@ const stats = await Promise.all(Astro.props.ids.map(getStat));
 const longest = Math.max(...stats.slice(1).map(({ number }) => number.length), 1);
 ---
 
-<dl class="stats" style={{ "--columns": Math.max(stats.length - 1, 1) }}>
+<dl class:list={["stats", { pair: stats.length === 2 }]} style={{ "--columns": Math.max(stats.length - 1, 1) }}>
   {
     stats.map(({ number, value, label, source, sourceUrl, asOf }, i) => (
       <div style={{ "--characters": i ? longest : number.length }}>
@@ -127,7 +127,7 @@ const longest = Math.max(...stats.slice(1).map(({ number }) => number.length), 1
 
     div:first-child dt {
       max-width: 30rem;
-      padding-top: var(--space-4);
+      padding-top: var(--space-6);
       font-size: var(--size-h3);
     }
   }
@@ -135,6 +135,15 @@ const longest = Math.max(...stats.slice(1).map(({ number }) => number.length), 1
   @media (min-width: 64rem) {
     .stats {
       grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    }
+
+    .pair {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+    }
+
+    .pair div:first-child {
+      grid-column: 1;
     }
   }
 </style>

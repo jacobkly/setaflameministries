@@ -1,0 +1,26 @@
+---
+import MinistryEnd from "../../components/MinistryEnd.astro";
+import Opening from "../../components/Opening.astro";
+import Print from "../../components/Print.astro";
+import Stages from "../../components/Stages.astro";
+import Base from "../../layouts/Base.astro";
+import { ministry } from "../../lib/content.ts";
+
+const outreach = ministry("outreach");
+const { name, tagline, stages } = outreach.data;
+---
+
+<Base title={name} description={tagline} share="meal">
+  <Opening title={name} print="meal">
+    <p class="lede">{tagline}</p>
+  </Opening>
+
+  <section class="section split">
+    <h2>What an outreach is</h2>
+    <Stages stages={stages} />
+  </section>
+
+  <Print id="table" sizes="100vw" />
+
+  <MinistryEnd ministry={outreach} numbers="So far" next="go" />
+</Base>

@@ -1,0 +1,75 @@
+---
+import Flames from "../../components/Flames.astro";
+import MinistryEnd from "../../components/MinistryEnd.astro";
+import Opening from "../../components/Opening.astro";
+import Pastors from "../../components/Pastors.astro";
+import Stages from "../../components/Stages.astro";
+import Base from "../../layouts/Base.astro";
+import { ministry } from "../../lib/content.ts";
+
+const pastors = ministry("pastors");
+const { name, tagline, stages } = pastors.data;
+const [problem, answer] = pastors.body!.trim().split("\n\n");
+---
+
+<Base title={name} description={tagline} share="road">
+  <Opening title={name} print="road" measure={12}>
+    <p class="lede">{tagline}</p>
+  </Opening>
+
+  <section class="section why">
+    <p class="display">{problem}</p>
+    <p class="lede">{answer}</p>
+  </section>
+
+  <section class="section out">
+    <h2>One flame for every pastor and evangelist we stand with</h2>
+    <Flames />
+  </section>
+
+  <section class="section split">
+    <h2>How a pastor is sent</h2>
+    <Stages stages={stages} />
+  </section>
+
+  <section class="section out">
+    <h2>Who you stand with</h2>
+    <p class="lede">We change every name and draw every picture, so nobody can be found through this site.</p>
+    <Pastors />
+  </section>
+
+  <MinistryEnd ministry={pastors} numbers="The people still waiting to hear" />
+</Base>
+
+<style>
+  .why {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .why .display {
+    font-size: var(--size-h2);
+    line-height: 1;
+  }
+
+  .out {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .out h2 {
+    max-width: 20ch;
+  }
+
+  @media (min-width: 64rem) {
+    .why .display {
+      font-size: var(--size-h1);
+      line-height: 0.92;
+    }
+
+    .why .lede {
+      justify-self: end;
+      width: 50%;
+    }
+  }
+</style>

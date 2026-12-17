@@ -1,0 +1,85 @@
+---
+/** Pastors as silhouettes, with a changed name and the country. Never a real name, face or town. */
+import Print from "./Print.astro";
+import Todo from "./Todo.astro";
+import { countryName, isTodo, pastors, usd } from "../lib/content.ts";
+---
+
+<ul class="pastors">
+  {
+    pastors.map(({ data }) => (
+      <li>
+        <Print id={data.illustrationId} sizes="(min-width: 48rem) 33vw, 80vw" />
+        <div class="text">
+          <h3>{isTodo(data.displayName) ? `A pastor in ${countryName(data.country)}` : `${data.displayName}*`}</h3>
+          {isTodo(data.displayName) ? (
+            <Todo text={`TODO: ${data.displayName.slice(6)}, and ${data.line.slice(6)}`} />
+          ) : (
+            <p>{data.line}</p>
+          )}
+          <p class="price">{usd(data.monthlyUsd)} a month</p>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .pastors {
+    display: grid;
+    gap: var(--space-8) var(--space-3);
+  }
+
+  li {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .text {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+  }
+
+  .pastors :global(figcaption) {
+    padding-inline: 0;
+  }
+
+  h3 {
+    font-size: var(--size-h2);
+  }
+
+  .price {
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: var(--size-h3);
+    font-weight: var(--weight-display);
+    line-height: 1;
+  }
+
+  @media (max-width: 47.99rem) {
+    li:nth-child(even) {
+      margin-left: 18vw;
+    }
+
+    li:nth-child(odd) {
+      margin-right: 18vw;
+    }
+  }
+
+  /* Each one stands a bit further down the road. */
+  @media (min-width: 48rem) {
+    .pastors {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    li:nth-child(2) {
+      margin-top: var(--space-12);
+    }
+
+    li:nth-child(3) {
+      margin-top: var(--space-24);
+    }
+  }
+</style>
