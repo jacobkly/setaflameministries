@@ -14,9 +14,6 @@
   --on-warm: #100e0d;
   --border: #4b4541;
   --focus: #ff7a3c;
-  --status-funded: #f4500a;
-  --status-partial: #ff7a3c;
-  --status-open: #a39d98;
 
   --font-display: "Big Shoulders Variable", "Big Shoulders Stand-in", Arial, sans-serif;
   --font-text: "Piazzolla Variable", Georgia, serif;
@@ -52,14 +49,22 @@
   --width-text: 34rem;
   --width-content: 72rem;
   --width-wide: 96rem;
-  --header: 4rem;
+  /* The bar, and the sign under it on phones that says where you are. */
+  --bar: 4rem;
+  --trail: 2.5rem;
+  --header: var(--bar);
 
   /* Shape */
   --radius: 0;
   --rule: 1px;
+  --flame: polygon(
+    58% 0, 64% 18%, 84% 38%, 97% 62%, 91% 84%, 70% 98%, 40% 100%, 14% 89%,
+    3% 69%, 10% 48%, 24% 33%, 32% 46%, 48% 24%
+  );
 
   /* Motion: stepped, like pulls of a print */
   --duration-quick: 120ms;
+  --duration-panel: 260ms;
   --duration-scene: 640ms;
   --ease-move: steps(6, end);
 }

@@ -4,7 +4,9 @@ import { render } from "astro:content";
 import Copy from "../../components/Copy.astro";
 import Letters from "../../components/Letters.astro";
 import Next from "../../components/Next.astro";
+import Others from "../../components/Others.astro";
 import Plate from "../../components/Plate.astro";
+import Sheet from "../../components/Sheet.astro";
 import Base from "../../layouts/Base.astro";
 import { isTodo, leaders } from "../../lib/content.ts";
 
@@ -27,7 +29,7 @@ const board = people.filter((person) => person.board);
 
   <div class="core">
     {
-      core.map(({ name, names, role, church, bioShort, portraitId, Content }) => (
+      core.map(({ id, name, names, role, church, bioShort, portraitId }) => (
         <article>
           {isTodo(portraitId) ? (
             <Letters name={name} todo={portraitId} />
@@ -39,10 +41,9 @@ const board = people.filter((person) => person.board);
             <p class="role">{role}</p>
             <p class="note">{church}</p>
             <Copy text={bioShort} />
-            <details>
-              <summary>Read {names.includes("&") ? "Nazar" : names}’s testimony</summary>
-              <div class="prose"><Content /></div>
-            </details>
+            <button class="button" type="button" popovertarget={`read-${id}`}>
+              Read {names.includes("&") ? "Nazar" : names}’s testimony
+            </button>
           </div>
         </article>
       ))
@@ -53,7 +54,7 @@ const board = people.filter((person) => person.board);
     <h2>The team</h2>
     <ul class="team">
       {
-        team.map(({ name, names, role, church, bioShort, portraitId, Content }) => (
+        team.map(({ id, name, names, role, church, bioShort, portraitId }) => (
           <li>
             {isTodo(portraitId) ? (
               <Letters name={name} todo={portraitId} quiet />
@@ -64,12 +65,9 @@ const board = people.filter((person) => person.board);
             <p class="role">{role}</p>
             <p class="note">{church}</p>
             <Copy text={bioShort} />
-            <details>
-              <summary>
-                Read more<span class="hidden-label"> about {names}</span>
-              </summary>
-              <div class="prose"><Content /></div>
-            </details>
+            <button class="read" type="button" popovertarget={`read-${id}`}>
+              Read more<span class="hidden-label"> about {names}</span>
+            </button>
           </li>
         ))
       }
@@ -92,6 +90,36 @@ const board = people.filter((person) => person.board);
       }
     </dl>
   </section>
+
+  {
+    [...core, ...team].map(({ id, name, role, church, portraitId, Content }) => (
+      <Sheet id={`read-${id}`} title={name} wide>
+        <Fragment slot="picture">
+          {isTodo(portraitId) ? (
+            <Letters name={name} todo={portraitId} />
+          ) : (
+            <Plate id={portraitId} sizes="(min-width: 64rem) 28rem, 38vw" silent />
+          )}
+        </Fragment>
+        <Fragment slot="head">
+          <p class="role">{role}</p>
+          <p class="note">{church}</p>
+        </Fragment>
+        <div class="prose">
+          <Content />
+        </div>
+      </Sheet>
+    ))
+  }
+
+  <Others
+    label="More about us"
+    links={[
+      { href: "/about/beliefs", text: "What we believe" },
+      { href: "/about/accountability", text: "Accountability" },
+    ]}
+    all={{ href: "/about", text: "Who we are" }}
+  />
 
   <Next step="pray" text="Pray for the people who lead, and for the people they serve." />
 </Base>
@@ -135,21 +163,25 @@ const board = people.filter((person) => person.board);
     font-size: var(--size-small);
   }
 
-  summary {
+  .text .button {
     width: fit-content;
-    padding-block: var(--space-1);
+    margin-top: var(--space-1);
+  }
+
+  .read {
+    width: fit-content;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
     font-weight: 600;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }
 
-  summary:hover {
+  .read:hover {
     text-decoration-thickness: 3px;
-  }
-
-  .prose {
-    padding-top: var(--space-2);
   }
 
   .team {

@@ -3,6 +3,7 @@ import Banner from "../../components/Banner.astro";
 import Facts from "../../components/Facts.astro";
 import Faq from "../../components/Faq.astro";
 import Next from "../../components/Next.astro";
+import Others from "../../components/Others.astro";
 import Todo from "../../components/Todo.astro";
 import WithArrow from "../../components/WithArrow.astro";
 import Base from "../../layouts/Base.astro";
@@ -96,6 +97,15 @@ const QUESTIONS = [
     <h2>Questions about money</h2>
     <Faq items={QUESTIONS} />
   </section>
+
+  <Others
+    label="More about us"
+    links={[
+      { href: "/about/leadership", text: "Our leaders" },
+      { href: "/about/beliefs", text: "What we believe" },
+    ]}
+    all={{ href: "/about", text: "Who we are" }}
+  />
 
   <Next step="give" />
 </Base>

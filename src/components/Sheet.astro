@@ -1,7 +1,8 @@
 ---
 /**
- * A card that opens over the page: a sheet from the bottom edge on phones, and a card next to the
- * thing it's about on wide screens. Open it with a button that has `popovertarget`. Anything with
+ * A card that opens over the page. On phones it's a drawer from the bottom edge, which a finger can pull
+ * down again. On wide screens it stands next to the thing it's about, or with `wide` in the middle, as a
+ * page of its own with a picture. Open it with a button that has `popovertarget`. Anything with
  * `data-sheet` set to the same id opens it with a click and tells the card where to stand.
  */
 import { cutTop } from "../lib/cuts.ts";
@@ -9,24 +10,45 @@ import { cutTop } from "../lib/cuts.ts";
 interface Props {
   id: string;
   title: string;
+  /** For something to read. Has room for a `picture` and for a few lines under the title, in `head`. */
+  wide?: boolean;
 }
 
-const { id, title } = Astro.props;
+const { id, title, wide = false } = Astro.props;
 ---
 
-<div class="sheet" id={id} popover role="dialog" aria-labelledby={`${id}-title`} tabindex="-1" autofocus style={{ "--cut": cutTop(31, 46, 1.25) }}>
-  <h3 id={`${id}-title`}>{title}</h3>
-  <slot />
-  <button class="close" type="button" popovertarget={id} popovertargetaction="hide">Close</button>
+<div
+  class:list={["sheet", { wide }]}
+  id={id}
+  popover
+  role="dialog"
+  aria-labelledby={`${id}-title`}
+  tabindex="-1"
+  autofocus
+  data-panel
+  style={{ "--cut": cutTop(31, 46, 1.25) }}
+>
+  <div class="top">
+    <button class="grab" type="button" tabindex="-1" aria-hidden="true" popovertarget={id} popovertargetaction="hide"></button>
+    <button class="close" type="button" popovertarget={id} popovertargetaction="hide">Close</button>
+  </div>
+  {wide && <div class="picture"><slot name="picture" /></div>}
+  <div class="head">
+    <h3 id={`${id}-title`}>{title}</h3>
+    <slot name="head" />
+  </div>
+  <div class="body"><slot /></div>
 </div>
 
 <script>
+  import { closable } from "../lib/panel.ts";
+
   const sheets = new Map(
     [...document.querySelectorAll<HTMLElement>(".sheet")].map((sheet) => [sheet.id, sheet]),
   );
   /** Everything on the page that belongs to one card: the list button and the part in the picture. */
   const partners = (id: string) =>
-    document.querySelectorAll<Element>(`[data-sheet="${id}"], [popovertarget="${id}"]:not(.close)`);
+    document.querySelectorAll<Element>(`[data-sheet="${id}"], [popovertarget="${id}"]:not([popovertargetaction])`);
   const highlight = (id: string, on: boolean) =>
     partners(id).forEach((partner) => partner.classList.toggle("is-on", on));
 
@@ -50,6 +72,7 @@ const { id, title } = Astro.props;
   }
 
   for (const [id, sheet] of sheets) {
+    closable(sheet, "down");
     sheet.addEventListener("beforetoggle", (event) => {
       const open = (event as ToggleEvent).newState === "open";
       highlight(id, open);
@@ -81,34 +104,101 @@ const { id, title } = Astro.props;
     max-width: none;
     max-height: 85dvh;
     margin: 0;
-    padding: var(--space-6) var(--gutter) var(--space-3);
+    padding: 0 var(--gutter) var(--space-4);
     border: 0;
     background: var(--text);
     color: var(--on-accent);
     clip-path: var(--cut);
     overflow-y: auto;
     overscroll-behavior: contain;
+    translate: 0 100%;
   }
 
   .sheet:popover-open {
     display: grid;
     gap: var(--space-2);
-    justify-items: start;
+    align-content: start;
+    translate: none;
   }
 
   .sheet:focus {
     outline: none;
   }
 
+  .sheet:not(.wide):popover-open::backdrop {
+    background: color-mix(in srgb, var(--bg) 35%, transparent);
+  }
+
+  /* Stays in view while the rest scrolls under it. */
+  .top {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    display: grid;
+    justify-items: end;
+    margin-inline: calc(-1 * var(--gutter));
+    background: var(--text);
+  }
+
+  .close {
+    min-height: 4rem;
+    padding: var(--space-2) var(--gutter) 0;
+    border: 0;
+    background: none;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .close:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  .close:focus-visible {
+    outline-offset: -0.5rem;
+  }
+
+  /* The line that says: pull me down. */
+  .grab {
+    position: absolute;
+    top: 0;
+    left: calc(50% - 3rem);
+    width: 6rem;
+    height: 3.5rem;
+    border: 0;
+    background: none;
+  }
+
+  .grab::after {
+    content: "";
+    position: absolute;
+    inset: 1.625rem 1.25rem auto;
+    height: 0.4375rem;
+    background: var(--accent);
+    clip-path: polygon(0 55%, 30% 18%, 66% 0, 88% 22%, 100% 50%, 84% 78%, 60% 100%, 26% 84%);
+  }
+
+  .head,
+  .body {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    min-width: 0;
+  }
+
   h3 {
     font-size: var(--size-h2);
+  }
+
+  .sheet:not(.wide) .head {
+    margin-top: calc(-1 * var(--space-2));
   }
 
   .sheet :global(:is(.note, .todo)) {
     color: inherit;
   }
 
-  .sheet :global(.button) {
+  .sheet:not(.wide) :global(.button) {
     width: 100%;
   }
 
@@ -117,27 +207,40 @@ const { id, title } = Astro.props;
     color: var(--text);
   }
 
-  .close {
-    justify-self: center;
-    min-width: 6rem;
-    min-height: 3rem;
-    border: 0;
-    background: none;
-    color: inherit;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  .wide {
+    max-height: 92dvh;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
+  .wide:popover-open {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-3) var(--space-2);
+  }
+
+  .wide .top,
+  .wide .body {
+    grid-column: 1 / -1;
+  }
+
+  .wide .head {
+    gap: var(--space-1);
+    align-self: end;
+  }
+
+  .wide h3 {
+    font-size: min(var(--size-h2), 9vw);
+  }
+
+  .sheet {
+    transition:
+      translate var(--duration-panel) steps(6, end),
+      opacity var(--duration-panel) steps(3, end),
+      display var(--duration-panel) allow-discrete,
+      overlay var(--duration-panel) allow-discrete;
+  }
+
+  @starting-style {
     .sheet:popover-open {
-      animation: rise 260ms steps(5, end);
-    }
-  }
-
-  @keyframes rise {
-    from {
-      transform: translateY(100%);
+      translate: 0 100%;
     }
   }
 
@@ -147,12 +250,81 @@ const { id, title } = Astro.props;
       width: 25rem;
       height: fit-content;
       margin: auto;
-      padding: var(--space-4) var(--space-3) var(--space-1);
+      padding: 0 var(--space-3) var(--space-3);
+      translate: 0 1.5rem;
+      opacity: 0;
     }
 
-    @keyframes rise {
-      from {
-        clip-path: inset(0 100% 0 0);
+    .sheet:popover-open {
+      opacity: 1;
+    }
+
+    .sheet:not(.wide):popover-open::backdrop {
+      background: none;
+    }
+
+    .top {
+      margin-inline: calc(-1 * var(--space-3));
+    }
+
+    .close {
+      padding-inline: var(--space-3);
+    }
+
+    .grab {
+      display: none;
+    }
+
+    .sheet.wide {
+      width: min(66rem, 100vw - 2 * var(--gutter));
+      max-height: min(86dvh, 48rem);
+      padding: 0;
+    }
+
+    .wide:popover-open {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-rows: auto auto 1fr;
+      gap: 0 var(--space-6);
+    }
+
+    /* The portrait stands on the bottom edge while the words scroll past it. */
+    .wide .picture {
+      grid-area: 1 / 1 / -1;
+      display: grid;
+      align-content: end;
+      background: var(--bg-warm);
+    }
+
+    .wide .picture > :global(*) {
+      position: sticky;
+      bottom: 0;
+    }
+
+    .wide :is(.top, .head, .body) {
+      grid-column: 2;
+    }
+
+    .wide .top {
+      margin: 0;
+    }
+
+    .wide .head {
+      align-self: start;
+      padding-right: var(--space-6);
+    }
+
+    .wide h3 {
+      font-size: calc(var(--size-h2) * 1.3);
+    }
+
+    .wide .body {
+      padding: var(--space-4) var(--space-6) var(--space-6) 0;
+    }
+
+    @starting-style {
+      .sheet:popover-open {
+        translate: 0 1.5rem;
+        opacity: 0;
       }
     }
   }

@@ -35,7 +35,7 @@ const more = stories.filter(({ id }) => id !== story.id).slice(0, 3);
       </ul>
       {placeholder && <p class="todo">the real story. These words are only here to show the layout</p>}
     </header>
-    <div class="picture"><Print id={print} sizes="100vw" ink="show" first /></div>
+    <div class="picture"><Print id={print} sizes="100vw" ink="show" first tag={placeholder ? "missing" : "drawn"} /></div>
     <div class="section words">
       {
         contentNote ? (

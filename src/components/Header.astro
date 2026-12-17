@@ -1,42 +1,31 @@
 ---
 /** The bar at the top of every page. It slides away on the way down and comes back on the way up. */
+import Menu from "./Menu.astro";
+import Trail from "./Trail.astro";
 import { cutBottom, cutLeft } from "../lib/cuts.ts";
 
-const links = [
-  ["Work", "/work"],
-  ["Where we serve", "/where-we-serve"],
-  ["Stories", "/stories"],
-  ["About", "/about"],
-];
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
-/** "page" on the page itself, "true" on the pages below it. */
-const current = (href: string) =>
-  path === href ? "page" : path.startsWith(`${href}/`) ? "true" : undefined;
+interface Props {
+  /** The name of this page. Left out on the home page. */
+  title?: string;
+}
+
+const { title } = Astro.props;
+const here = Astro.url.pathname.replace(/\/$/, "");
 ---
 
 <header class="header" style={{ "--edge": cutBottom(5, 120) }}>
-  <a class="name" href="/" aria-current={path === "/" ? "page" : undefined}>
-    <img src="/logo.svg" width="772" height="1200" alt="" />
-    <span><span>Set Aflame</span> <span>Ministries</span></span>
-  </a>
-  <button class="open" type="button" popovertarget="menu">Menu</button>
-  <nav id="menu" popover aria-label="Main">
-    <button class="close" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
-    <ul>
-      {
-        links.map(([label, href]) => (
-          <li>
-            <a href={href} aria-current={current(href)}>
-              {label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
-  <a class="give" href="/give" aria-current={current("/give")} style={{ "--side": cutLeft(3, 9, 1) }}>
-    Give
-  </a>
+  <div class="bar">
+    <a class="name" href="/" aria-current={title ? undefined : "page"}>
+      <img src="/logo.svg" width="772" height="1200" alt="" />
+      <span><span>Set Aflame</span> <span>Ministries</span></span>
+    </a>
+    <button class="open" type="button" popovertarget="menu">Menu</button>
+    <Menu />
+    <a class="give" href="/give" aria-current={here === "/give" ? "page" : undefined} style={{ "--side": cutLeft(3, 9, 1) }}>
+      Give
+    </a>
+  </div>
+  {title && <Trail title={title} />}
 </header>
 
 <script>
@@ -61,13 +50,16 @@ const current = (href: string) =>
     position: sticky;
     z-index: 10;
     top: 0;
+    background: var(--bg);
+    transition: transform 240ms var(--ease-move);
+  }
+
+  .bar {
     display: flex;
     align-items: stretch;
     gap: var(--space-1);
-    height: var(--header);
+    height: var(--bar);
     padding-left: var(--gutter);
-    background: var(--bg);
-    transition: transform 240ms var(--ease-move);
   }
 
   /* The bar is wood that was never cut, so its lower edge is as rough as the prints it lies on. */
@@ -84,12 +76,6 @@ const current = (href: string) =>
 
   .header[data-away]:not(:has(:focus-visible, :popover-open)) {
     transform: translateY(calc(-100% - 1.25rem));
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .header {
-      transition: none;
-    }
   }
 
   .name {
@@ -113,14 +99,15 @@ const current = (href: string) =>
 
   .name span span {
     display: block;
+    white-space: nowrap;
   }
 
   .name:hover {
     color: var(--accent-glow);
   }
 
-  .open,
-  .close {
+  .open {
+    align-self: center;
     min-width: 3rem;
     min-height: 3rem;
     padding: 0 var(--space-2);
@@ -129,10 +116,6 @@ const current = (href: string) =>
     font-family: var(--font-display);
     font-size: var(--size-h4);
     font-weight: var(--weight-display);
-  }
-
-  .open {
-    align-self: center;
   }
 
   .give {
@@ -158,47 +141,18 @@ const current = (href: string) =>
     outline-offset: -0.75rem;
   }
 
-  nav {
-    inset: 0;
-    width: 100%;
-    max-width: none;
-    height: 100%;
-    max-height: none;
-    margin: 0;
-    padding: 0.5rem var(--gutter) var(--space-4);
-    border: 0;
-    background: var(--bg);
-    color: var(--text);
-    overscroll-behavior: contain;
-  }
+  @media (max-width: 22rem) {
+    .name {
+      font-size: 1.125rem;
+    }
 
-  nav:popover-open {
-    display: flex;
-    flex-direction: column;
-  }
+    .open {
+      padding-inline: var(--space-1);
+    }
 
-  .close {
-    align-self: flex-end;
-  }
-
-  nav ul {
-    margin-block: auto;
-  }
-
-  nav a {
-    display: block;
-    padding-block: var(--space-1);
-    font-family: var(--font-display);
-    font-size: var(--size-h1);
-    font-weight: var(--weight-display);
-    letter-spacing: var(--tracking-display);
-    line-height: var(--leading-heading);
-    text-decoration: none;
-  }
-
-  nav a:hover,
-  nav a[aria-current] {
-    color: var(--accent);
+    .give {
+      padding-left: var(--gutter);
+    }
   }
 
   @media (min-width: 64rem) {
@@ -210,63 +164,8 @@ const current = (href: string) =>
       display: inline;
     }
 
-    .open,
-    .close {
+    .open {
       display: none;
-    }
-
-    nav {
-      position: static;
-      display: block;
-      width: auto;
-      height: auto;
-      padding: 0;
-      background: none;
-      overflow: visible;
-    }
-
-    nav ul {
-      display: flex;
-      gap: var(--space-4);
-      height: 100%;
-      margin: 0 var(--space-3) 0 0;
-    }
-
-    nav li {
-      display: grid;
-    }
-
-    nav a {
-      position: relative;
-      display: grid;
-      align-content: center;
-      padding: 0;
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: 0;
-      line-height: 1;
-    }
-
-    nav a:hover,
-    nav a[aria-current] {
-      color: inherit;
-    }
-
-    /* One gouge stroke under the link: in at a point, widest past the middle. */
-    nav a::after {
-      content: "";
-      position: absolute;
-      inset: calc(50% + 0.95rem) -0.25rem auto;
-      height: 0.375rem;
-      background: var(--accent);
-      clip-path: polygon(0 55%, 30% 18%, 66% 0, 88% 22%, 100% 50%, 84% 78%, 60% 100%, 26% 84%);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform var(--duration-quick) steps(4, end);
-    }
-
-    nav a:is(:hover, :focus-visible, [aria-current])::after {
-      transform: none;
     }
   }
 </style>

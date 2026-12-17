@@ -1,6 +1,7 @@
 ---
 import Next from "../../components/Next.astro";
 import Opening from "../../components/Opening.astro";
+import Others from "../../components/Others.astro";
 import Todo from "../../components/Todo.astro";
 import Base from "../../layouts/Base.astro";
 
@@ -59,6 +60,15 @@ const BELIEFS = [
       <footer>Acts 13:47, World English Bible</footer>
     </blockquote>
   </section>
+
+  <Others
+    label="More about us"
+    links={[
+      { href: "/about/leadership", text: "Our leaders" },
+      { href: "/about/accountability", text: "Accountability" },
+    ]}
+    all={{ href: "/about", text: "Who we are" }}
+  />
 
   <Next step="go" />
 </Base>

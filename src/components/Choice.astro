@@ -82,7 +82,7 @@ const { name, label, options } = Astro.props;
     display: flex;
     justify-content: space-between;
     min-height: 4rem;
-    border: 2px solid currentcolor;
+    border: 2px solid var(--accent);
     list-style: none;
   }
 
@@ -131,14 +131,13 @@ const { name, label, options } = Astro.props;
     );
   }
 
-  summary:hover::after,
-  .choice[open] summary::after {
+  summary:hover::after {
     background: var(--text);
   }
 
-  /* A sheet of paper that hangs from the button. Its lower edge is torn, not straight. */
+  /* A sheet of orange that hangs from the button. Its lower edge is torn, not straight. */
   .options {
-    --focus: var(--on-accent);
+    --focus: var(--text);
 
     position: absolute;
     z-index: 5;
@@ -147,7 +146,7 @@ const { name, label, options } = Astro.props;
     left: 0;
     display: grid;
     padding-bottom: 0.75rem;
-    background: var(--text);
+    background: var(--accent);
     color: var(--on-accent);
     clip-path: var(--cut);
   }
@@ -166,26 +165,28 @@ const { name, label, options } = Astro.props;
   }
 
   label + label {
-    border-top: var(--rule) solid var(--text-muted);
+    border-top: var(--rule) solid currentcolor;
   }
 
-  /* The orange under the mouse or the keyboard, cut off by hand on the right. */
+  /* The black under the mouse or the keyboard, cut off by hand on the right. */
   label::before {
     content: "";
     position: absolute;
     inset: -1px 0 0;
-    background: var(--accent);
+    background: var(--bg);
     clip-path: var(--side);
     opacity: 0;
   }
 
-  label:is(:hover, :has(:focus-visible))::before {
-    opacity: 1;
+  /* Only one at a time: the keyboard wins over a mouse that lies still. */
+  .options:not(:has(:focus-visible)) label:hover,
+  label:has(:focus-visible) {
+    color: var(--text);
   }
 
-  /* Only one at a time: the keyboard wins over a mouse that lies still. */
-  .options:has(:focus-visible) label:not(:has(:focus-visible))::before {
-    opacity: 0;
+  .options:not(:has(:focus-visible)) label:hover::before,
+  label:has(:focus-visible)::before {
+    opacity: 1;
   }
 
   label > span {
@@ -200,11 +201,8 @@ const { name, label, options } = Astro.props;
     height: 1.75rem;
     margin: 0;
     appearance: none;
-    background: var(--on-accent);
-    clip-path: polygon(
-      58% 0, 64% 18%, 84% 38%, 97% 62%, 91% 84%, 70% 98%, 40% 100%, 14% 89%,
-      3% 69%, 10% 48%, 24% 33%, 32% 46%, 48% 24%
-    );
+    background: currentcolor;
+    clip-path: var(--flame);
     cursor: inherit;
     opacity: 0;
   }
@@ -218,10 +216,8 @@ const { name, label, options } = Astro.props;
     outline-offset: -5px;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .choice[open] .options {
-      animation: unroll 160ms steps(4, end);
-    }
+  .choice[open] .options {
+    animation: unroll 160ms steps(4, end);
   }
 
   @keyframes unroll {

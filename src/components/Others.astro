@@ -1,0 +1,82 @@
+---
+/** Links to the pages next to this one, so nobody has to go back up to move sideways. */
+import WithArrow from "./WithArrow.astro";
+
+interface Props {
+  /** What the links have in common. */
+  label: string;
+  links: { href: string; text: string }[];
+  /** The page above all of them. */
+  all: { href: string; text: string };
+}
+
+const { label, links, all } = Astro.props;
+---
+
+<nav class="section others" aria-label={label}>
+  <p aria-hidden="true">{label}</p>
+  <ul>
+    {
+      links.map(({ href, text }) => (
+        <li>
+          <a href={href}>
+            <WithArrow text={text} />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <a class="more" href={all.href}>{all.text}</a>
+</nav>
+
+<style>
+  .others {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+  }
+
+  p {
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  ul {
+    display: grid;
+    width: 100%;
+    font-family: var(--font-display);
+    font-size: var(--size-h2);
+    font-weight: var(--weight-display);
+    line-height: 1;
+  }
+
+  li {
+    border-top: var(--rule) solid var(--border);
+  }
+
+  li a {
+    display: block;
+    padding-block: 0.4em 0.28em;
+    text-decoration: none;
+  }
+
+  li a:hover {
+    color: var(--accent);
+  }
+
+  @media (min-width: 48rem) {
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--space-6);
+    }
+
+    li {
+      border: 0;
+    }
+
+    li a {
+      padding-block: var(--space-1);
+    }
+  }
+</style>

@@ -1,0 +1,301 @@
+---
+/**
+ * The main links. In the bar on wide screens. On phones they stand on a sheet of orange that comes in
+ * from the right over the darkened page, and leaves with Close, a tap on the page or a pull to the right.
+ */
+import { cutLeft, cutTop } from "../lib/cuts.ts";
+
+const links = [
+  ["Work", "/work"],
+  ["Where we serve", "/where-we-serve"],
+  ["Stories", "/stories"],
+  ["About", "/about"],
+];
+/** Only on phones: wide screens have these in the footer and on the pages. */
+const more = [
+  ["Pray", "/pray"],
+  ["Go", "/go"],
+  ["Newsletter", "/newsletter"],
+  ["Contact", "/contact"],
+];
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+/** "page" on the page itself, "true" on the pages below it. */
+const current = (href: string) =>
+  path === href ? "page" : href !== "/" && path.startsWith(`${href}/`) ? "true" : undefined;
+---
+
+<nav id="menu" class="menu" popover aria-label="Main" data-panel style={{ "--torn": cutLeft(44, 26, 1.5), "--ground": cutTop(8, 30, 1.25) }}>
+  <button class="close" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
+  <ul class="links">
+    <li class="narrow">
+      <a href="/" aria-current={current("/")}><span class="flame-mark"></span>Home</a>
+    </li>
+    {
+      links.map(([label, href]) => (
+        <li>
+          <a href={href} aria-current={current(href!)}>
+            <span class="flame-mark" />
+            {label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="walk" aria-hidden="true">
+    <svg viewBox="-112 -104 150 106">
+      <path class="light" d="M-25-41l-1 32 4 0zM-18-43l11 27 5-4zM-33-43l-11 27-4-4zM-12-48l24 13 1-5zM-39-48l-26 14-2-5zM-9-56l31 1 0-4zM-42-56l-34 1 0-4zM-12-64l23-12-3-4zM-39-64l-26-13 3-4zM-18-70l9-22-5-2zM-33-70l-11-22 5-2zM-26-72l-3-27 6 0z"></path>
+      <path d="M-5.9-90.4Q-5.2-91.5-5-93.5Q-4.8-95.5-3.4-97.2Q-2-99 .1-99.2Q2.2-99.5 3.8-98Q5.5-96.5 6.1-93.8Q6.6-91 6.4-88Q6.2-85 7.3-82.5Q8.5-80 2.8-80Q-3-80-3.2-82.1Q-3.4-84.2-4.2-84.8Q-5-85.5-5.2-86.8Q-5.4-88-6-88.7Q-6.6-89.3-5.9-90.4zM-5-80Q-3.5-82 .7-82.5Q5-83 7.5-81Q10-79 11.2-73.5Q12.5-68 12.8-61.5Q13-55 14-47.5Q15-40 16.2-31Q17.5-22 13.2-21.2Q9-20.5 4-21Q-1-21.5-5.2-20.5Q-9.5-19.5-9.2-27.8Q-9-36-8.2-44Q-7.5-52-7.8-60Q-8-68-7.2-73Q-6.5-78-5-80zM9.5-66Q7-80 10-76Q13-72 15-65Q17-58 20.2-52Q23.5-46 20.5-46.5Q17.5-47 14.8-49.5Q12-52 9.5-66zM-8.8-24L1-24L-4.5-13L-10.5-3.5L-17.5-.5L-19.8-2.2L-14.5-5.5L-12-14zM4.5-24L16.5-24L16.5-15L21.5-5.5L20.5-1.8L15.5 0L13.5-2.8L14.5-6L9.5-14zM-8-73Q-3-76.5-3-71.5Q-3-66.5-8-64.7Q-13-62.8-18.2-64.2Q-23.5-65.5-24.9-66.3Q-26.2-67.2-26-68.5Q-25.8-69.8-24.1-69.9Q-22.5-70-17.8-69.8Q-13-69.5-8-73z"></path>
+      <path d="M-28.500-66l5.500 0 1 3.500 2.500 1 1 6-1 5.500 1 0 0 2.500-14 0 0-2.500 1 0-1-5.500 1-6 2.500-1z"></path>
+      <path class="light" d="M-28.500-60l5.500 0 1.400 5-1 4.500-6.300 0-1-4.500z"></path>
+      <path class="burn" d="M-25.700-59.500l2 4.500-1 4-2.200 0-1-4z"></path>
+    </svg>
+  </div>
+  <div class="ground">
+    <a class="button" href="/give" aria-current={current("/give")}>Give</a>
+    <ul>
+      {
+        more.map(([label, href]) => (
+          <li>
+            <a href={href} aria-current={current(href!)}>
+              <span class="flame-mark" />
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>
+
+<script>
+  import { closable } from "../lib/panel.ts";
+
+  const menu = document.querySelector<HTMLElement>("#menu")!;
+  closable(menu, "right");
+  // Otherwise it's still open when the browser brings this page back from its memory.
+  menu.addEventListener("click", ({ target }) => {
+    if ((target as Element).closest("a")) menu.hidePopover();
+  });
+</script>
+
+<style>
+  a {
+    text-decoration: none;
+  }
+
+  .flame-mark {
+    display: none;
+  }
+
+  @media (max-width: 63.99rem) {
+    .menu {
+      --focus: var(--on-warm);
+      --mark: currentcolor;
+
+      inset: 0 0 0 auto;
+      width: min(88vw, 25rem);
+      max-width: none;
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: var(--bg-warm);
+      color: var(--on-warm);
+      clip-path: var(--torn);
+      font-family: var(--font-display);
+      font-weight: var(--weight-display);
+      line-height: 1;
+      text-align: right;
+      overflow: hidden auto;
+      overscroll-behavior: contain;
+      translate: 100% 0;
+    }
+
+    .menu:popover-open {
+      display: flex;
+      flex-direction: column;
+      translate: none;
+    }
+
+    .close {
+      flex: none;
+      align-self: flex-end;
+      height: var(--bar);
+      padding: 0 var(--gutter);
+      border: 0;
+      background: none;
+      font-size: var(--size-h4);
+      font-weight: inherit;
+    }
+
+    .links {
+      padding: 0 var(--gutter) var(--space-2) var(--space-4);
+    }
+
+    .links a {
+      display: flex;
+      gap: 0.18em;
+      align-items: center;
+      justify-content: flex-end;
+      padding-block: 0.16em 0.1em;
+      font-size: min(11.5vw, 3.25rem);
+      letter-spacing: var(--tracking-display);
+      white-space: nowrap;
+    }
+
+    /* A flame stands next to the part of the site you're in. */
+    [aria-current] .flame-mark {
+      display: block;
+    }
+
+    .links a:hover {
+      color: var(--text);
+    }
+
+    .walk {
+      flex: 1 1 0;
+      display: flex;
+      justify-content: center;
+      min-height: 0;
+      margin: auto 0 -0.75rem;
+      max-height: 15rem;
+    }
+
+    .walk svg {
+      width: auto;
+      height: 100%;
+      fill: var(--bg);
+    }
+
+    .light {
+      fill: var(--text);
+    }
+
+    .burn {
+      fill: var(--accent);
+    }
+
+    .ground {
+      --focus: var(--accent-glow);
+      --mark: var(--accent);
+
+      position: relative;
+      flex: none;
+      padding: var(--space-4) var(--gutter) var(--space-2) var(--space-4);
+      background: var(--bg);
+      color: var(--text);
+      clip-path: var(--ground);
+    }
+
+    .ground .button {
+      width: 100%;
+    }
+
+    .ground ul {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0 var(--space-4);
+      margin-top: var(--space-1);
+    }
+
+    .ground li a {
+      display: flex;
+      gap: 0.3em;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 2.75rem;
+      font-size: var(--size-h4);
+    }
+
+    .ground li a:hover {
+      color: var(--accent-glow);
+    }
+  }
+
+  /* On a short screen the links need the room. */
+  @media (max-width: 63.99rem) and (max-height: 38rem) {
+    .walk {
+      display: none;
+    }
+
+    .ground {
+      margin-top: auto;
+    }
+  }
+
+  @media (max-width: 63.99rem) {
+    .menu {
+      transition:
+        translate var(--duration-panel) steps(7, end),
+        display var(--duration-panel) allow-discrete,
+        overlay var(--duration-panel) allow-discrete;
+    }
+
+    @starting-style {
+      .menu:popover-open {
+        translate: 100% 0;
+      }
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .close,
+    .narrow,
+    .walk,
+    .ground {
+      display: none;
+    }
+
+    .menu {
+      position: static;
+      display: block;
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      overflow: visible;
+    }
+
+    .links {
+      display: flex;
+      gap: var(--space-4);
+      height: 100%;
+      margin-right: var(--space-3);
+    }
+
+    li {
+      display: grid;
+    }
+
+    a {
+      position: relative;
+      display: grid;
+      align-content: center;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    /* One gouge stroke under the link: in at a point, widest past the middle. */
+    a::after {
+      content: "";
+      position: absolute;
+      inset: calc(50% + 0.95rem) -0.25rem auto;
+      height: 0.375rem;
+      background: var(--accent);
+      clip-path: polygon(0 55%, 30% 18%, 66% 0, 88% 22%, 100% 50%, 84% 78%, 60% 100%, 26% 84%);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--duration-quick) steps(4, end);
+    }
+
+    a:is(:hover, :focus-visible, [aria-current])::after {
+      transform: none;
+    }
+  }
+</style>
