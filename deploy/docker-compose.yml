@@ -1,0 +1,21 @@
+# The edge network, the tunnel and Watchtower already run on the server.
+# The totals service joins this file in M3, when church projects need live progress.
+services:
+  setaflame-web:
+    image: ghcr.io/jacobkly/setaflame-web:latest
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.5
+    labels:
+      - com.centurylinklabs.watchtower.enable=true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    networks: [edge]
+    # No ports: reachable only through the tunnel, over the edge network.
+
+networks:
+  edge:
+    external: true
