@@ -12,6 +12,8 @@ interface Props {
 }
 
 const { projects, finished = false, alone = false } = Astro.props;
+/** Finished churches have a page of their own, where these headings come right after the title. */
+const Name = finished ? "h2" : "h3";
 const tiers = [...new Set(projects.map(({ data }) => data.tier))];
 const STATUS = {
   waiting: "Waiting for its first gift",
@@ -36,9 +38,9 @@ const STATUS = {
           />
         </div>
         <div class="facts">
-          <h3>
+          <Name class="name">
             <a href={`/work/churches/${id}`}>{data.displayName}</a>
-          </h3>
+          </Name>
           <p>
             {data.believers} believers, {countryName(data.country)}
           </p>
@@ -79,7 +81,7 @@ const STATUS = {
     border-bottom: var(--rule) solid var(--border);
   }
 
-  h3 {
+  .name {
     font-size: var(--size-h2);
   }
 
@@ -94,7 +96,7 @@ const STATUS = {
     inset: 0;
   }
 
-  li:hover h3 {
+  li:hover .name {
     color: var(--accent);
   }
 
