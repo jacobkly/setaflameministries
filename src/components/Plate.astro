@@ -17,24 +17,34 @@ interface Props {
 const { id, tall, sizes, first = false, silent = false, class: name } = Astro.props;
 const { src, alt } = await art(id);
 const widths = [480, 800, 1200, 1600, 2400].filter((width) => width <= src.width);
-const options = { format: "webp", quality: 60 } as const;
-const image = await getImage({ ...options, src, widths, sizes });
-const phone = tall
-  ? await getImage({ ...options, src: (await art(tall)).src, widths: [480, 800, 1080], sizes: "100vw" })
-  : undefined;
+const image = await getImage({ format: "webp", quality: 60, src, widths, sizes });
+
+// AVIF is about half the size of WebP for these prints. Browsers take the first one they can show.
+const sources: { media?: string; sizes: string; image: typeof image }[] = [
+  { sizes, image: await getImage({ format: "avif", quality: 50, src, widths, sizes }) },
+];
+if (tall) {
+  const phone = { src: (await art(tall)).src, widths: [480, 800, 1080], sizes: "100vw" };
+  const media = "(max-width: 47.99rem)";
+  sources.unshift(
+    { media, sizes: "100vw", image: await getImage({ format: "avif", quality: 50, ...phone }) },
+    { media, sizes: "100vw", image: await getImage({ format: "webp", quality: 60, ...phone }) },
+  );
+}
 ---
 
 <picture class={name}>
   {
-    phone && (
+    sources.map(({ media, sizes, image: { options, attributes, srcSet } }) => (
       <source
-        media="(max-width: 47.99rem)"
-        srcset={phone.srcSet.attribute}
-        sizes="100vw"
-        width={phone.attributes.width}
-        height={phone.attributes.height}
+        type={`image/${options.format}`}
+        media={media}
+        srcset={srcSet.attribute}
+        sizes={sizes}
+        width={attributes.width}
+        height={attributes.height}
       />
-    )
+    ))
   }
   <img
     src={image.src}
