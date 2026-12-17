@@ -7,6 +7,7 @@ import Opening from "../../components/Opening.astro";
 import Stats from "../../components/Stats.astro";
 import Stories from "../../components/Stories.astro";
 import Todo from "../../components/Todo.astro";
+import WithArrow from "../../components/WithArrow.astro";
 import Base from "../../layouts/Base.astro";
 import { countries, splitTodo, stories } from "../../lib/content.ts";
 
@@ -57,7 +58,13 @@ const side = id === "nepal" ? "right" : "left";
   </section>
 
   <nav class="section others" aria-label="The other countries">
-    {others.map((country) => <a href={`/where-we-serve/${country.id}`}>{country.data.name}</a>)}
+    {
+      others.map((country) => (
+        <a href={`/where-we-serve/${country.id}`}>
+          <WithArrow text={country.data.name} />
+        </a>
+      ))
+    }
     <a class="all" href="/where-we-serve">See the map</a>
   </nav>
 

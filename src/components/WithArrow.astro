@@ -1,0 +1,18 @@
+---
+/** The words of a big link and an arrow, so people see that it opens something. The arrow stays with the last word. */
+interface Props {
+  text: string;
+}
+
+const words = Astro.props.text.split(" ");
+const last = words.pop();
+const start = words.length ? `${words.join(" ")} ` : "";
+---
+
+{start}<span class="last">{last}<span class="arrow" aria-hidden="true"></span></span>
+
+<style>
+  .last {
+    white-space: nowrap;
+  }
+</style>

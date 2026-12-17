@@ -1,6 +1,7 @@
 ---
 /** Churches next to each other on one line of ground, each as far along as its gifts have brought it. */
 import ChurchDrawing from "./ChurchDrawing.astro";
+import WithArrow from "./WithArrow.astro";
 import { countryName, usd, type churches } from "../lib/content.ts";
 import { fundParts, leftToRaise } from "../lib/funding.ts";
 
@@ -39,7 +40,7 @@ const STATUS = {
         </div>
         <div class="facts">
           <Name class="name">
-            <a href={`/work/churches/${id}`}>{data.displayName}</a>
+            <a href={`/work/churches/${id}`}><WithArrow text={data.displayName} /></a>
           </Name>
           <p>
             {data.believers} believers, {countryName(data.country)}

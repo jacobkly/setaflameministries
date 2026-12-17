@@ -1,6 +1,7 @@
 ---
 /** A list of stories, one row each. */
 import type { CollectionEntry } from "astro:content";
+import WithArrow from "./WithArrow.astro";
 import { countryName, ministryName } from "../lib/content.ts";
 
 interface Props {
@@ -13,7 +14,7 @@ interface Props {
     Astro.props.stories.map(({ id, data }) => (
       <li data-ministry={data.ministry} data-country={data.country}>
         <h3>
-          <a href={`/stories/${id}`}>{data.title}</a>
+          <a href={`/stories/${id}`}><WithArrow text={data.title} /></a>
         </h3>
         <p>
           {ministryName(data.ministry)}, {countryName(data.country)}

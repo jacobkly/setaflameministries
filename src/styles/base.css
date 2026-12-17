@@ -11,6 +11,13 @@
   box-sizing: border-box;
 }
 
+/* Everything grows a little on very wide monitors, where people sit further away. */
+@media (min-width: 140rem) {
+  html {
+    font-size: 118.75%;
+  }
+}
+
 html {
   scroll-padding-top: calc(var(--header) + var(--space-3));
   -webkit-text-size-adjust: 100%;
@@ -177,7 +184,39 @@ main {
 .more {
   display: inline-block;
   padding-block: var(--space-1);
+  padding-right: 1.5em;
   font-weight: 600;
+}
+
+/* The arrow of a link that opens something. Big links get theirs from WithArrow.astro. */
+.arrow,
+.more::after {
+  content: "";
+  display: inline-block;
+  width: 0.56em;
+  height: 0.5em;
+  margin-left: 0.2em;
+  background: var(--mark, var(--accent));
+  clip-path: polygon(0 35%, 53% 38%, 45% 0, 100% 53%, 41% 100%, 51% 65%, 3% 68%);
+  transition: transform var(--duration-quick) var(--ease-move);
+}
+
+/* Out of the line, so it never wraps onto a line of its own. */
+.more::after {
+  position: absolute;
+  width: 0.9em;
+  height: 0.75em;
+  margin: 0.42em 0 0 0.4em;
+}
+
+/* Further down on the same page. */
+.more[href^="#"]::after {
+  transform: rotate(90deg);
+}
+
+:is(a, button):hover .arrow,
+.more:not([href^="#"]):hover::after {
+  transform: translateX(0.16em);
 }
 
 /* A fact nobody has given us yet. It stays visible until someone fills it in. */
@@ -228,7 +267,13 @@ main {
 
 /* Layout */
 .section {
-  padding: var(--space-8) var(--gutter);
+  padding: var(--space-6) var(--gutter);
+}
+
+@media (min-width: 48rem) {
+  .section {
+    padding-block: var(--space-8);
+  }
 }
 
 @media (min-width: 64rem) {
@@ -240,6 +285,7 @@ main {
 /* Solid orange ink with a cut top edge. Set --cut to a shape from cuts.ts. */
 .fire {
   --focus: var(--on-warm);
+  --mark: currentcolor;
 
   position: relative;
   background: var(--bg-warm);

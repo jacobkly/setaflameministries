@@ -2,7 +2,7 @@
 /** A week of prayer: four countries and three ministries, one a day. Today's day is printed in orange. */
 import Next from "../components/Next.astro";
 import Opening from "../components/Opening.astro";
-import Todo from "../components/Todo.astro";
+import WithArrow from "../components/WithArrow.astro";
 import Base from "../layouts/Base.astro";
 import { countries, ministries, settings } from "../lib/content.ts";
 import { cutTop } from "../lib/cuts.ts";
@@ -36,7 +36,7 @@ const week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
           <li id={day.toLowerCase()} style={{ "--cut": cutTop(51 + i, 150, 2) }}>
             <p class="day">{day}</p>
             <h3>
-              <a href={href}>{name}</a>
+              <a href={href}><WithArrow text={name!} /></a>
             </h3>
             <ul>
               {points.map((point) => (
@@ -52,7 +52,6 @@ const week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
   <section class="section split">
     <h2>Pray with others</h2>
     <div class="together">
-      <Todo text="TODO: when and where the team prays together, if people can join" />
       <p>
         Want to pray with a friend, a small group or your church? <a href="/newsletter">Get the newsletter</a>. It has new
         prayer points in it.
@@ -115,6 +114,7 @@ const week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
 
   ol > .is-today {
     --focus: var(--on-warm);
+    --mark: currentcolor;
 
     margin-inline: 0;
     padding: var(--space-8) var(--gutter);
@@ -149,7 +149,8 @@ const week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
     }
 
     h3 {
-      max-width: 11ch;
+      max-width: 12ch;
+      font-size: min(calc(var(--size-display) * 0.8), 9.6vw);
     }
 
     ul {

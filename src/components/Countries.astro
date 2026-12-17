@@ -1,5 +1,6 @@
 ---
 /** The four countries in giant type. They light up one after another on the way down. */
+import WithArrow from "./WithArrow.astro";
 import { countries } from "../lib/content.ts";
 ---
 
@@ -8,7 +9,7 @@ import { countries } from "../lib/content.ts";
     countries.map(({ id, data }) => (
       <li>
         <h3>
-          <a href={`/where-we-serve/${id}`}>{data.name}</a>
+          <a href={`/where-we-serve/${id}`}><WithArrow text={data.name} /></a>
         </h3>
         <p class="rank">No. {data.wwlRank}</p>
         <p class="line">{data.workLine}</p>
@@ -50,7 +51,7 @@ import { countries } from "../lib/content.ts";
 
   h3 {
     color: var(--accent);
-    font-size: var(--size-display);
+    font-size: 13vw;
     line-height: var(--leading-display);
     transition: color var(--duration-scene) var(--ease-move);
   }
@@ -88,11 +89,22 @@ import { countries } from "../lib/content.ts";
     padding-top: var(--space-2);
   }
 
+  @media (min-width: 48rem) {
+    h3 {
+      font-size: min(var(--size-display), 11.5vw);
+    }
+
+    /* Room for the tail of the p in Nepal. */
+    .line {
+      padding-top: var(--space-4);
+    }
+  }
+
   @media (min-width: 80rem) {
     li {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 13rem 20rem;
-      padding-block: var(--space-3) var(--space-4);
+      padding-block: var(--space-3) var(--space-6);
     }
 
     .line {

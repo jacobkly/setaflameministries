@@ -6,6 +6,7 @@ import Newsletter from "../components/Newsletter.astro";
 import Opening from "../components/Opening.astro";
 import Print from "../components/Print.astro";
 import Stats from "../components/Stats.astro";
+import WithArrow from "../components/WithArrow.astro";
 import WorldMap from "../components/WorldMap.astro";
 import Base from "../layouts/Base.astro";
 import { countryNames, ministries, prices, stories } from "../lib/content.ts";
@@ -49,7 +50,7 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
         <article class:list={["chapter", ministry.id]}>
           <Print id={ministry.data.printId} sizes={`(min-width: 64rem) ${WIDTHS[ministry.id]}, 100vw`} />
           <h3>
-            <a href={`/work/${ministry.id}`}>{ministry.data.name}</a>
+            <a href={`/work/${ministry.id}`}><WithArrow text={ministry.data.name} /></a>
           </h3>
           <div class="text">
             <p class="lede">{ministry.data.tagline}</p>
@@ -74,7 +75,7 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
         others.map(({ id, data }) => (
           <li>
             <h3>
-              <a href={`/work/${id}`}>{data.name}</a>
+              <a href={`/work/${id}`}><WithArrow text={data.name} /></a>
             </h3>
             <p>{data.tagline}</p>
           </li>
@@ -109,17 +110,17 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
     <section class="part">
       <h2>Your part</h2>
       <div class="give">
-        <h3><a href="/give">Give</a></h3>
+        <h3><a href="/give"><WithArrow text="Give" /></a></h3>
         <p class="lede">Free a family, stand with a pastor or help build a church.</p>
         <a class="button" href="/give">Give now</a>
       </div>
       <div class="ways">
         <div>
-          <h3><a href="/pray">Pray</a></h3>
+          <h3><a href="/pray"><WithArrow text="Pray" /></a></h3>
           <p>Pray for {countryNames}, and for the pastors who live there.</p>
         </div>
         <div>
-          <h3><a href="/go">Go</a></h3>
+          <h3><a href="/go"><WithArrow text="Go" /></a></h3>
           <p>Join a trip, volunteer or host a fundraiser.</p>
         </div>
       </div>
@@ -146,7 +147,7 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
   .story {
     display: grid;
     gap: var(--space-4);
-    padding-block: var(--space-12);
+    padding-block: var(--space-6);
   }
 
   .story-text {
@@ -161,14 +162,14 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
   /* The fire spreads */
   .head {
     display: grid;
-    gap: var(--space-3);
-    padding-bottom: var(--space-8);
+    gap: var(--space-2);
+    padding-bottom: var(--space-4);
   }
 
   .chapter {
     display: grid;
     gap: var(--space-3) var(--space-4);
-    padding-bottom: var(--space-12);
+    padding-bottom: var(--space-8);
   }
 
   .chapter > :global(:not(.print)) {
@@ -256,7 +257,7 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
     display: grid;
     gap: var(--space-6);
     justify-items: start;
-    padding: var(--space-12) var(--gutter) var(--space-8);
+    padding: var(--space-8) var(--gutter) var(--space-4);
   }
 
   .proof h2,
@@ -267,7 +268,7 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
   .part {
     display: grid;
     gap: var(--space-6);
-    padding: var(--space-8) var(--gutter) var(--space-12);
+    padding: var(--space-6) var(--gutter) var(--space-8);
   }
 
   .part h3 a:hover {
@@ -281,7 +282,7 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
   }
 
   .give h3 {
-    font-size: calc(var(--size-display) * 1.8);
+    font-size: min(calc(var(--size-display) * 1.8), 35vw);
     line-height: var(--leading-display);
   }
 
@@ -312,6 +313,19 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
   }
 
   @media (min-width: 64rem) {
+    .head {
+      gap: var(--space-3);
+      padding-bottom: var(--space-8);
+    }
+
+    .proof {
+      padding-block: var(--space-12) var(--space-8);
+    }
+
+    .part {
+      padding-block: var(--space-8) var(--space-12);
+    }
+
     .story {
       grid-template-columns: 1fr 1fr;
       padding-block: var(--space-16);
@@ -355,8 +369,12 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
       margin-right: 0;
     }
 
+    .freedom h3 {
+      font-size: min(var(--size-h1), 7.3vw);
+    }
+
     .pastors h3 {
-      font-size: min(var(--size-h1), 8.3vw);
+      font-size: min(var(--size-h1), 7.1vw);
     }
 
     .pastors > .gift {
@@ -379,7 +397,7 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
     .churches h3 {
       z-index: 1;
       align-self: start;
-      max-width: 6ch;
+      max-width: 7ch;
       margin-top: var(--space-8);
     }
 
@@ -402,7 +420,7 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
     }
 
     .part {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       column-gap: var(--space-8);
     }
 
@@ -411,7 +429,7 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
     }
 
     .ways {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto auto;
       align-content: end;
     }
 

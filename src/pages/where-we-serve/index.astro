@@ -3,11 +3,12 @@
 import Next from "../../components/Next.astro";
 import Plate from "../../components/Plate.astro";
 import Sheet from "../../components/Sheet.astro";
+import WithArrow from "../../components/WithArrow.astro";
 import WorldMap from "../../components/WorldMap.astro";
 import Base from "../../layouts/Base.astro";
 import { art } from "../../lib/art.ts";
 import { countries, countryNames } from "../../lib/content.ts";
-import { cutBottom, cutRight } from "../../lib/cuts.ts";
+import { cutBottom, cutLeft, cutRight } from "../../lib/cuts.ts";
 
 const places = await Promise.all(
   countries.map(async ({ id, data }) => {
@@ -25,7 +26,7 @@ const year = places[0]!.wwlYear;
 >
   <section class="atlas" style={{ "--cut": cutBottom(12) }}>
     <h1>Where we serve</h1>
-    <div class="map"><WorldMap sheets="map" /></div>
+    <div class="map" style={{ "--shore": cutLeft(19) }}><WorldMap sheets="map" /></div>
     <div class="plate" style={{ "--side": cutRight(17) }}>
       <p>All four countries are on the {year} World Watch List. Pick one to see what we do there.</p>
       <ol>
@@ -33,7 +34,7 @@ const year = places[0]!.wwlYear;
           places.map(({ id, name, wwlRank }) => (
             <li>
               <button type="button" popovertarget={`map-${id}`}>
-                <span class="name">{name}</span>
+                <span class="name"><WithArrow text={name} /></span>
                 <span class="rank">No. {wwlRank}</span>
               </button>
             </li>
@@ -68,7 +69,7 @@ const year = places[0]!.wwlYear;
         <article style={{ "--light": light }}>
           <Plate id={heroMediaId} sizes="(min-width: 64rem) 60vw, 100vw" />
           <h2>
-            <a href={`/where-we-serve/${id}`}>{name}</a>
+            <a href={`/where-we-serve/${id}`}><WithArrow text={name} /></a>
           </h2>
           <p>{workLine}</p>
           <p class="note">{caption}</p>
@@ -99,7 +100,7 @@ const year = places[0]!.wwlYear;
 <style>
   .atlas {
     position: relative;
-    padding-top: var(--space-6);
+    padding-top: var(--space-3);
   }
 
   h1 {
@@ -109,14 +110,14 @@ const year = places[0]!.wwlYear;
   }
 
   .map {
-    aspect-ratio: 1.08;
-    margin-top: var(--space-2);
+    aspect-ratio: 1.32;
+    margin-top: var(--space-1);
   }
 
   .plate {
     display: grid;
-    gap: var(--space-3);
-    padding: var(--space-4) var(--gutter) var(--space-6);
+    gap: var(--space-2);
+    padding: var(--space-2) var(--gutter) var(--space-4);
   }
 
   .plate p {
@@ -174,8 +175,8 @@ const year = places[0]!.wwlYear;
   /* One print each */
   .strip {
     display: grid;
-    gap: var(--space-8);
-    padding-top: var(--space-8);
+    gap: var(--space-6);
+    padding-top: var(--space-4);
   }
 
   .strip article {
@@ -225,6 +226,7 @@ const year = places[0]!.wwlYear;
     .strip {
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0.375rem;
+      padding-top: var(--space-8);
     }
 
     .strip :global(img) {
@@ -244,7 +246,8 @@ const year = places[0]!.wwlYear;
   /* From here there's room for the list on top of the map without covering a name. */
   @media (min-width: 80rem) {
     .atlas {
-      height: max(calc(100svh - var(--header)), 54vw);
+      height: calc(100svh - var(--header));
+      min-height: 40rem;
       padding: 0;
       clip-path: var(--cut);
     }
@@ -264,6 +267,16 @@ const year = places[0]!.wwlYear;
       inset: 0;
       aspect-ratio: auto;
       margin: 0;
+    }
+
+    /* On a very wide screen the map would lose its north and south, so it keeps to the right side. */
+    @media (min-aspect-ratio: 9 / 4) {
+      .map {
+        left: auto;
+        height: 100%;
+        aspect-ratio: 1.9;
+        clip-path: var(--shore);
+      }
     }
 
     .plate {

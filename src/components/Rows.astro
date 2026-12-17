@@ -1,16 +1,23 @@
 ---
 /** Big links under each other, each with a line about where it goes. */
+import WithArrow from "./WithArrow.astro";
+import { longestWord } from "../lib/content.ts";
+
 interface Props {
   rows: { href: string; title: string; text: string }[];
 }
+
+const { rows } = Astro.props;
+/** The longest word and its arrow set one size for all the rows. */
+const longest = Math.max(...rows.map(({ title }) => longestWord(title))) + 2;
 ---
 
-<ul class="rows">
+<ul class="rows" style={{ "--longest": longest }}>
   {
-    Astro.props.rows.map(({ href, title, text }) => (
+    rows.map(({ href, title, text }) => (
       <li>
         <h3>
-          <a href={href}>{title}</a>
+          <a href={href}><WithArrow text={title} /></a>
         </h3>
         <p>{text}</p>
       </li>
@@ -19,6 +26,10 @@ interface Props {
 </ul>
 
 <style>
+  .rows {
+    container-type: inline-size;
+  }
+
   li {
     position: relative;
     display: grid;
@@ -28,7 +39,7 @@ interface Props {
   }
 
   h3 {
-    font-size: var(--size-h1);
+    font-size: min(var(--size-h1), calc(100cqi / var(--longest) / 0.48));
   }
 
   a {
@@ -54,6 +65,13 @@ interface Props {
     li {
       grid-template-columns: minmax(0, 1fr) min(26rem, 33vw);
       align-items: end;
+    }
+
+    h3 {
+      font-size: min(
+        var(--size-h1),
+        calc((100cqi - min(26rem, 33vw) - var(--space-4)) / var(--longest) / 0.42)
+      );
     }
   }
 </style>
