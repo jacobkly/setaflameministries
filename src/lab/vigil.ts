@@ -214,16 +214,24 @@ export function draw(
   const left = frame.x + (frame.width - width) / 2;
   const top = frame.y + (frame.height - height) / 2;
 
+  // A small light behind your flame would shine through it.
+  const [at, tallest, lit, blur] = moment.candles[3];
+  const flame = { reach: 0.2 * tallest, foot: 0.42 + 0.72 * tallest, level: lit * (1 - blur) };
+
   for (let i = 0; i < Math.min(CROWD, Math.ceil(moment.lights)); i++) {
-    const { x, y, size, cell } = crowd[i];
+    const { size, cell } = crowd[i];
+    const x = 0.5 + (crowd[i].x - 0.5) * moment.zoom;
+    const y = 0.55 + (crowd[i].y - 0.55) * moment.zoom;
+    const behind = Math.abs(x - at) < flame.reach && y < flame.foot + size;
     const flicker = 0.86 + 0.14 * Math.sin(time * (1.1 + random(i)) + i);
-    context.globalAlpha = clamp(moment.lights - i) * moment.level * flicker;
+    context.globalAlpha =
+      clamp(moment.lights - i) * moment.level * flicker * (behind ? 1 - flame.level : 1);
     drawCell(
       context,
       sprites.field,
       cell,
-      left + (0.5 + (x - 0.5) * moment.zoom) * width,
-      top + (0.55 + (y - 0.55) * moment.zoom) * height,
+      left + x * width,
+      top + y * height,
       (size * moment.zoom * height) / CELL.heights[cell],
     );
   }
