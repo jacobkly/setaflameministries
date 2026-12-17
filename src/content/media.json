@@ -102,5 +102,69 @@
     "caption": "Illustration",
     "privacyLevel": "anonymous",
     "consent": false
+  },
+  "c-one": {
+    "file": "src/assets/lab/c-one.webp",
+    "alt": "One candle burning in the dark",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "c-pair": {
+    "file": "src/assets/lab/c-pair.webp",
+    "alt": "Two candles burning side by side",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "c-freedom": {
+    "file": "src/assets/lab/c-freedom.webp",
+    "alt": "The first of three candles, with the other two out of focus behind it",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "c-pastors": {
+    "file": "src/assets/lab/c-pastors.webp",
+    "alt": "The second candle in focus, with the third behind it",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "c-churches": {
+    "file": "src/assets/lab/c-churches.webp",
+    "alt": "The third candle in focus",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "c-four": {
+    "file": "src/assets/lab/c-four.webp",
+    "alt": "Four small flames far apart in the dark",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "c-crowd": {
+    "file": "src/assets/lab/c-crowd.webp",
+    "alt": "Rows of small flames filling the dark",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
+  },
+  "c-last": {
+    "file": "src/assets/lab/c-last.webp",
+    "alt": "A candle that isn’t lit yet, in front of the rows of small flames",
+    "origin": "illustration",
+    "caption": "Illustration",
+    "privacyLevel": "anonymous",
+    "consent": false
   }
 }

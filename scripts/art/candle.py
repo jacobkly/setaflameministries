@@ -97,8 +97,14 @@ if __name__ == "__main__":
     solid, tip = wick(size, centre, base, height)
     wax, _ = taper(size, centre, base, height, rng)
     body = wax * (1 - solid[..., None]) + tip[..., None] * np.array([2.2, .42, .05])
-    save(film(bloom(fire * (1 - .80 * solid[..., None]), height)), "c-flame.webp")
-    save(film(body), "c-wax.webp")
+    # Both layers reach pure black before their edges, so no frame shows on the page.
+    y, x = np.mgrid[0 : size[0], 0 : size[1]].astype(np.float32)
+    far = np.hypot(x - centre, (y - base + height / 2) * .8)
+    grain = rng.uniform(-.5, .5, (*size, 1)) / 255 * 1.6
+    halo = (1 - smooth(230, 490, far))[..., None]
+    fall = (1 - smooth(base + 120, size[0] - 20, y))[..., None]
+    save((film(bloom(fire * (1 - .80 * solid[..., None]), height)) + grain) * halo, "c-flame.webp")
+    save(film(body) * fall, "c-wax.webp")
     if sys.argv[1:] == ["test"]:
         save(film(bloom(fire * (1 - .8 * solid[..., None]) + body, height)), "../../../docs/candle.webp")
     # The field: the same flame at four focus depths, side by side.
