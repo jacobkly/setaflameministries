@@ -39,18 +39,13 @@ const items = parts.map((part) => ({ ...part, sheet: `${id}-${part.layer}`, said
   <div class="drawing">
     <ChurchDrawing id={id} tier={tier} parts={items} />
   </div>
-  <div class="list">
+  <div class:list={["list", { tall: form !== undefined }]}>
     <slot />
     <ol>
       {
         items.map((part) => (
           <li>
-            <button
-              class={part.state}
-              type="button"
-              popovertarget={part.sheet}
-              aria-label={[part.name, usd(part.priceUsd), part.said?.toLowerCase()].filter(Boolean).join(", ")}
-            >
+            <button class={part.state} type="button" popovertarget={part.sheet}>
               <span class="order" style={{ "--part": `${part.percent ?? 0}%` }}>
                 {part.order}
               </span>
@@ -187,6 +182,13 @@ const items = parts.map((part) => ({ ...part, sheet: `${id}-${part.layer}`, said
       position: sticky;
       top: calc(var(--header) + var(--space-2));
       align-self: start;
+    }
+
+    /* Taller than most windows, so it scrolls to its end first and then stays there. */
+    .tall {
+      top: auto;
+      bottom: var(--space-4);
+      align-self: end;
     }
 
     li button {

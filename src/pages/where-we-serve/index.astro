@@ -32,7 +32,7 @@ const year = places[0]!.wwlYear;
         {
           places.map(({ id, name, wwlRank }) => (
             <li>
-              <button type="button" popovertarget={`map-${id}`} aria-label={`${name}, number ${wwlRank}`}>
+              <button type="button" popovertarget={`map-${id}`}>
                 <span class="name">{name}</span>
                 <span class="rank">No. {wwlRank}</span>
               </button>
