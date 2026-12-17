@@ -6,8 +6,8 @@ Guidance for Claude Code in this repo.
 
 The new setaflameministries.org: a static, story-first Astro site that turns visitors into donors, sponsors and prayer partners. Jacob builds and maintains it alone, for $0.
 
-- [DESIGN.md](DESIGN.md): tokens, type, motion, imagery and banned patterns.
-- [CONTENT.md](CONTENT.md): voice, names, places, privacy levels, photo review and funding discretion.
+- [.claude/DESIGN.md](.claude/DESIGN.md): tokens, type, motion, imagery and banned patterns.
+- [.claude/CONTENT.md](.claude/CONTENT.md): voice, names, places, privacy levels, photo review and funding discretion.
 - `docs/` is local and not in git. `docs/prd.md` is the source of truth. If it's silent or unclear, ask.
 
 **Now:** the style is picked (block print) and every page is built, with made-up numbers and visible TODOs where facts are missing. Next: real content from the leaders, then the churches' own Zeffy forms, and launch. The site stays `noindex` until launch.
@@ -27,7 +27,7 @@ npm run check:pages -- /give --shots   # one page, with pictures in docs/screens
 
 ## Rules
 
-- Read DESIGN.md and CONTENT.md before writing any UI or copy.
+- Read `.claude/DESIGN.md` and `.claude/CONTENT.md` before writing any UI or copy.
 - Use tokens only. No raw hex values, font names or pixel radii outside the tokens file.
 - Never invent a name, a place or a quote. Use the content files or leave a visible TODO. Made-up numbers are allowed until launch, only with `sample: true`.
 - Every new image goes through `media` with a privacy level and an origin.
@@ -38,7 +38,7 @@ npm run check:pages -- /give --shots   # one page, with pictures in docs/screens
 - $0. Free tools, self-hosted fonts with free licenses, no paid APIs or services.
 - No names, faces or places below country level for anyone in the field, unless the content files allow it.
 - The site never describes how money physically reaches the field.
-- No third-party trackers. No secrets in the repo, only `.env.example`.
+- No third-party trackers. No secrets in the repo. The site doesn't need any.
 
 ## Content
 
@@ -54,12 +54,14 @@ Every picture in `src/assets/prints/` and `src/assets/portraits/` is made by our
 ```bash
 python scripts/art/prints.py              # all of them
 python scripts/art/prints.py kiln door    # only these
-python scripts/art/portraits.py           # the leaders, engraved from the photos in scripts/art/portraits/
+python scripts/art/portraits.py           # the leaders, engraved from the photos in docs/photos/leaders/
 ```
 
 To add one: draw it in a `scenes_*.py` file, name it in `SCENES` in `prints.py`, give it an entry in `src/content/media.json` and say where its light is in `src/lib/art.ts`.
 
-A portrait starts from a photo in grey with the background cut out, 960 × 1200, named after the leader's file.
+Real photos stay in `docs/photos/`, which git ignores. Never commit one, not even a grey or cropped copy. Only the print drawn from it goes into the repo.
+
+A portrait starts from a photo in `docs/photos/leaders/`, in grey with the background cut out, 960 × 1200 `.webp`, named after the leader's file. Jacob wants the portraits with all their cut lines, not flat.
 
 The scripts need `numpy`, `scipy` and `Pillow`. The site build doesn't need Python: it draws the church (`src/lib/church-drawing.ts`) and the map (`src/lib/map.ts`) itself.
 
@@ -83,7 +85,12 @@ Zeffy blocks automated browsers, so `check:pages` checks the pop-up with Zeffy's
 
 ## Deploy
 
-`Dockerfile` builds the site and serves it with nginx on port 8080. `deploy/docker-compose.yml` joins the shared `edge` network, where the tunnel already runs. Jacob deploys.
+The same way as jacobkly.com. Jacob pushes and runs the server.
+
+1. A push to `main` runs `.github/workflows/image.yml`: tests, build, then the image goes to `ghcr.io/jacobkly/setaflame-web`.
+2. The server runs `deploy/docker-compose.yml` on the shared `edge` network. Watchtower pulls each new image, and the Cloudflare tunnel reaches it at `http://setaflame-web:8080`.
+
+The built site is plain files, so nginx serves them inside the container (`deploy/nginx.conf`). Redirects from the old site are in there too.
 
 ## Git
 
