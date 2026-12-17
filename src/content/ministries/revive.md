@@ -3,7 +3,7 @@ name: Revive & Equip
 tagline: Youth gatherings, mission trips and mentorship for the next generation.
 order: 4
 flagship: false
-printId: flame
+printId: gathering
 givingUnit:
   label: Give to Revive & Equip
 zeffyFormUrl: https://www.zeffy.com/en-US/donation-form/044328b9-7324-4228-8ec2-a75d03ddd075

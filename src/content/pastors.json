@@ -3,7 +3,7 @@
     "displayName": "TODO: a changed name",
     "country": "pakistan",
     "line": "TODO: one line about this pastor’s work",
-    "illustrationId": "road",
+    "illustrationId": "pastor-1",
     "monthlyUsd": 100,
     "sample": true
   },
@@ -11,7 +11,7 @@
     "displayName": "TODO: a changed name",
     "country": "india",
     "line": "TODO: one line about this pastor’s work",
-    "illustrationId": "road",
+    "illustrationId": "pastor-2",
     "monthlyUsd": 150,
     "sample": true
   },
@@ -19,7 +19,7 @@
     "displayName": "TODO: a changed name",
     "country": "nepal",
     "line": "TODO: one line about this pastor’s work",
-    "illustrationId": "road",
+    "illustrationId": "pastor-3",
     "monthlyUsd": 150,
     "sample": true
   }

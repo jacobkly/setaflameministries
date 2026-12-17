@@ -3,35 +3,35 @@
     "label": "People reached through local outreach",
     "value": 7000,
     "suffix": "+",
-    "source": "TODO: leaders to confirm. For now this is the figure on the current website, checked 2026-12-16",
+    "source": "The current website. TODO: confirm with the leaders",
     "asOf": "TODO: the date this was counted"
   },
   "salvations": {
     "label": "Salvations",
     "value": 1000,
     "suffix": "+",
-    "source": "TODO: leaders to confirm. For now this is the figure on the current website, checked 2026-12-16",
+    "source": "The current website. TODO: confirm with the leaders",
     "asOf": "TODO: the date this was counted"
   },
   "freed-from-slavery": {
     "label": "People freed from slavery",
     "value": 100,
     "suffix": "+",
-    "source": "TODO: leaders to confirm. For now this is the figure on the current website, checked 2026-12-16",
+    "source": "The current website. TODO: confirm with the leaders",
     "asOf": "TODO: the date this was counted",
     "ministry": "freedom"
   },
   "church-plants": {
     "label": "Church plants",
     "value": 4,
-    "source": "TODO: leaders to confirm. For now this is the figure on the current website, checked 2026-12-16",
+    "source": "The current website. TODO: confirm with the leaders",
     "asOf": "TODO: the date this was counted",
     "ministry": "churches"
   },
   "countries-served": {
     "label": "Countries",
     "value": 4,
-    "source": "TODO: leaders to confirm. For now this is the figure on the current website, checked 2026-12-16",
+    "source": "The current website. TODO: confirm with the leaders",
     "asOf": "TODO: the date this was counted"
   },
   "unreached-groups": {

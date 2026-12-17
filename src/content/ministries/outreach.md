@@ -3,7 +3,7 @@ name: Outreach
 tagline: Practical help, and the gospel, in places that are easy to overlook.
 order: 5
 flagship: false
-printId: flame
+printId: meal
 givingUnit:
   label: Give to Outreach
 zeffyFormUrl: https://www.zeffy.com/en-US/donation-form/044328b9-7324-4228-8ec2-a75d03ddd075
