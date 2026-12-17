@@ -236,5 +236,4 @@ export const settings = z.strictObject({
   instagramUrl: httpsUrl,
   generalFundUrl: zeffyFormUrl,
   mailchimpActionUrl: orTodo(httpsUrl),
-  zeffyEmbedScriptUrl: orTodo(httpsUrl),
 });

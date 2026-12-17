@@ -6,7 +6,6 @@
     "email": "setaflame.ministries@gmail.com",
     "instagramUrl": "https://www.instagram.com/safmglobal/",
     "generalFundUrl": "https://www.zeffy.com/en-US/donation-form/044328b9-7324-4228-8ec2-a75d03ddd075",
-    "mailchimpActionUrl": "TODO: form action URL from the Mailchimp account",
-    "zeffyEmbedScriptUrl": "TODO: script URL from the Zeffy embed screen, needs admin access"
+    "mailchimpActionUrl": "TODO: form action URL from the Mailchimp account"
   }
 }

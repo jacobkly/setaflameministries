@@ -1,7 +1,8 @@
 ---
-/** A link to a Zeffy form, or a block that says what's missing. */
+/** A button that opens a Zeffy form over the page, or a block that says what's missing. */
 import Todo from "./Todo.astro";
 import { known } from "../lib/content.ts";
+import { embedUrl } from "../lib/zeffy.ts";
 
 interface Props {
   /** The form's address, or the TODO that stands in for it. */
@@ -13,4 +14,12 @@ const { form, label } = Astro.props;
 const href = known(form);
 ---
 
-{href ? <a class="button" href={href}>{label}</a> : <Todo text={form} />}
+{
+  href ? (
+    <a class="button" href={href} data-form={embedUrl(href)}>
+      {label}
+    </a>
+  ) : (
+    <Todo text={form} />
+  )
+}

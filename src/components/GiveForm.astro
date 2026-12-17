@@ -1,0 +1,188 @@
+---
+/**
+ * The pop-up that a Give button opens, with Zeffy's form in it. Nothing from Zeffy loads before
+ * that. Without JavaScript the button is a plain link to the same form on zeffy.com.
+ */
+---
+
+<dialog class="give-form" aria-labelledby="give-form-title" data-lenis-prevent>
+  <div class="bar">
+    <h2 id="give-form-title">Give</h2>
+    <a target="_blank" rel="noopener">Open it on zeffy.com</a>
+    <button type="button" autofocus>Close</button>
+  </div>
+  <div class="form">
+    <p role="status">Opening the form…</p>
+  </div>
+</dialog>
+
+<script>
+  const ZEFFY = "https://www.zeffy.com";
+
+  const dialog = document.querySelector<HTMLDialogElement>(".give-form")!;
+  const title = dialog.querySelector("h2")!;
+  const outside = dialog.querySelector("a")!;
+  const form = dialog.querySelector(".form")!;
+  const ready = () => form.classList.add("ready");
+  let frame: HTMLIFrameElement | undefined;
+
+  /** A new frame for every form, because a new address in the same one would break the Back button. */
+  function load(address: string) {
+    if (frame?.src === address) return;
+    frame?.remove();
+    form.classList.remove("ready");
+    const next = Object.assign(document.createElement("iframe"), {
+      title: "Giving form by Zeffy",
+      allow: "payment",
+      src: address,
+    });
+    // In case the message below never comes.
+    next.addEventListener("load", () => setTimeout(() => next === frame && ready(), 8000));
+    form.append(next);
+    frame = next;
+  }
+
+  // Zeffy says when its form is drawn, and when the visitor is done with it.
+  addEventListener("message", ({ origin, source, data }) => {
+    if (origin !== ZEFFY || source !== frame?.contentWindow) return;
+    ready();
+    if (data?.close) dialog.close();
+  });
+
+  for (const button of document.querySelectorAll<HTMLAnchorElement>("a[data-form]")) {
+    button.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      title.textContent = button.textContent!.trim();
+      outside.href = button.href;
+      load(button.dataset.form!);
+      dialog.showModal();
+
+      // The pop-up closes the card this button is on, so focus goes back to what opened that card.
+      const card = button.closest("[popover]");
+      if (!card) return;
+      const opener = document.querySelector<HTMLElement>(`[popovertarget="${card.id}"]`);
+      dialog.addEventListener("close", () => opener?.focus(), { once: true });
+    });
+  }
+
+  dialog.querySelector("button")!.addEventListener("click", () => dialog.close());
+</script>
+
+<style>
+  .give-form {
+    --focus: var(--on-accent);
+
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--text);
+    color: var(--on-accent);
+  }
+
+  .give-form[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .give-form::backdrop {
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+  }
+
+  :global(html:has(.give-form[open])) {
+    overflow: hidden;
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-3);
+    padding: var(--space-2) var(--space-2) var(--space-1);
+  }
+
+  h2 {
+    flex: 1 1 100%;
+    font-size: var(--size-h3);
+  }
+
+  :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: var(--size-small);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  button {
+    margin-left: auto;
+  }
+
+  .form {
+    display: grid;
+  }
+
+  .form > :global(*) {
+    grid-area: 1 / 1;
+  }
+
+  p {
+    place-self: center;
+    font-family: var(--font-display);
+    font-size: var(--size-h2);
+    font-weight: var(--weight-display);
+  }
+
+  .form :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    visibility: hidden;
+  }
+
+  .ready p {
+    visibility: hidden;
+  }
+
+  .ready :global(iframe) {
+    visibility: visible;
+  }
+
+  @media (min-width: 48rem) {
+    .give-form {
+      width: min(52rem, 100% - 2 * var(--gutter));
+      height: min(52rem, 92dvh);
+      margin: auto;
+    }
+
+    h2 {
+      flex: 1;
+    }
+
+    button {
+      margin-left: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .give-form[open] {
+      animation: open 260ms steps(5, end);
+    }
+  }
+
+  @keyframes open {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+</style>

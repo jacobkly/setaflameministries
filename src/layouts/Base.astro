@@ -4,6 +4,7 @@ import "../styles/fonts.css";
 import "../styles/tokens.css";
 import "../styles/base.css";
 import Footer from "../components/Footer.astro";
+import GiveForm from "../components/GiveForm.astro";
 import Header from "../components/Header.astro";
 import { contentChecked } from "../content/validate.ts";
 import { art } from "../lib/art.ts";
@@ -72,6 +73,7 @@ const organization = {
       <slot />
     </main>
     <Footer newsletter={newsletter} />
+    <GiveForm />
   </body>
 </html>
 
