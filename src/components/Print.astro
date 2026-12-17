@@ -52,17 +52,34 @@ const style = {
 <script>
   import { gsap, startMotion } from "../lib/motion.ts";
 
-  // The orange ink spreads from the light in each picture as it comes into view.
+  // The orange ink spreads from the light in each picture once nearly all of it is in view, and has
+  // reached every corner by the time it's a little above the middle of the screen.
+  const phone = matchMedia("(max-width: 47.99rem)");
+
+  /** How far the rays have to reach to cover the farthest corner. Their shortest point is 0.62. */
+  function reach(plates: HTMLElement) {
+    const style = getComputedStyle(plates);
+    const at = (name: string) => parseFloat(style.getPropertyValue(phone.matches ? `${name}-tall` : name)) / 100;
+    const [width, height] = [plates.clientWidth, plates.clientHeight];
+    const [x, y] = [at("--x") * width, at("--y") * height];
+    return Math.hypot(Math.max(x, width - x), Math.max(y, height - y)) / 0.62;
+  }
+
   startMotion(() => {
     for (const plates of document.querySelectorAll<HTMLElement>('[data-print="scroll"] .plates')) {
-      const reach = Math.hypot(plates.clientWidth, plates.clientHeight) / 0.6;
       gsap.fromTo(
         plates,
         { "--r": "0px" },
         {
-          "--r": `${reach}px`,
+          "--r": () => `${reach(plates)}px`,
           ease: "steps(12)",
-          scrollTrigger: { trigger: plates, start: "top 62%", end: "center 42%", scrub: true },
+          scrollTrigger: {
+            trigger: plates,
+            start: "clamp(bottom 105%)",
+            end: "clamp(center 35%)",
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
         },
       );
     }

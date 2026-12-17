@@ -84,6 +84,7 @@ All panels are popovers or dialogs, so they work with the keyboard and close wit
 
 - GSAP with ScrollTrigger for scroll scenes. Lenis for smooth scroll on computers with a mouse.
 - Motion carries meaning: light spreading, a wall rising, a church being built, a counter reaching a real number. No fade-up on every section.
+- Things happen where people are looking, not at the bottom edge of the screen. A picture's light starts once nearly all of it is in view and reaches every corner a little above the middle. A number waits at 0 until it's 70% down the screen, then counts.
 - Motion is stepped, like pulls of a print: `--ease-move` and `steps()`, with `--duration-quick` for hovers, `--duration-panel` for panels and `--duration-scene` for scenes.
 - **Animations play for everyone**, also when the computer asks for less motion, because the site is the story. The footer has a button to turn them off. It sets `localStorage.motion = "off"`, and `<html data-still>` then stops every animation and transition. Lenis alone still follows the system setting, because it moves the whole page.
 - Build the finished state first. Scenes start only through `startMotion()` in `src/lib/motion.ts`. Without JavaScript or with the animations off, every page shows its finished state.

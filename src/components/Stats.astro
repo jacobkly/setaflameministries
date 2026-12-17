@@ -49,6 +49,8 @@ const columns = Math.max(stats.length - 1, 1);
         const now = Math.round(count.value).toLocaleString("en-US");
         item.textContent = final[i].replace(value.toLocaleString("en-US"), now);
       };
+      // It waits at 0 until it's well in view, instead of jumping there from the real number.
+      show();
       gsap.to(count, {
         value,
         duration: 1.2,
@@ -58,7 +60,7 @@ const columns = Math.max(stats.length - 1, 1);
         onComplete: () => {
           item.textContent = final[i];
         },
-        scrollTrigger: { trigger: item, start: "top 90%", once: true },
+        scrollTrigger: { trigger: item, start: "clamp(top 70%)", once: true },
       });
     });
     return () => numbers.forEach((item, i) => (item.textContent = final[i]));
