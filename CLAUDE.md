@@ -54,7 +54,7 @@ Every picture in `src/assets/prints/` and `src/assets/portraits/` is made by our
 ```bash
 python scripts/art/prints.py              # all of them
 python scripts/art/prints.py kiln door    # only these
-python scripts/art/portraits.py           # the leaders, engraved from the photos in scripts/art/portraits/
+python scripts/art/portraits.py           # the leaders, cut from the photos in scripts/art/portraits/
 ```
 
 To add one: draw it in a `scenes_*.py` file, name it in `SCENES` in `prints.py`, give it an entry in `src/content/media.json` and say where its light is in `src/lib/art.ts`.
