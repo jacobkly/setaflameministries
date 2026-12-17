@@ -61,9 +61,13 @@ const { id, title } = Astro.props;
     for (const partner of partners(id)) {
       partner.addEventListener("pointerenter", () => highlight(id, true));
       partner.addEventListener("pointerleave", () => highlight(id, sheet.matches(":popover-open")));
-      partner.addEventListener("focus", () => highlight(id, true));
-      partner.addEventListener("blur", () => highlight(id, sheet.matches(":popover-open")));
-      if (partner instanceof SVGElement) partner.addEventListener("click", () => sheet.showPopover());
+      if (partner instanceof SVGElement) {
+        // No focus listener here: Chrome would make the part in the picture an extra tab stop.
+        partner.addEventListener("click", () => sheet.showPopover());
+      } else {
+        partner.addEventListener("focus", () => highlight(id, true));
+        partner.addEventListener("blur", () => highlight(id, sheet.matches(":popover-open")));
+      }
     }
   }
 </script>
