@@ -2,6 +2,7 @@
 /**
  * A two-ink block print. The lower plate shows the white ink only, the upper one shows both, cut to
  * rays around the light in the picture. Growing --r prints the orange. Without motion both are whole.
+ * Until the picture is there, a small flame burns where its light will be.
  */
 import Plate from "./Plate.astro";
 import { art } from "../lib/art.ts";
@@ -18,25 +19,34 @@ interface Props {
   ink?: "scroll" | "show";
   /** Fills its container and crops around the light. On phones it fills its own row. */
   fill?: boolean;
+  /**
+   * Only for a print that stands for a real person or their story. "drawn" says it's an illustration,
+   * "missing" says the real picture is still to come.
+   */
+  tag?: "drawn" | "missing";
 }
 
-const { id, tall, sizes, first = false, fill = false, ink = first ? "show" : "scroll" } = Astro.props;
+const { id, tall, sizes, first = false, fill = false, tag, ink = first ? "show" : "scroll" } = Astro.props;
 const { light, caption } = await art(id);
 const tallLight = tall ? (await art(tall)).light : light;
 const style = {
-  "--light": light.map((part) => `${part}%`).join(" "),
-  "--light-tall": tallLight.map((part) => `${part}%`).join(" "),
+  "--x": `${light[0]}%`,
+  "--y": `${light[1]}%`,
+  "--x-tall": `${tallLight[0]}%`,
+  "--y-tall": `${tallLight[1]}%`,
   "--rays": rays(...light),
   "--rays-tall": rays(...tallLight),
 };
 ---
 
 <figure class:list={["print", { fill, tall }]} data-print={ink}>
-  <div class="plates" style={style}>
+  <div class="plates" style={style} data-plates>
+    <span class="kindling"></span>
     <Plate class="dark" id={id} tall={tall} sizes={sizes} first={first} silent />
     <Plate class="both" id={id} tall={tall} sizes={sizes} first={first} />
   </div>
-  <figcaption class="note">{caption}</figcaption>
+  {tag === "drawn" && <figcaption class="note">{caption}</figcaption>}
+  {tag === "missing" && <figcaption class="todo">a picture for the real story</figcaption>}
 </figure>
 
 <script>
@@ -65,6 +75,28 @@ const style = {
     position: relative;
   }
 
+  .kindling {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    translate: -50% -70%;
+    visibility: hidden;
+  }
+
+  :global([data-js]) .plates:not([data-ready]) .kindling {
+    animation: wait 1ms 300ms forwards;
+  }
+
+  [data-ready] .kindling {
+    display: none;
+  }
+
+  @keyframes wait {
+    to {
+      visibility: visible;
+    }
+  }
+
   .plates :global(picture) {
     display: block;
   }
@@ -72,7 +104,7 @@ const style = {
   .plates :global(img) {
     width: 100%;
     object-fit: cover;
-    object-position: var(--light);
+    object-position: var(--x) var(--y);
   }
 
   /* Never taller than the screen. A very wide one sees a slice of the print, around its light. */
@@ -98,10 +130,13 @@ const style = {
     background: var(--bg);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    [data-print="show"] .plates {
-      animation: spread 1500ms steps(11, end) 500ms backwards;
-    }
+  [data-print="show"] .plates {
+    animation: spread 1500ms steps(11, end) 400ms backwards;
+  }
+
+  /* The ink waits for the picture. */
+  :global([data-js]) [data-print="show"] .plates:not([data-ready]) {
+    animation: none;
   }
 
   @keyframes spread {
@@ -116,7 +151,12 @@ const style = {
 
   @media (max-width: 47.99rem) {
     .plates :global(img) {
-      object-position: var(--light-tall);
+      object-position: var(--x-tall) var(--y-tall);
+    }
+
+    .kindling {
+      top: var(--y-tall);
+      left: var(--x-tall);
     }
 
     .plates :global(.both) {

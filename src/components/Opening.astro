@@ -18,14 +18,14 @@ const { title, print, tall, measure = 11, side = "left" } = Astro.props;
 const cut = side === "left" ? cutRight(3) : cutLeft(3);
 ---
 
-<section class:list={["opening", side]} style={{ "--edge": cutTop(23, 46, 1.25) }}>
+<section class:list={["opening", side]} style={{ "--edge": cutTop(23, 46, 1.5) }}>
   <div class="text">
-    <h1 data-text={title} style={{ "max-width": `${measure}ch`, "--longest": longestWord(title) }}>{title}</h1>
+    <h1 class:list={["on-print", { short: title.length < 10 }]} data-text={title} style={{ "max-width": `${measure}ch`, "--longest": longestWord(title) }}>{title}</h1>
     <div class="plate" style={{ "--cut": cut }}>
       <slot />
     </div>
   </div>
-  <Print id={print} tall={tall} first fill sizes="(min-width: 48rem) max(100vw, 178vh), 100vw" />
+  <Print id={print} tall={tall} first fill sizes="(min-width: 48rem) max(100vw, 178vh), 125vw" />
 </section>
 
 <style>
@@ -33,18 +33,10 @@ const cut = side === "left" ? cutRight(3) : cutLeft(3);
   .opening {
     position: relative;
     display: grid;
-    grid-template-rows: auto minmax(15rem, 1fr);
     min-height: calc(100svh - var(--header));
   }
 
-  .text {
-    position: relative;
-    z-index: 1;
-    padding: var(--space-3) var(--gutter) var(--space-1);
-  }
-
   h1 {
-    position: relative;
     font-size: min(var(--size-display), 18svh, calc((100vw - 2 * var(--gutter)) / var(--longest) / 0.48));
     line-height: 0.88;
   }
@@ -53,46 +45,61 @@ const cut = side === "left" ? cutRight(3) : cutLeft(3);
     display: grid;
     gap: var(--space-2);
     justify-items: start;
-    max-width: var(--width-text);
-    margin-top: var(--space-2);
+    align-content: start;
+    background: var(--bg);
   }
 
+  /* The title hangs in the sky of the print, and the words stand on black that bites into its ground. */
   @media (max-width: 47.99rem) {
+    .opening {
+      grid-template-rows: auto minmax(12.5rem, 1fr) auto;
+    }
+
+    .text {
+      display: contents;
+    }
+
     .opening > :global(.print) {
-      clip-path: var(--edge);
+      grid-area: 1 / 1 / 3;
     }
 
     h1 {
-      font-size: min(var(--size-display), 8.6svh, calc((100vw - 2 * var(--gutter)) / var(--longest) / 0.48));
+      grid-area: 1 / 1;
+      margin: var(--space-3) var(--gutter) 0;
+      font-size: min(20.5vw, 9.6svh, calc((100vw - 2 * var(--gutter)) / var(--longest) / 0.47));
+    }
+
+    h1.short {
+      font-size: min(27vw, 17svh, calc((100vw - 2 * var(--gutter)) / var(--longest) / 0.47));
+    }
+
+    .plate {
+      position: relative;
+      z-index: 1;
+      grid-area: 3 / 1;
+      margin-top: calc(-1 * var(--space-4));
+      padding: var(--space-4) var(--gutter) var(--space-2);
+      clip-path: var(--edge);
     }
   }
 
   @media (min-width: 48rem) {
     .opening {
-      grid-template-rows: none;
       min-height: max(calc(100svh - var(--header)), 42rem);
     }
 
     .text {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: start;
       justify-content: space-between;
-      padding-top: var(--space-8);
+      padding: var(--space-8) var(--gutter) var(--space-1);
     }
 
     .right .text {
       align-items: end;
-    }
-
-    /* The letters keep a strip of uncut black around them, as they would on a real block. */
-    h1::before {
-      content: attr(data-text) / "";
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      -webkit-text-stroke: 0.16em var(--bg);
-      stroke-linejoin: miter;
     }
 
     .plate {
@@ -100,7 +107,6 @@ const cut = side === "left" ? cutRight(3) : cutLeft(3);
       max-width: 27rem;
       margin: var(--space-4) 0 0 calc(-1 * var(--gutter));
       padding: var(--space-3) var(--space-8) var(--space-4) var(--gutter);
-      background: var(--bg);
       clip-path: var(--cut);
     }
 

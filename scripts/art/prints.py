@@ -18,7 +18,7 @@ INKS = [re.search(rf"--{name}: (#\w{{6}});", TOKENS).group(1) for name in ("bg",
 
 SCENES = {
     "night-wide": lambda: journey.night_walk(2400, 1350, (1790, 1040), 440, 1015, 1180),
-    "night-tall": lambda: journey.night_walk(1080, 1500, (640, 1190), 350, 1165, 760),
+    "night-tall": lambda: journey.night_walk(1080, 1500, (680, 1250), 480, 1215, 860),
     "flame": light.flame,
     "kiln": work.kiln,
     "road": journey.road,

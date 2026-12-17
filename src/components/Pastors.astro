@@ -9,11 +9,11 @@ import { countryName, isTodo, pastors, usd } from "../lib/content.ts";
   {
     pastors.map(({ data }) => (
       <li>
-        <Print id={data.illustrationId} sizes="(min-width: 48rem) 33vw, 80vw" />
+        <Print id={data.illustrationId} sizes="(min-width: 48rem) 33vw, 80vw" tag={isTodo(data.displayName) ? undefined : "drawn"} />
         <div class="text">
           <h3>{isTodo(data.displayName) ? `A pastor in ${countryName(data.country)}` : `${data.displayName}*`}</h3>
           {isTodo(data.displayName) ? (
-            <Todo text={`TODO: ${data.displayName.slice(6)}, and ${data.line.slice(6)}`} />
+            <Todo text={`TODO: ${data.displayName.slice(6)}, ${data.line.slice(6)}, and a photo to draw the picture from`} />
           ) : (
             <p>{data.line}</p>
           )}

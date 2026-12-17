@@ -27,7 +27,7 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
   </Opening>
 
   <section class="story">
-    <Print id="flame" sizes="(min-width: 64rem) 50vw, 100vw" />
+    <Print id="flame" sizes="(min-width: 64rem) 50vw, 100vw" tag={story.data.placeholder ? "missing" : "drawn"} />
     <div class="story-text">
       {
         story.data.placeholder && (
@@ -48,8 +48,8 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
     {
       flagships.map((ministry) => (
         <article class:list={["chapter", ministry.id]}>
-          <Print id={ministry.data.printId} sizes={`(min-width: 64rem) ${WIDTHS[ministry.id]}, 100vw`} />
-          <h3>
+          <Print id={ministry.data.printId} sizes={`(min-width: 64rem) ${WIDTHS[ministry.id]}, (min-width: 48rem) 100vw, 125vw`} />
+          <h3 class="on-print" data-text={ministry.data.name}>
             <a href={`/work/${ministry.id}`}><WithArrow text={ministry.data.name} /></a>
           </h3>
           <div class="text">
@@ -178,6 +178,25 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
 
   .chapter h3 {
     font-size: var(--size-h1);
+  }
+
+  /* The name sits in the sky of its print. */
+  @media (max-width: 63.99rem) {
+    .chapter > :global(.print),
+    .chapter h3 {
+      grid-area: 1 / 1;
+    }
+
+    .chapter h3 {
+      align-self: start;
+      margin-top: var(--space-3);
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .chapter :global(img) {
+      aspect-ratio: 4 / 5;
+    }
   }
 
   .text {
@@ -395,7 +414,6 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
     }
 
     .churches h3 {
-      z-index: 1;
       align-self: start;
       max-width: 7ch;
       margin-top: var(--space-8);

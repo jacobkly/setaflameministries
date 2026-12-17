@@ -13,7 +13,7 @@ const pictures = new Map(
 /** Where the light is in each print, in percent. The orange ink spreads from there. */
 const LIGHTS: Record<string, [number, number]> = {
   "night-wide": [70, 60],
-  "night-tall": [51, 67],
+  "night-tall": [52, 67],
   flame: [51, 80],
   kiln: [40, 71],
   road: [72, 52],

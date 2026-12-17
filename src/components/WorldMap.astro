@@ -6,9 +6,11 @@ import { HEIGHT, map, WIDTH } from "../lib/map.ts";
 interface Props {
   /** Opens the card with this prefix and the country's id, such as "map-nepal". */
   sheets?: string;
+  /** More land above the map, for a title to lie on. Let the map overflow to see it. */
+  north?: boolean;
 }
 
-const { sheets } = Astro.props;
+const { sheets, north = false } = Astro.props;
 /** Where each name goes. The small countries have theirs outside, at the end of a line. */
 const LABELS: Record<string, { at: [number, number]; line?: [number, number, number, number]; size: number }> = {
   pakistan: { at: [712, 432], size: 46 },
@@ -27,6 +29,7 @@ const enabled = map.served.filter(({ id }) => countries.some((country) => countr
   </defs>
   <path class="sea" d={map.waves}></path>
   <path class="land" d={map.rows} clip-path="url(#map-land)"></path>
+  {north && <path class="land" d={map.north} clip-path="url(#map-land)" />}
   {
     enabled.map(({ id, outline }) => (
       <path class="country" d={outline} data-sheet={sheets && `${sheets}-${id}`} data-country={id} />

@@ -12,6 +12,8 @@ type Point = [x: number, y: number];
 
 export const WIDTH = 1600;
 export const HEIGHT = 960;
+/** Extra land above the map, for pages that put their title on it. */
+const NORTH = 420;
 const ROW = 9;
 
 /** ISO numbers of the countries on this site. */
@@ -33,7 +35,7 @@ const projection = geoConicEqualArea()
   .center([-4, 24.5])
   .scale(1560)
   .translate([WIDTH / 2, HEIGHT / 2])
-  .clipExtent([[-20, -20], [WIDTH + 20, HEIGHT + 20]]);
+  .clipExtent([[-20, -NORTH - 20], [WIDTH + 20, HEIGHT + 20]]);
 
 function randomFrom(seed: number) {
   let state = seed;
@@ -91,11 +93,11 @@ const distance = (x: number, y: number) => {
   return Math.sqrt(best);
 };
 
-/** A row of strokes across the whole map. The land under them decides which parts are seen. */
-function rows(): string {
+/** Rows of strokes across the whole map. The land under them decides which parts are seen. */
+function rows(from: number, to: number): string {
   const random = randomFrom(11);
   const lines: string[] = [];
-  for (let y = 0; y < HEIGHT; y += ROW) {
+  for (let y = from; y < to; y += ROW) {
     const [phase, lean] = [random() * 6, random() * 2];
     const top: Point[] = [];
     const bottom: Point[] = [];
@@ -178,7 +180,8 @@ export const map = {
     .filter((ring) => ring.length > 1)
     .map((ring) => line(ring, false))
     .join(""),
-  rows: rows(),
+  rows: rows(0, HEIGHT),
+  north: rows(-NORTH, 0),
   waves: waves(),
   marks: marks(),
   disputed: disputed(),

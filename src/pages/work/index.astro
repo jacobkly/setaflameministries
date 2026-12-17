@@ -18,14 +18,14 @@ import { ministries } from "../../lib/content.ts";
         ministries.map(({ id, data }, i) => (
           <li>
             <div class="text">
-              <h2>
-                <a href={`/work/${id}`} data-text={data.name}>
+              <h2 class="on-print" data-text={data.name}>
+                <a href={`/work/${id}`}>
                   <WithArrow text={data.name} />
                 </a>
               </h2>
               <p>{data.tagline}</p>
             </div>
-            <Print id={data.printId} ink="show" first={i === 0} sizes="(min-width: 64rem) 58vw, 100vw" />
+            <Print id={data.printId} ink="show" first={i === 0} sizes="(min-width: 64rem) 58vw, (min-width: 48rem) 100vw, 125vw" />
           </li>
         ))
       }
@@ -76,6 +76,33 @@ import { ministries } from "../../lib/content.ts";
     text-decoration: none;
   }
 
+  /* The name sits in the sky of its print. */
+  @media (max-width: 63.99rem) {
+    .text {
+      display: contents;
+    }
+
+    h2,
+    li > :global(.print) {
+      grid-area: 1 / 1;
+    }
+
+    h2 {
+      align-self: start;
+      margin: var(--space-3) var(--gutter) 0;
+    }
+
+    .text p {
+      margin-inline: var(--gutter);
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    li :global(img) {
+      aspect-ratio: 4 / 5;
+    }
+  }
+
   /* The whole row opens the page. */
   a::after {
     content: "";
@@ -115,24 +142,8 @@ import { ministries } from "../../lib/content.ts";
     }
 
     h2 {
-      position: relative;
       font-size: calc(var(--size-h1) * 0.78);
       white-space: nowrap;
-    }
-
-    h2 a::before {
-      content: attr(data-text) / "";
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      color: var(--bg);
-      -webkit-text-stroke: 0.2em var(--bg);
-    }
-
-    /* The same black edge for the arrow. */
-    h2 :global(.last) {
-      filter: drop-shadow(0.06em 0 var(--bg)) drop-shadow(-0.06em 0 var(--bg)) drop-shadow(0 0.06em var(--bg))
-        drop-shadow(0 -0.06em var(--bg));
     }
 
     .text p {
