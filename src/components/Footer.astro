@@ -47,7 +47,7 @@ const groups = [
           <ul>
             {links.map(([label, href]) => (
               <li>
-                <a href={href}>{label}</a>
+                <a href={href} data-astro-prefetch="tap">{label}</a>
               </li>
             ))}
           </ul>
@@ -71,8 +71,23 @@ const groups = [
     </p>
     <Copy text={settings.ein} />
     <Copy text={settings.nonprofitStatement} />
+    <button class="motion" type="button" hidden></button>
   </div>
 </footer>
+
+<script>
+  // Everyone sees the animations, also when their system asks for less motion. This is the way out.
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>(".footer .motion")!;
+  const still = "still" in root.dataset;
+
+  button.textContent = still ? "Turn the animations on" : "Turn the animations off";
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    localStorage.motion = still ? "on" : "off";
+    location.reload();
+  });
+</script>
 
 <style>
   .footer {
@@ -135,6 +150,22 @@ const groups = [
     gap: 0 var(--space-3);
     align-items: center;
     margin-right: auto;
+  }
+
+  .motion {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 0.2em;
+  }
+
+  .motion:hover {
+    text-decoration-color: currentcolor;
   }
 
   @media (min-width: 64rem) {
