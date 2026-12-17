@@ -51,6 +51,7 @@ async function stat(id: string) {
   return {
     id,
     label: data.label,
+    value: data.value,
     number: `${data.value.toLocaleString("en-US")}${data.suffix ?? ""}`,
     note: `Source: ${data.source}. As of: ${data.asOf}.`,
   };

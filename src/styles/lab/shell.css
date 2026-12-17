@@ -234,6 +234,7 @@ a:hover {
 .newsletter {
   display: grid;
   gap: var(--space-1);
+  min-width: 0;
   max-width: var(--width-text);
 }
 
