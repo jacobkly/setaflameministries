@@ -1,0 +1,159 @@
+---
+/** A week of prayer: four countries and three ministries, one a day. Today's day is printed in orange. */
+import Next from "../components/Next.astro";
+import Opening from "../components/Opening.astro";
+import Todo from "../components/Todo.astro";
+import Base from "../layouts/Base.astro";
+import { countries, ministries, settings } from "../lib/content.ts";
+import { cutTop } from "../lib/cuts.ts";
+
+const lands = countries.map(({ id, data }) => ({ name: data.name, href: `/where-we-serve/${id}`, points: data.prayer }));
+const works = ministries
+  .filter(({ data }) => data.flagship)
+  .map(({ id, data }) => ({ name: data.name, href: `/work/${id}`, points: data.prayer }));
+/** A country on Monday, a ministry on Tuesday, and so on until Sunday. */
+const week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map((day, i) => ({
+  day,
+  ...(i % 2 ? works[(i - 1) / 2] : lands[i / 2]),
+}));
+---
+
+<Base
+  title="Pray"
+  description="Seven days, seven things to pray for. Pray with us for four countries and the people who serve there."
+  share="prayer"
+>
+  <Opening title="Pray" print="prayer">
+    <p class="lede">Seven days, seven things to pray for, so we all pray for the same one on the same day.</p>
+    <a class="more today" href="#week">See the week</a>
+  </Opening>
+
+  <section class="week" id="week" aria-labelledby="week-title">
+    <h2 class="hidden-label" id="week-title">The week</h2>
+    <ol>
+      {
+        week.map(({ day, name, href, points }, i) => (
+          <li id={day.toLowerCase()} style={{ "--cut": cutTop(51 + i, 150, 2) }}>
+            <p class="day">{day}</p>
+            <h3>
+              <a href={href}>{name}</a>
+            </h3>
+            <ul>
+              {points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section split">
+    <h2>Pray with others</h2>
+    <div class="together">
+      <Todo text="TODO: when and where the team prays together, if people can join" />
+      <p>
+        Want to pray with a friend, a small group or your church? <a href="/newsletter">Get the newsletter</a>. It has new
+        prayer points in it.
+      </p>
+      <p>
+        If we can pray for you, write to us at <a href={`mailto:${settings.email}?subject=Prayer`}>{settings.email}</a>.
+      </p>
+    </div>
+  </section>
+
+  <Next step="give" />
+</Base>
+
+<script>
+  // The page is the same for everyone until here. Then the visitor's own clock picks the day.
+  const day = new Date().toLocaleDateString("en-US", { weekday: "long" });
+  const today = document.getElementById(day.toLowerCase())!;
+  today.classList.add("is-today");
+  today.querySelector(".day")!.textContent = `Today, ${day}`;
+  const link = document.querySelector<HTMLAnchorElement>(".today")!;
+  link.href = `#${today.id}`;
+  link.textContent = `Today we pray for ${today.querySelector("h3")!.textContent!.trim()}`;
+</script>
+
+<style>
+  .week {
+    padding-top: var(--space-8);
+  }
+
+  ol > li {
+    display: grid;
+    gap: var(--space-2) var(--space-8);
+    margin-inline: var(--gutter);
+    padding-block: var(--space-4) var(--space-6);
+    border-top: var(--rule) solid var(--border);
+  }
+
+  .day {
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: calc(var(--size-display) * 0.8);
+    line-height: 0.88;
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  h3 a:hover {
+    color: var(--accent);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-2);
+    max-width: var(--width-text);
+  }
+
+  ol > .is-today {
+    --focus: var(--on-warm);
+
+    margin-inline: 0;
+    padding: var(--space-8) var(--gutter);
+    border: 0;
+    background: var(--bg-warm);
+    color: var(--on-warm);
+    clip-path: var(--cut);
+  }
+
+  ol > .is-today + li {
+    border-top: 0;
+  }
+
+  .is-today h3 a:hover {
+    color: var(--text);
+  }
+
+  .together {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--width-text);
+    justify-items: start;
+  }
+
+  @media (min-width: 64rem) {
+    ol > li {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .day {
+      grid-column: 1 / -1;
+    }
+
+    h3 {
+      max-width: 11ch;
+    }
+
+    ul {
+      align-self: end;
+    }
+  }
+</style>
