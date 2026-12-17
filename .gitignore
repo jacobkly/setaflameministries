@@ -1,6 +1,20 @@
-# planning docs, kept local
+# planning docs and real photos, kept local
 docs/
 CLAUDE.local.md
+
+# photos and videos as they come off a phone or camera. Only finished .webp prints are committed
+*.jpg
+*.jpeg
+*.heic
+*.heif
+*.dng
+*.cr2
+*.cr3
+*.nef
+*.arw
+*.tif
+*.tiff
+*.mov
 
 # dependencies
 node_modules/
@@ -13,7 +27,6 @@ dist/
 # environment
 .env
 .env.*
-!.env.example
 
 # logs
 *.log

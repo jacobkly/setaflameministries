@@ -1,11 +1,11 @@
 """Engraves the leaders' portraits from photos. Run: python scripts/art/portraits.py [name ...]
 
-The photos are in portraits/, in grey and already cut out of their background, all with the same crop.
+The photos are in docs/photos/leaders/, which git ignores. They are grey and already cut out of their
+background, all with the same crop.
 The face itself is never redrawn: the script only evens out the light and turns the tones into cuts.
 """
 
 import sys
-from pathlib import Path
 
 import numpy as np
 from PIL import Image
@@ -14,7 +14,7 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter
 from engrave import Block
 from prints import INKS, ROOT
 
-PHOTOS = Path(__file__).resolve().parent / "portraits"
+PHOTOS = ROOT / "docs/photos/leaders"
 OUT = ROOT / "src/assets/portraits"
 BLACK, PAPER, FIRE = 0, 1, 2
 
