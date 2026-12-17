@@ -9,9 +9,10 @@ interface Props {
 const stats = await Promise.all(Astro.props.ids.map(getStat));
 /** The longest number after the first sets the size for that whole row. */
 const longest = Math.max(...stats.slice(1).map(({ number }) => number.length), 1);
+const columns = Math.max(stats.length - 1, 1);
 ---
 
-<dl class:list={["stats", { pair: stats.length === 2 }]} style={{ "--columns": Math.max(stats.length - 1, 1) }}>
+<dl class:list={["stats", { pair: stats.length === 2 }]} style={{ "--columns": columns, "--half": Math.min(columns, 2) }}>
   {
     stats.map(({ number, value, label, source, sourceUrl, asOf }, i) => (
       <div style={{ "--characters": i ? longest : number.length }}>
@@ -67,8 +68,13 @@ const longest = Math.max(...stats.slice(1).map(({ number }) => number.length), 1
 <style>
   .stats {
     display: grid;
-    gap: var(--space-6) var(--space-4);
+    grid-template-columns: repeat(var(--half), minmax(0, 1fr));
+    gap: var(--space-4) var(--space-3);
     width: 100%;
+  }
+
+  div:first-child {
+    grid-column: 1 / -1;
   }
 
   .stats div {
@@ -114,11 +120,7 @@ const longest = Math.max(...stats.slice(1).map(({ number }) => number.length), 1
 
   @media (min-width: 48rem) {
     .stats {
-      grid-template-columns: repeat(min(var(--columns), 2), minmax(0, 1fr));
-    }
-
-    div:first-child {
-      grid-column: 1 / -1;
+      gap: var(--space-6) var(--space-4);
     }
 
     div:first-child .number {

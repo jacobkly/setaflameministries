@@ -2,7 +2,7 @@
 /** The top of a page: a print over the whole screen, with the title and a few words cut into it. */
 import Print from "./Print.astro";
 import { longestWord } from "../lib/content.ts";
-import { cutLeft, cutRight } from "../lib/cuts.ts";
+import { cutLeft, cutRight, cutTop } from "../lib/cuts.ts";
 
 interface Props {
   title: string;
@@ -18,7 +18,7 @@ const { title, print, tall, measure = 11, side = "left" } = Astro.props;
 const cut = side === "left" ? cutRight(3) : cutLeft(3);
 ---
 
-<section class:list={["opening", side]}>
+<section class:list={["opening", side]} style={{ "--edge": cutTop(23, 46, 1.25) }}>
   <div class="text">
     <h1 data-text={title} style={{ "max-width": `${measure}ch`, "--longest": longestWord(title) }}>{title}</h1>
     <div class="plate" style={{ "--cut": cut }}>
@@ -29,14 +29,18 @@ const cut = side === "left" ? cutRight(3) : cutLeft(3);
 </section>
 
 <style>
+  /* The title, the words and the light in the picture all fit on the first screen. */
   .opening {
     position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(15rem, 1fr);
+    min-height: calc(100svh - var(--header));
   }
 
   .text {
     position: relative;
     z-index: 1;
-    padding: var(--space-8) var(--gutter) var(--space-3);
+    padding: var(--space-3) var(--gutter) var(--space-1);
   }
 
   h1 {
@@ -50,12 +54,22 @@ const cut = side === "left" ? cutRight(3) : cutLeft(3);
     gap: var(--space-2);
     justify-items: start;
     max-width: var(--width-text);
-    margin-top: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  @media (max-width: 47.99rem) {
+    .opening > :global(.print) {
+      clip-path: var(--edge);
+    }
+
+    h1 {
+      font-size: min(var(--size-display), 8.6svh, calc((100vw - 2 * var(--gutter)) / var(--longest) / 0.48));
+    }
   }
 
   @media (min-width: 48rem) {
     .opening {
-      display: grid;
+      grid-template-rows: none;
       min-height: max(calc(100svh - var(--header)), 42rem);
     }
 
@@ -64,7 +78,7 @@ const cut = side === "left" ? cutRight(3) : cutLeft(3);
       flex-direction: column;
       align-items: start;
       justify-content: space-between;
-      padding-bottom: 0;
+      padding-top: var(--space-8);
     }
 
     .right .text {

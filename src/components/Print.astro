@@ -16,7 +16,7 @@ interface Props {
   first?: boolean;
   /** When the orange is printed. "show" does it every time the print appears. */
   ink?: "scroll" | "show";
-  /** Fills its container and crops around the light. On phones it keeps its own shape. */
+  /** Fills its container and crops around the light. On phones it fills its own row. */
   fill?: boolean;
 }
 
@@ -75,6 +75,11 @@ const style = {
     object-position: var(--light);
   }
 
+  /* Never taller than the screen. A very wide one sees a slice of the print, around its light. */
+  .print:not(.fill) :global(img) {
+    max-height: calc(100svh - var(--header));
+  }
+
   .plates :global(.dark) {
     filter: url("#white-ink");
   }
@@ -86,7 +91,11 @@ const style = {
   }
 
   figcaption {
-    padding: var(--space-1) var(--gutter);
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: var(--space-1) var(--space-2);
+    background: var(--bg);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -113,30 +122,22 @@ const style = {
     .plates :global(.both) {
       clip-path: var(--rays-tall);
     }
+  }
 
-    .fill:not(.tall) :global(img) {
-      aspect-ratio: 1;
-    }
+  .fill .plates {
+    position: absolute;
+    inset: 0;
+  }
+
+  .fill :global(:is(picture, img)) {
+    width: 100%;
+    height: 100%;
   }
 
   @media (min-width: 48rem) {
-    .fill,
-    .fill .plates {
+    .fill {
       position: absolute;
       inset: 0;
-    }
-
-    .fill :global(:is(picture, img)) {
-      width: 100%;
-      height: 100%;
-    }
-
-    .fill figcaption {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      padding: var(--space-1) var(--space-2);
-      background: var(--bg);
     }
   }
 </style>
