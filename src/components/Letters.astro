@@ -1,0 +1,65 @@
+---
+/** A leader's initials as a wood type block. It holds the place of the portrait until there is one. */
+interface Props {
+  name: string;
+  /** The TODO that says what picture is missing. */
+  todo: string;
+  quiet?: boolean;
+}
+
+const { name, todo, quiet = false } = Astro.props;
+/** "Nazar & Emily Pekhotin" becomes "N&E", and "Mark Andriyuk" becomes "M". */
+const letters = name
+  .split(" ")
+  .slice(0, -1)
+  .map((word) => word[0])
+  .join("");
+---
+
+<div class:list={["block", { quiet }]} style={{ "--characters": letters.length }}>
+  <span class="display" aria-hidden="true">{letters}</span>
+  <p class="todo">{todo.replace("TODO: ", "")}</p>
+</div>
+
+<style>
+  .block {
+    position: relative;
+    display: grid;
+    place-items: start center;
+    aspect-ratio: 4 / 5;
+    container-type: inline-size;
+    overflow: hidden;
+    background: var(--bg-warm);
+    color: var(--on-warm);
+  }
+
+  .quiet {
+    background: var(--text);
+  }
+
+  .display {
+    padding-top: 10cqi;
+    font-size: min(124cqi, calc(88cqi / var(--characters) / 0.5));
+    line-height: 0.8;
+  }
+
+  .todo {
+    position: absolute;
+    right: var(--space-2);
+    bottom: var(--space-2);
+    left: var(--space-2);
+    width: auto;
+    background: var(--bg);
+  }
+
+  /* Next to a name on a phone there's only room for a thin label. */
+  @container (max-width: 12rem) {
+    .todo {
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 0.25rem var(--space-1);
+      line-height: 1.2;
+    }
+  }
+</style>

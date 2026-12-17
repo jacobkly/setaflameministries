@@ -1,0 +1,99 @@
+---
+import Next from "../../components/Next.astro";
+import Opening from "../../components/Opening.astro";
+import Todo from "../../components/Todo.astro";
+import Base from "../../layouts/Base.astro";
+
+const BELIEFS = [
+  {
+    title: "Only in Jesus",
+    body: "True salvation, freedom, healing and forgiveness come only through Jesus, to every person, tribe and nation.",
+  },
+  {
+    title: "The Holy Spirit",
+    body: "We want to see His flame shine in dark places, dark regions, and even in cold and dark hearts.",
+  },
+  {
+    title: "The local church",
+    body: "We believe in it strongly. We work alongside local churches, and every one of us serves in one.",
+  },
+  {
+    title: "One church, many kinds",
+    body: "We work with every Christian who believes in Jesus and follows the Bible, whatever their denomination, culture or tradition, to take the gospel to the ends of the earth.",
+  },
+];
+---
+
+<Base
+  title="What we believe"
+  description="Jesus, the Holy Spirit and the local church, and why we work with Christians from every tradition."
+  share="book"
+>
+  <Opening title="What we believe" print="book" measure={7}>
+    <p class="lede">We’re followers of Jesus from different churches, with one gospel.</p>
+  </Opening>
+
+  <section class="beliefs">
+    {
+      BELIEFS.map(({ title, body }) => (
+        <div>
+          <h2>{title}</h2>
+          <p class="lede">{body}</p>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="section split">
+    <h2>Statement of faith</h2>
+    <Todo
+      text="TODO: the full statement of faith, approved by the leaders. The lines above come from the current website"
+    />
+  </section>
+
+  <section class="section">
+    <blockquote>
+      <p class="display">
+        I have set you as a light for the Gentiles, that you should bring salvation to the uttermost parts of the earth.
+      </p>
+      <footer>Acts 13:47, World English Bible</footer>
+    </blockquote>
+  </section>
+
+  <Next step="go" />
+</Base>
+
+<style>
+  .beliefs {
+    padding: var(--space-8) var(--gutter);
+  }
+
+  .beliefs div {
+    display: grid;
+    gap: var(--space-2) var(--space-8);
+    padding-block: var(--space-4) var(--space-6);
+    border-top: var(--rule) solid var(--border);
+  }
+
+  blockquote .display {
+    max-width: 19ch;
+    color: var(--accent);
+    font-size: var(--size-h1);
+  }
+
+  footer {
+    margin-top: var(--space-4);
+    font-weight: 600;
+  }
+
+  @media (min-width: 64rem) {
+    .beliefs {
+      padding-block: var(--space-12);
+    }
+
+    .beliefs div {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+    }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+/** The legal facts about the ministry. Whatever the leaders still owe us shows as a block. */
+import Copy from "./Copy.astro";
+import { settings } from "../lib/content.ts";
+
+const facts = [
+  { label: "Legal name", text: settings.legalName },
+  { label: "EIN", text: settings.ein },
+  { label: "Status", text: settings.nonprofitStatement },
+];
+---
+
+<dl class="facts">
+  {
+    facts.map(({ label, text }) => (
+      <div>
+        <dt>{label}</dt>
+        <dd>
+          <Copy text={text} />
+        </dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  div {
+    display: grid;
+    gap: 0.25rem var(--space-3);
+    padding-block: var(--space-2);
+    border-top: var(--rule) solid var(--border);
+  }
+
+  dt {
+    color: var(--text-muted);
+    font-size: var(--size-small);
+  }
+
+  dd {
+    font-weight: 600;
+  }
+</style>

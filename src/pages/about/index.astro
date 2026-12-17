@@ -1,0 +1,134 @@
+---
+import Next from "../../components/Next.astro";
+import Opening from "../../components/Opening.astro";
+import Rows from "../../components/Rows.astro";
+import Todo from "../../components/Todo.astro";
+import Base from "../../layouts/Base.astro";
+import { cutTop } from "../../lib/cuts.ts";
+
+const ROWS = [
+  { href: "/about/leadership", title: "Leadership", text: "Who leads the ministry, and the local church each of them serves in." },
+  { href: "/about/beliefs", title: "What we believe", text: "Jesus, the Bible, the local church and who we work with." },
+  { href: "/about/accountability", title: "Accountability", text: "What happens to a gift, and who holds us to it." },
+];
+---
+
+<Base
+  title="About us"
+  description="Set Aflame Ministries proclaims Jesus to the unreached, serves the persecuted and equips the church."
+  share="hill"
+>
+  <Opening title="About us" print="hill" measure={5}>
+    <p class="lede">We’re a team from the Seattle area, sent to set a flame in the darkest of places.</p>
+  </Opening>
+
+  <section class="section vision">
+    <h2>Our vision</h2>
+    <p class="display">
+      To set a flame in the darkest of places by proclaiming Jesus to the unreached, serving the persecuted, and
+      equipping the church.
+    </p>
+  </section>
+
+  <section class="section split">
+    <h2>How we work</h2>
+    <dl class="ways">
+      <div>
+        <dt>As a team</dt>
+        <dd>Our ministry doesn’t have a face. We work together to bring the hope of Jesus to everyone.</dd>
+      </div>
+      <div>
+        <dt>Under a local church</dt>
+        <dd>Every member of the team serves in a local church and answers to its leaders.</dd>
+      </div>
+      <div>
+        <dt>With every church</dt>
+        <dd>
+          We work with all Christians who believe in Jesus and follow the Bible, whatever their denomination, culture or
+          tradition.
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="section split">
+    <h2>How it started</h2>
+    <Todo text="TODO: who started the ministry, in what year, and what happened that made them start" />
+  </section>
+
+  <section class="fire light" style={{ "--cut": cutTop(43) }}>
+    <blockquote>
+      <p class="display">You are the light of the world. A city located on a hill can’t be hidden.</p>
+      <footer>Matthew 5:14, World English Bible</footer>
+    </blockquote>
+  </section>
+
+  <section class="section">
+    <h2 class="hidden-label">More about us</h2>
+    <Rows rows={ROWS} />
+  </section>
+
+  <Next step="pray" />
+</Base>
+
+<style>
+  .vision {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .vision h2 {
+    font-size: var(--size-h2);
+    color: var(--accent);
+  }
+
+  .vision .display {
+    max-width: 22ch;
+    font-size: var(--size-h1);
+    line-height: 0.95;
+  }
+
+  .ways div {
+    display: grid;
+    gap: var(--space-1) var(--space-4);
+    padding-block: var(--space-3) var(--space-4);
+    border-top: var(--rule) solid var(--border);
+  }
+
+  dt {
+    font-family: var(--font-display);
+    font-size: var(--size-h2);
+    font-weight: var(--weight-display);
+    line-height: var(--leading-heading);
+    text-wrap: balance;
+  }
+
+  dd {
+    max-width: var(--width-text);
+  }
+
+  .light {
+    padding: var(--space-12) var(--gutter) var(--space-8);
+  }
+
+  .light .display {
+    max-width: 15ch;
+    font-size: var(--size-display);
+    line-height: 0.86;
+  }
+
+  .light footer {
+    margin-top: var(--space-4);
+    font-weight: 600;
+  }
+
+  @media (min-width: 64rem) {
+    .ways div {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .light {
+      padding-block: var(--space-16) var(--space-12);
+    }
+  }
+</style>

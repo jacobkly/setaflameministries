@@ -1,0 +1,59 @@
+---
+/** Big links under each other, each with a line about where it goes. */
+interface Props {
+  rows: { href: string; title: string; text: string }[];
+}
+---
+
+<ul class="rows">
+  {
+    Astro.props.rows.map(({ href, title, text }) => (
+      <li>
+        <h3>
+          <a href={href}>{title}</a>
+        </h3>
+        <p>{text}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  li {
+    position: relative;
+    display: grid;
+    gap: var(--space-1) var(--space-4);
+    padding-block: var(--space-3);
+    border-top: var(--rule) solid var(--border);
+  }
+
+  h3 {
+    font-size: var(--size-h1);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  /* The whole row is the link. */
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  li:hover h3 {
+    color: var(--accent);
+  }
+
+  p {
+    max-width: 26rem;
+  }
+
+  @media (min-width: 64rem) {
+    li {
+      grid-template-columns: minmax(0, 1fr) 26rem;
+      align-items: end;
+    }
+  }
+</style>

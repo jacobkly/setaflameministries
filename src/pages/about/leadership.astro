@@ -1,0 +1,242 @@
+---
+/** The three who lead, then the rest of the team, then the board. */
+import { render } from "astro:content";
+import Copy from "../../components/Copy.astro";
+import Letters from "../../components/Letters.astro";
+import Next from "../../components/Next.astro";
+import Base from "../../layouts/Base.astro";
+import { isTodo, leaders } from "../../lib/content.ts";
+
+const people = await Promise.all(
+  leaders.map(async (leader) => {
+    const names = leader.data.name.split(" ").slice(0, -1).join(" ");
+    return { ...leader.data, id: leader.id, names, Content: (await render(leader)).Content };
+  }),
+);
+const core = people.filter((person) => person.core);
+const team = people.filter((person) => !person.core && !person.board);
+const board = people.filter((person) => person.board);
+---
+
+<Base title="Leadership" description="The people who lead Set Aflame Ministries, and the local churches they serve in.">
+  <header class="section top">
+    <h1>Leader&shy;ship</h1>
+    <p class="lede">Every one of us serves in a local church and answers to its leaders.</p>
+  </header>
+
+  <div class="core">
+    {
+      core.map(({ id, name, names, role, church, bioShort, portraitId, Content }) => (
+        <article>
+          <Letters name={name} todo={portraitId} />
+          <div class="text">
+            <h2>{name}</h2>
+            <p class="role">{role}</p>
+            <p class="note">{church}</p>
+            <Copy text={bioShort} />
+            <details>
+              <summary>Read {names.includes("&") ? "Nazar" : names}’s testimony</summary>
+              <div class="prose"><Content /></div>
+            </details>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <section class="section">
+    <h2>The team</h2>
+    <ul class="team">
+      {
+        team.map(({ name, names, role, church, bioShort, portraitId, Content }) => (
+          <li>
+            <Letters name={name} todo={portraitId} quiet />
+            <h3>{name}</h3>
+            <p class="role">{role}</p>
+            <p class="note">{church}</p>
+            <Copy text={bioShort} />
+            <details>
+              <summary>
+                Read more<span class="hidden-label"> about {names}</span>
+              </summary>
+              <div class="prose"><Content /></div>
+            </details>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section split">
+    <h2>The board</h2>
+    <dl class="board">
+      {
+        board.map(({ name, role, church }) => (
+          <div>
+            <dt>{name.replace(" & Emily", "")}</dt>
+            <dd>
+              {role.split(" & ")[0]}
+              {isTodo(church) ? <Copy text={church} /> : <span class="note">{church}</span>}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <Next step="pray" text="Pray for the people who lead, and for the people they serve." />
+</Base>
+
+<style>
+  .top {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  h1 {
+    font-size: min(calc(var(--size-display) * 1.35), 19vw);
+  }
+
+  article {
+    display: grid;
+    gap: var(--space-3) var(--space-8);
+    padding: 0 var(--gutter) var(--space-12);
+  }
+
+  .text,
+  .team li {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .text {
+    max-width: 44rem;
+  }
+
+  .role {
+    font-size: var(--size-h4);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .text .role + .note,
+  .team .role + .note {
+    margin-top: calc(-1 * var(--space-1));
+    font-size: var(--size-small);
+  }
+
+  summary {
+    width: fit-content;
+    padding-block: var(--space-1);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  summary:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  .prose {
+    padding-top: var(--space-2);
+  }
+
+  .team {
+    display: grid;
+    gap: var(--space-8) var(--space-4);
+    padding-top: var(--space-6);
+  }
+
+  .team h3 {
+    margin-top: var(--space-1);
+    font-size: var(--size-h2);
+  }
+
+  /* On phones the name stands beside the portrait, and the words run below both. */
+  @media (max-width: 47.99rem) {
+    .team li {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      grid-template-rows: 1fr;
+    }
+
+    .team li > :global(:first-child) {
+      grid-row: span 3;
+    }
+
+    .team h3 {
+      align-self: end;
+    }
+
+    .team li > :global(:nth-child(n + 5)) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .board div {
+    display: grid;
+    gap: var(--space-1) var(--space-4);
+    padding-block: var(--space-3);
+    border-top: var(--rule) solid var(--border);
+  }
+
+  .board dt {
+    font-family: var(--font-display);
+    font-size: var(--size-h2);
+    font-weight: var(--weight-display);
+    line-height: var(--leading-heading);
+  }
+
+  .board .note {
+    display: block;
+  }
+
+  @media (min-width: 48rem) {
+    article {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: end;
+    }
+
+    .team {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .board div {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: end;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .text {
+      gap: var(--space-3);
+    }
+
+    /* Each one steps in further than the one before, like a line of people walking. */
+    article:nth-child(2) {
+      padding-left: calc(var(--gutter) + 12vw);
+    }
+
+    article:nth-child(3) {
+      padding-left: calc(var(--gutter) + 24vw);
+    }
+
+    .team {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+
+    .team h3 {
+      font-size: var(--size-h3);
+    }
+
+    .team .role {
+      font-size: var(--size-small);
+    }
+
+    .team li {
+      font-size: var(--size-small);
+    }
+  }
+</style>

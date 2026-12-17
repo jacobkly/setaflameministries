@@ -1,0 +1,170 @@
+---
+import Banner from "../../components/Banner.astro";
+import Facts from "../../components/Facts.astro";
+import Faq from "../../components/Faq.astro";
+import Next from "../../components/Next.astro";
+import Todo from "../../components/Todo.astro";
+import Base from "../../layouts/Base.astro";
+import { isTodo, leaders, ministries, prices } from "../../lib/content.ts";
+
+const churches = [...new Set(leaders.map(({ data }) => data.church).filter((church) => !isTodo(church)))];
+const STORIES = [
+  ["Consent comes first", "We tell someone’s story only when they agree to it. If they change their mind, we take it down."],
+  ["Names are changed or left out", "A name with an asterisk * is not the person’s real name."],
+  ["We name the country, never the place", "Nobody should be able to find a person, a church or a kiln through this website."],
+  ["Faces stay hidden", "Anyone at risk is drawn, not photographed. A person checks every field photo before it goes up."],
+  ["Hard things are told with care", "We never describe or reenact abuse. A story that mentions it says so before you read it."],
+];
+const QUESTIONS = [
+  {
+    q: "How can Zeffy be free?",
+    a: "Zeffy charges us nothing, not even card fees. It lives on tips that donors can choose to add for Zeffy itself. The tip is optional, and it isn’t part of your gift to us.",
+  },
+  { q: "Can I get a receipt for my taxes?", a: "TODO: what donors get for their taxes, once the EIN and status are confirmed" },
+  { q: "What if a need is met before my gift arrives?", a: "TODO: the leaders' rule for gifts above a goal" },
+  { q: "Who decides how gifts are used?", a: "TODO: how the board approves spending" },
+  { q: "Do you publish a yearly report?", a: "TODO: whether the leaders approve a short yearly summary" },
+];
+---
+
+<Base
+  title="Accountability"
+  description="All of every gift goes to the mission. Here is what happens to it, and who holds us to that."
+  share="lamp"
+>
+  <Banner title="Accountability" figure="100%">
+    <p class="lede">of every gift goes to the mission. Our donation platform, Zeffy, takes no fees from it.</p>
+  </Banner>
+
+  <section class="section split">
+    <h2>Who we are on paper</h2>
+    <Facts />
+  </section>
+
+  <section class="section split">
+    <h2>What a gift does</h2>
+    <ul class="gifts">
+      {
+        ministries
+          .filter(({ data }) => data.flagship)
+          .map((ministry) => (
+            <li>
+              <h3>
+                <a href={`/work/${ministry.id}`}>{ministry.data.givingUnit.label}</a>
+              </h3>
+              <p class="price">{prices(ministry).join(", ")}</p>
+              <p>{ministry.data.tagline}</p>
+            </li>
+          ))
+      }
+      <li>
+        <h3><a href="/give">Give where it’s needed most</a></h3>
+        <p class="price">Any amount</p>
+        <p>The general fund carries Revive & Equip, Outreach, and needs that come up.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section churches">
+    <h2>Every one of us answers to a local church</h2>
+    <p class="lede">Nobody serves on this team without one.</p>
+    <ul>
+      {churches.map((church) => <li>{church}</li>)}
+    </ul>
+    <a class="more" href="/about/leadership">See who serves where</a>
+  </section>
+
+  <section class="section split">
+    <h2>How we tell stories</h2>
+    <div class="rules">
+      <dl>
+        {
+          STORIES.map(([rule, why]) => (
+            <div>
+              <dt>{rule}</dt>
+              <dd>{why}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <Todo text="TODO: the leaders read these five rules and agree to them" />
+    </div>
+  </section>
+
+  <section class="section split">
+    <h2>Questions about money</h2>
+    <Faq items={QUESTIONS} />
+  </section>
+
+  <Next step="give" />
+</Base>
+
+<style>
+  .gifts li,
+  .rules dl div {
+    display: grid;
+    gap: var(--space-1) var(--space-4);
+    padding-block: var(--space-3);
+    border-top: var(--rule) solid var(--border);
+  }
+
+  .gifts h3 {
+    font-size: var(--size-h2);
+  }
+
+  .gifts a {
+    text-decoration: none;
+  }
+
+  .gifts a:hover {
+    color: var(--accent);
+  }
+
+  .price {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .churches {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+
+  .churches h2 {
+    max-width: 16ch;
+  }
+
+  .churches li {
+    font-family: var(--font-display);
+    font-size: var(--size-h3);
+    font-weight: var(--weight-display);
+    line-height: 1.3;
+  }
+
+  .rules dt {
+    font-family: var(--font-display);
+    font-size: var(--size-h3);
+    font-weight: var(--weight-display);
+    line-height: 1.05;
+  }
+
+  .rules dd {
+    max-width: var(--width-text);
+  }
+
+  .rules :global(.todo) {
+    margin-top: var(--space-2);
+  }
+
+  @media (min-width: 64rem) {
+    .rules dl div {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .churches ul {
+      columns: 2;
+      column-gap: var(--space-8);
+    }
+  }
+</style>
