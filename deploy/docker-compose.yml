@@ -1,4 +1,11 @@
-# The edge network, the tunnel and Watchtower already run on the server.
+# The site on a Docker host that already runs the shared edge stack: a
+# Cloudflare tunnel and Watchtower on an external `edge` network. The tunnel
+# reaches it at http://setaflame-web:8080.
+#
+#   docker compose pull && docker compose up -d
+#
+# Images come from .github/workflows/image.yml. To roll back, set the image to
+# a :sha-xxxxxxx tag and run `docker compose up -d`.
 services:
   setaflame-web:
     image: ghcr.io/jacobkly/setaflame-web:latest

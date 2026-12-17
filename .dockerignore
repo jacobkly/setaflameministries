@@ -1,7 +1,12 @@
-.git
 .astro
+.claude
+.env
+.env.*
+.git
+.github
 dist
 docs
 node_modules
-.env
-.env.*
+scripts/art
+tests
+*.md
