@@ -1,17 +1,17 @@
-/** Fails while anything unfinished is left: TODOs, placeholders, lab pages, noindex. */
-import { existsSync } from "node:fs";
+/** Fails while anything unfinished is left: TODOs, made-up numbers, placeholders, noindex. */
 import { readFile } from "node:fs/promises";
 import { listFiles } from "./privacy-rules.ts";
 
 const problems: string[] = [];
-for (const file of await listFiles("src/content")) {
-  if (!/\.(md|json)$/.test(file)) continue;
+for (const file of await listFiles("src")) {
+  if (!/\.(md|json|astro)$/.test(file)) continue;
   const text = await readFile(file, "utf8");
-  const todos = text.match(/TODO: [^"\n]+/g) ?? [];
+  const todos = text.match(/TODO: [^"<\n]+/g) ?? [];
   problems.push(...todos.map((todo) => `${file}: ${todo}`));
-  if (/placeholder: true/.test(text)) problems.push(`${file}: is a placeholder`);
+  if (/^placeholder: true$/m.test(text)) problems.push(`${file}: is a placeholder`);
+  const samples = text.match(/"sample": true/g)?.length ?? 0;
+  if (samples > 0) problems.push(`${file}: ${samples} entries are made up (sample: true)`);
 }
-if (existsSync("src/pages/lab")) problems.push("src/pages/lab: still here");
 if (/noindex/.test(await readFile("src/layouts/Base.astro", "utf8"))) {
   problems.push("src/layouts/Base.astro: still tells search engines to stay away");
 }

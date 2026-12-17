@@ -7,6 +7,8 @@ import { z } from "astro/zod";
  * Unknown facts are written as "TODO: what is missing and who has it". A TODO is
  * allowed while we build and is shown on the page. `npm run check:launch` fails
  * while any are left. A missing or empty field always fails the build.
+ *
+ * Made-up numbers carry `sample: true`. The page labels them, and the launch check fails on them too.
  */
 
 export const TODO_PATTERN = /^TODO: \S/;
@@ -22,6 +24,8 @@ const isoDate = z.preprocess(
   (value) => (value instanceof Date ? value.toISOString().slice(0, 10) : value),
   z.iso.date({ error: "Use a date like 2026-12-16" }),
 );
+/** Some sources only give a year. */
+const year = z.string().regex(/^20\d{2}$/);
 const orTodo = <T extends z.ZodType>(schema: T) => z.union([todo, schema]);
 
 const httpsUrl = z
@@ -35,6 +39,7 @@ const id = z
   .string()
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, { error: "Use lowercase words joined by hyphens" });
 const usd = z.number().positive();
+const sample = z.boolean().default(false);
 
 const maxWords = (limit: number) => (value: string) =>
   value.trim().split(/\s+/).length <= limit;
@@ -51,12 +56,16 @@ export const country = z.enum(["pakistan", "india", "nepal", "bhutan"]);
 export const stat = z.strictObject({
   label: text,
   value: z.number().nonnegative(),
+  prefix: z.string().optional(),
   suffix: z.string().optional(),
   source: text,
-  asOf: orTodo(isoDate),
+  sourceUrl: httpsUrl.optional(),
+  asOf: orTodo(z.union([year, isoDate])),
   ministry: id.optional(),
+  sample,
 });
 
+/** A gift with no price takes any amount. */
 export const givingUnit = z
   .strictObject({
     label: text,
@@ -72,8 +81,8 @@ export const givingUnit = z
   .refine(
     (unit) =>
       [unit.amountUsd, unit.rangeUsd, unit.options].filter((price) => price !== undefined)
-        .length === 1,
-    { error: "Set exactly one of amountUsd, rangeUsd or options" },
+        .length <= 1,
+    { error: "Set only one of amountUsd, rangeUsd or options" },
   )
   .refine((unit) => !unit.rangeUsd || unit.rangeUsd[0] < unit.rangeUsd[1], {
     error: "rangeUsd goes from low to high",
@@ -83,12 +92,18 @@ export const ministry = z.strictObject({
   name: text,
   tagline: text,
   order: z.number().int().positive(),
+  /** The three main ministries get a chapter on the home page. */
+  flagship: z.boolean(),
+  printId: id,
   givingUnit,
   zeffyFormUrl: orTodo(zeffyFormUrl),
+  /** Big chapters that tell the problem over time. Freedom uses them. */
+  chapters: z.array(z.strictObject({ title: text, body: text })).optional(),
   stages: z.array(z.strictObject({ title: text, body: text })),
   faq: z.array(z.strictObject({ q: text, a: text })),
   statIds: z.array(id),
   featuredStory: id.optional(),
+  prayer: z.array(text).min(1),
 });
 
 export const buildingComponent = z.strictObject({
@@ -100,6 +115,7 @@ export const buildingComponent = z.strictObject({
   constructionOrder: z.number().int().positive(),
   svgLayerId: id,
   hotspot3d: z.strictObject({ position: text, normal: text }).optional(),
+  sample,
 });
 
 export const churchProject = z.strictObject({
@@ -109,7 +125,7 @@ export const churchProject = z.strictObject({
   tier,
   goalUsd: usd,
   zeffyCampaignId: text,
-  zeffyFormUrl,
+  zeffyFormUrl: orTodo(zeffyFormUrl),
   componentOverrides: z
     .array(
       z.strictObject({
@@ -123,6 +139,7 @@ export const churchProject = z.strictObject({
   amountRaisedAtBuildUsd: z.number().nonnegative().optional(),
   mediaIds: z.array(id),
   updates: z.array(z.strictObject({ date: isoDate, body: text })),
+  sample,
 });
 
 export const story = z
@@ -150,6 +167,7 @@ export const pastor = z.strictObject({
   line: text,
   illustrationId: id,
   monthlyUsd: z.union([z.literal(100), z.literal(150)]),
+  sample,
 });
 
 export const countryEntry = z.strictObject({
@@ -160,14 +178,18 @@ export const countryEntry = z.strictObject({
   summary: text,
   workLine: text,
   statIds: z.array(id),
+  /** How many pastors and evangelists are supported here. */
+  pastorStatId: id,
   heroMediaId: id.optional(),
+  prayer: z.array(text).min(1),
 });
 
 export const leader = z.strictObject({
   name: text,
   role: text,
   church: text,
-  core: z.union([z.boolean(), todo]),
+  /** Mark, Jacob and Nazar, confirmed 2026-12-16. */
+  core: z.boolean(),
   board: z.boolean(),
   bioShort: text.refine(maxWords(80), { error: "bioShort is 80 words or fewer" }),
   portraitId: orTodo(id),
