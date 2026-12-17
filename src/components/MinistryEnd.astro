@@ -16,8 +16,11 @@ interface Props {
 }
 
 const { ministry, numbers, next = "pray" } = Astro.props;
-const { name, statIds, faq } = ministry.data;
-const related = stories.filter(({ data }) => data.ministry === ministry.id);
+const { name, statIds, faq, featuredStory } = ministry.data;
+// The featured story comes first, then the newest.
+const related = stories
+  .filter(({ data }) => data.ministry === ministry.id)
+  .sort((a, b) => Number(b.id === featuredStory) - Number(a.id === featuredStory));
 ---
 
 <section class="section numbers">
