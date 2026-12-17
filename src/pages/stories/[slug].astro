@@ -1,0 +1,170 @@
+---
+/** One story: who and where, as far as it's safe to say, then their words, then the gift that does the same again. */
+import { render } from "astro:content";
+import Gift from "../../components/Gift.astro";
+import Print from "../../components/Print.astro";
+import Stories from "../../components/Stories.astro";
+import Base from "../../layouts/Base.astro";
+import { countries, countryName, date, ministry, stories } from "../../lib/content.ts";
+
+export const getStaticPaths = () => stories.map((story) => ({ params: { slug: story.id }, props: { story } }));
+
+const { story } = Astro.props;
+const { title, country, privacyLevel, displayName, contentNote, publishedAt, mediaIds, placeholder } = story.data;
+const { Content } = await render(story);
+const work = ministry(story.data.ministry);
+const changed = privacyLevel === "name-changed";
+const print = mediaIds[0] ?? countries.find(({ id }) => id === country)!.data.heroMediaId;
+const more = stories.filter(({ id }) => id !== story.id).slice(0, 3);
+---
+
+<Base
+  title={title}
+  description={placeholder ? "A placeholder, not a real story." : `A story from ${countryName(country)}, told with consent.`}
+  share={print}
+>
+  <article>
+    <header class="top">
+      <h1>{title}</h1>
+      <ul class="facts">
+        {displayName && <li>Told by {displayName}{changed && "*"}</li>}
+        <li><a href={`/work/${work.id}`}>{work.data.name}</a></li>
+        <li><a href={`/where-we-serve/${country}`}>{countryName(country)}</a></li>
+        <li><time datetime={publishedAt}>{date(publishedAt)}</time></li>
+      </ul>
+      {placeholder && <p class="todo">the real story. These words are only here to show the layout</p>}
+    </header>
+    <div class="picture"><Print id={print} sizes="100vw" ink="show" first /></div>
+    <div class="section words">
+      {
+        contentNote ? (
+          <details>
+            <summary>
+              <span class="lede">This story describes abuse. Please take care as you read.</span>
+              <span class="button">Continue</span>
+            </summary>
+            <div class="prose"><Content /></div>
+          </details>
+        ) : (
+          <div class="prose"><Content /></div>
+        )
+      }
+      {changed && <p class="note">Names marked * have been changed for security reasons.</p>}
+      {privacyLevel === "anonymous" && <p class="note">We leave out this person's name to keep them safe.</p>}
+    </div>
+  </article>
+
+  <section class="section split">
+    <h2>More stories</h2>
+    <div class="others">
+      <Stories stories={more} />
+      <a class="more" href="/stories">See every story</a>
+    </div>
+  </section>
+
+  <Gift ministry={work}><p class="lede">{work.data.tagline}</p></Gift>
+</Base>
+
+<style>
+  .top {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-8) var(--gutter) var(--space-6);
+  }
+
+  h1 {
+    max-width: 13ch;
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    font-weight: 600;
+  }
+
+  /* The picture is a wide band around its light. */
+  .picture :global(img) {
+    height: clamp(16rem, 56vw, 44rem);
+  }
+
+  .words {
+    display: grid;
+    gap: var(--space-6);
+    justify-items: start;
+  }
+
+  .prose {
+    gap: var(--space-3);
+    font-size: var(--size-h4);
+    line-height: 1.5;
+  }
+
+  /* The first letter is a block of its own, the way old printers set it. */
+  .prose > :global(p:first-child::first-letter) {
+    float: left;
+    margin: 0.08em var(--space-2) 0 0;
+    padding: 0.1em 0.18em 0.08em;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-display);
+    font-size: 4.1em;
+    font-weight: var(--weight-display);
+    line-height: 0.75;
+  }
+
+  .others {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+
+  .others > :global(.stories) {
+    width: 100%;
+  }
+
+  summary {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker,
+  details[open] summary .button {
+    display: none;
+  }
+
+  details[open] summary {
+    margin-bottom: var(--space-6);
+    cursor: default;
+  }
+
+  @media (min-width: 64rem) {
+    .top {
+      padding-top: var(--space-12);
+    }
+
+    .words {
+      padding-left: calc(var(--gutter) + (100vw - 2 * var(--gutter)) * 5 / 12);
+    }
+
+    .prose {
+      max-width: 38rem;
+    }
+
+    /* A quote breaks out to the left of the text. */
+    .prose > :global(blockquote) {
+      margin: var(--space-6) 0 var(--space-6) calc((100vw - 2 * var(--gutter)) * -3 / 12);
+      padding-left: 0;
+      border: 0;
+      font-family: var(--font-display);
+      font-size: var(--size-h1);
+      font-weight: var(--weight-display);
+      letter-spacing: var(--tracking-display);
+      line-height: 0.95;
+      color: var(--accent);
+      text-wrap: balance;
+    }
+  }
+</style>

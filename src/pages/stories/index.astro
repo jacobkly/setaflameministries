@@ -1,0 +1,179 @@
+---
+/** Every story. The two filters live in the address, so a filtered list can be shared. */
+import Next from "../../components/Next.astro";
+import Opening from "../../components/Opening.astro";
+import Stories from "../../components/Stories.astro";
+import Base from "../../layouts/Base.astro";
+import { countries, ministries, stories } from "../../lib/content.ts";
+
+const used = (key: "ministry" | "country") => new Set(stories.map(({ data }) => data[key]));
+const filters = [
+  { key: "ministry", label: "Ministry", all: "Every ministry", entries: ministries },
+  { key: "country", label: "Country", all: "Every country", entries: countries },
+] as const;
+---
+
+<Base
+  title="Stories"
+  description="Stories and testimonies from the people Set Aflame Ministries serves, told with their consent."
+  share="door"
+>
+  <Opening title="Stories" print="door">
+    <p class="lede">What happened to one person says more than a number can.</p>
+    <p class="note">
+      We tell a story only with consent. Names are changed or left out to keep people safe, and we name the country but
+      never the place.
+    </p>
+  </Opening>
+
+  <section class="section split">
+    <form class="filters" hidden>
+      {
+        filters.map(({ key, label, all, entries }) => (
+          <label>
+            {label}
+            <select name={key} autocomplete="off">
+              <option value="">{all}</option>
+              {entries
+                .filter(({ id }) => used(key).has(id))
+                .map(({ id, data }) => (
+                  <option value={id}>{data.name}</option>
+                ))}
+            </select>
+          </label>
+        ))
+      }
+      <p class="count" role="status"></p>
+    </form>
+    <div>
+      <h2 class="hidden-label">All stories</h2>
+      <Stories stories={stories} />
+      <div class="empty" hidden>
+        <p class="lede">No stories match yet.</p>
+        <button class="button" type="button">Show every story</button>
+      </div>
+    </div>
+  </section>
+
+  <Next step="pray" text="Pray for the people in these stories, one country or ministry a day." />
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>(".filters")!;
+  const selects = [...form.querySelectorAll("select")];
+  const rows = [...document.querySelectorAll<HTMLElement>(".stories li")];
+  const count = form.querySelector(".count")!;
+  const empty = document.querySelector<HTMLElement>(".empty")!;
+
+  function show() {
+    let shown = 0;
+    for (const row of rows) {
+      row.hidden = !selects.every(({ name, value }) => !value || row.dataset[name] === value);
+      if (!row.hidden) shown++;
+    }
+    empty.hidden = shown > 0;
+    count.textContent = shown === 1 ? "1 story" : `${shown} stories`;
+  }
+
+  function read() {
+    const query = new URLSearchParams(location.search);
+    for (const select of selects) {
+      select.value = query.get(select.name) ?? "";
+      // An unknown value in the address leaves the select empty, so fall back to showing all.
+      if (select.selectedIndex < 0) select.value = "";
+    }
+    show();
+  }
+
+  function change() {
+    const query = new URLSearchParams(selects.filter(({ value }) => value).map(({ name, value }) => [name, value]));
+    history.replaceState(null, "", query.size ? `?${query}` : location.pathname);
+    show();
+  }
+
+  form.addEventListener("change", change);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  empty.querySelector("button")!.addEventListener("click", () => {
+    for (const select of selects) select.value = "";
+    change();
+    selects[0].focus();
+  });
+  read();
+  form.hidden = false;
+</script>
+
+<style>
+  .filters {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+
+  .filters[hidden],
+  .empty[hidden] {
+    display: none;
+  }
+
+  label {
+    position: relative;
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--size-small);
+  }
+
+  select {
+    appearance: none;
+    width: 100%;
+    min-height: 3.75rem;
+    padding: 0 var(--space-6) 0 0;
+    border: 0;
+    border-bottom: 2px solid currentcolor;
+    background: var(--bg);
+    font-family: var(--font-display);
+    font-size: var(--size-h3);
+    font-weight: var(--weight-display);
+  }
+
+  /* The arrow, cut from orange. */
+  label::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 1.5rem;
+    width: 1.25rem;
+    height: 0.75rem;
+    background: var(--accent);
+    clip-path: polygon(0 8%, 100% 0, 52% 100%);
+    pointer-events: none;
+  }
+
+  option {
+    font-family: var(--font-text);
+    font-size: var(--size-body);
+  }
+
+  .count {
+    color: var(--text-muted);
+  }
+
+  .empty {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .filters {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .filters {
+      position: sticky;
+      top: calc(var(--header) + var(--space-4));
+      align-self: start;
+      max-width: 24rem;
+    }
+  }
+</style>
