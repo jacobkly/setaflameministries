@@ -1,0 +1,76 @@
+import assert from "node:assert/strict";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { after, before, test } from "node:test";
+import sharp from "sharp";
+import { buildPlaces, checkPrivacy, findPlaces, type MediaEntry } from "../scripts/privacy-rules.ts";
+
+const places = buildPlaces(JSON.parse(await readFile("scripts/blocked-places.json", "utf8")));
+let root: string;
+
+before(async () => void (root = await mkdtemp(path.join(tmpdir(), "privacy-"))));
+after(() => rm(root, { recursive: true, force: true }));
+
+const blank = () =>
+  sharp({ create: { width: 8, height: 8, channels: 3, background: "black" } }).jpeg();
+
+/** Writes one built file, runs the check and returns what it found. */
+async function check(name: string, body: Buffer | string, media: Record<string, MediaEntry> = {}) {
+  const dir = await mkdtemp(path.join(root, "case-"));
+  const builtDir = path.join(dir, "dist");
+  const contentDir = path.join(dir, "content");
+  await mkdir(builtDir);
+  await mkdir(contentDir);
+  await writeFile(path.join(builtDir, name), body);
+  return checkPrivacy({ builtDir, contentDir, media, places });
+}
+
+const shoot = { photo: { file: "photo.jpg", origin: "us-shoot" } };
+
+test("a clean, listed image passes", async () => {
+  assert.deepEqual(await check("photo.a1b2.jpg", await blank().toBuffer(), shoot), []);
+});
+
+test("a photo that still holds GPS data fails", async () => {
+  const photo = await blank()
+    .withExif({ IFD3: { GPSLatitudeRef: "N", GPSLatitude: "1/1 2/1 3/1" } })
+    .toBuffer();
+  const problems = await check("photo.a1b2.jpg", photo, shoot);
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /exif/);
+});
+
+test("a video that still holds a location fails", async () => {
+  const clip = Buffer.concat([Buffer.from("ftypisom"), Buffer.from("©xyz+00.0+000.0/", "latin1")]);
+  const problems = await check("photo.mp4", clip, shoot);
+  assert.match(problems.join(), /location data/);
+});
+
+test("an image with no media entry fails", async () => {
+  assert.match((await check("other.jpg", await blank().toBuffer(), shoot)).join(), /no entry/);
+});
+
+test("a field image with no review fails", async () => {
+  const media = { photo: { file: "photo.jpg", origin: "field" } };
+  const image = await blank().toBuffer();
+  assert.match((await check("photo.jpg", image, media)).join(), /no privacy review/);
+  media.photo = { ...media.photo, privacyReviewedBy: "Test reviewer" } as MediaEntry;
+  assert.deepEqual(await check("photo.jpg", image, media), []);
+});
+
+test("an inline image can't dodge the review", async () => {
+  assert.match((await check("a.css", "a{src:url(data:image/png;base64,AA)}")).join(), /inline image/);
+});
+
+test("blocked places are caught in text and in file names", async () => {
+  assert.match((await check("a.html", "<p>A church in lahore.</p>")).join(), /Lahore/);
+  assert.match((await check("goa_trip.txt", "")).join(), /Goa/);
+});
+
+test("country names pass, and regions inside a country don't", () => {
+  assert.deepEqual(findPlaces("Pakistan, India, Nepal and Bhutan, in South Asia", places), []);
+  assert.deepEqual(findPlaces("A goal and a surat-like word: goals", buildPlaces({ a: ["Goa"] })), []);
+  assert.equal(findPlaces("A pastor in North India", places).length, 1);
+  assert.equal(findPlaces("north-east india", places).length, 1);
+});
