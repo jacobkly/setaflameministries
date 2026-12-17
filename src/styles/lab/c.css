@@ -1,10 +1,6 @@
 /* C · Vigil. Black, one column of quiet type, and light that only comes from candles. */
 @import "./shell.css" layer(shell);
 
-.header-name {
-  font-size: var(--size-h2);
-}
-
 .vigil {
   display: grid;
 }
