@@ -45,7 +45,7 @@ const enabled = map.served.filter(({ id }) => countries.some((country) => countr
     enabled.map(({ id }) => {
       const { at, line, size } = LABELS[id]!;
       return (
-        <g class:list={["label", { outside: line }]}>
+        <g class:list={["label", { outside: line }]} data-country={id}>
           {line && <path d={`M${line[0]} ${line[1]}L${line[2]} ${line[3]}`} />}
           <text x={at[0]} y={at[1]} font-size={size} text-anchor="middle">
             {countries.find((country) => country.id === id)!.data.name}
@@ -115,10 +115,13 @@ const enabled = map.served.filter(({ id }) => countries.some((country) => countr
     paint-order: stroke;
     font-family: var(--font-display);
     font-weight: var(--weight-display);
+    transition: stroke var(--duration-quick) var(--ease-move);
   }
 
-  .country.is-on ~ .label:not(.outside) text {
-    stroke: none;
+  /* A name inside its country keeps its outline, in the country's color: white while it's picked. */
+  .map:has(.country[data-country="pakistan"]:is(:hover, .is-on)) .label[data-country="pakistan"] text,
+  .map:has(.country[data-country="india"]:is(:hover, .is-on)) .label[data-country="india"] text {
+    stroke: var(--text);
   }
 
   .outside text {
