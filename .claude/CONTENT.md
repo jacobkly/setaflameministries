@@ -29,7 +29,7 @@ Rules for every word, name, number and picture on the site.
 
 ## Places
 
-The site names four countries: Pakistan, India, Nepal and Bhutan. Nothing below country level, and no “North India” either. The build checks `scripts/blocked-places.json`. That file holds public geography only. Never add a place where the ministry works, because the repo would then leak it.
+The site names four countries: Pakistan, India, Nepal and Bhutan. Nothing below country level, not even a region. The build checks `scripts/blocked-places.json`. That file holds public geography only. Never add a place where the ministry works, because the repo would then leak it.
 
 ## Privacy levels
 
@@ -58,8 +58,8 @@ Every image and video goes through `src/content/media.json`. Before a field phot
 
 The build strips nothing by itself. It fails if a built image still holds EXIF, XMP, IPTC or GPS data, or if a video holds a location. Images imported from `src/assets/` through Astro are re-encoded clean. Files in `public/` are copied as they are.
 
-## Funding discretion
+## Giving
 
-- Say what a gift accomplishes. Never say how money physically reaches the field: no transfers, couriers, partners' roles, banks or routes.
+- Say what a gift accomplishes, and nothing about how it's handled.
 - “100% goes to the mission” and “this gift builds Church #14” have to be literally true.
 - Never promise that a gift lands on a specific brick. Church gifts fill the building in order of construction, and the page says so.

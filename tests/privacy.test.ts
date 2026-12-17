@@ -71,6 +71,6 @@ test("blocked places are caught in text and in file names", async () => {
 test("country names pass, and regions inside a country don't", () => {
   assert.deepEqual(findPlaces("Pakistan, India, Nepal and Bhutan, in South Asia", places), []);
   assert.deepEqual(findPlaces("A goal and a surat-like word: goals", buildPlaces({ a: ["Goa"] })), []);
-  assert.equal(findPlaces("A pastor in North India", places).length, 1);
+  assert.equal(findPlaces("A village in East Nepal", places).length, 1);
   assert.equal(findPlaces("north-east india", places).length, 1);
 });

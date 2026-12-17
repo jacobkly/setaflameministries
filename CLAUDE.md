@@ -37,7 +37,7 @@ npm run check:pages -- /give --shots   # one page, with pictures in docs/screens
 - Static first. The only runtime piece is the Zeffy modal. No live totals and no click counting: what a church has raised is typed into `churchProjects.json` by hand, with the date.
 - $0. Free tools, self-hosted fonts with free licenses, no paid APIs or services.
 - No names, faces or places below country level for anyone in the field, unless the content files allow it.
-- The site never describes how money physically reaches the field.
+- About money, the site says what a gift accomplishes and nothing about how it's handled.
 - No third-party trackers. No secrets in the repo. The site doesn't need any.
 
 ## Content
