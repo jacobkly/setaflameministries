@@ -1,0 +1,40 @@
+{
+  "pakistan": {
+    "name": "Pakistan",
+    "enabled": true,
+    "wwlRank": 8,
+    "wwlYear": 2026,
+    "summary": "TODO: two or three sentences on Pakistan, approved by the leaders",
+    "workLine": "Frees families held in brick kilns by debt, and supports local pastors and evangelists.",
+    "statIds": [
+      "freed-from-slavery"
+    ]
+  },
+  "india": {
+    "name": "India",
+    "enabled": true,
+    "wwlRank": 12,
+    "wwlYear": 2026,
+    "summary": "TODO: two or three sentences on India, approved by the leaders",
+    "workLine": "Supports local pastors and evangelists sent to unreached people.",
+    "statIds": []
+  },
+  "nepal": {
+    "name": "Nepal",
+    "enabled": true,
+    "wwlRank": 46,
+    "wwlYear": 2026,
+    "summary": "TODO: two or three sentences on Nepal, approved by the leaders",
+    "workLine": "Supports local pastors and evangelists sent to unreached people.",
+    "statIds": []
+  },
+  "bhutan": {
+    "name": "Bhutan",
+    "enabled": true,
+    "wwlRank": 34,
+    "wwlYear": 2026,
+    "summary": "TODO: two or three sentences on Bhutan, approved by the leaders",
+    "workLine": "Supports local pastors and evangelists sent to unreached people.",
+    "statIds": []
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "people-reached": {
+    "label": "People reached through local outreach",
+    "value": 7000,
+    "suffix": "+",
+    "source": "TODO: leaders to confirm. For now this is the figure on the current website, checked 2026-12-16",
+    "asOf": "TODO: the date this was counted"
+  },
+  "salvations": {
+    "label": "Salvations",
+    "value": 1000,
+    "suffix": "+",
+    "source": "TODO: leaders to confirm. For now this is the figure on the current website, checked 2026-12-16",
+    "asOf": "TODO: the date this was counted"
+  },
+  "freed-from-slavery": {
+    "label": "Freed from slavery (TODO: people or families?)",
+    "value": 100,
+    "suffix": "+",
+    "source": "TODO: leaders to confirm. For now this is the figure on the current website, checked 2026-12-16",
+    "asOf": "TODO: the date this was counted",
+    "ministry": "freedom"
+  },
+  "church-plants": {
+    "label": "Church plants",
+    "value": 4,
+    "source": "TODO: leaders to confirm. For now this is the figure on the current website, checked 2026-12-16",
+    "asOf": "TODO: the date this was counted",
+    "ministry": "churches"
+  },
+  "countries-served": {
+    "label": "Countries",
+    "value": 4,
+    "source": "TODO: leaders to confirm. For now this is the figure on the current website, checked 2026-12-16",
+    "asOf": "TODO: the date this was counted"
+  },
+  "unreached-groups": {
+    "label": "Unreached people groups worldwide",
+    "value": 7400,
+    "suffix": "+",
+    "source": "Joshua Project, as quoted on the current website",
+    "asOf": "TODO: the date Joshua Project published this",
+    "ministry": "pastors"
+  },
+  "unreached-share": {
+    "label": "Of the world’s population lives in an unreached people group",
+    "value": 42,
+    "suffix": "%",
+    "source": "Joshua Project, as quoted on the current website",
+    "asOf": "TODO: the date Joshua Project published this",
+    "ministry": "pastors"
+  },
+  "little-gospel-access": {
+    "label": "Of Hindus, Muslims and Buddhists have little or no access to the gospel",
+    "value": 87,
+    "suffix": "%",
+    "source": "Joshua Project, as quoted on the current website",
+    "asOf": "TODO: the date Joshua Project published this",
+    "ministry": "pastors"
+  },
+  "unreached-people": {
+    "label": "People living in unreached people groups",
+    "value": 3,
+    "suffix": " billion",
+    "source": "Joshua Project, as quoted on the current website",
+    "asOf": "TODO: the date Joshua Project published this",
+    "ministry": "pastors"
+  }
+}
