@@ -1,5 +1,6 @@
 ---
 /** Every story. The two filters live in the address, so a filtered list can be shared. */
+import Choice from "../../components/Choice.astro";
 import Next from "../../components/Next.astro";
 import Opening from "../../components/Opening.astro";
 import Stories from "../../components/Stories.astro";
@@ -8,9 +9,17 @@ import { countries, ministries, stories } from "../../lib/content.ts";
 
 const used = (key: "ministry" | "country") => new Set(stories.map(({ data }) => data[key]));
 const filters = [
-  { key: "ministry", label: "Ministry", all: "Every ministry", entries: ministries },
-  { key: "country", label: "Country", all: "Every country", entries: countries },
+  { name: "ministry", label: "Ministry", all: "Every ministry", entries: ministries },
+  { name: "country", label: "Country", all: "Every country", entries: countries },
 ] as const;
+const choices = filters.map(({ name, label, all, entries }) => ({
+  name,
+  label,
+  options: [
+    { value: "", text: all },
+    ...entries.filter(({ id }) => used(name).has(id)).map(({ id, data }) => ({ value: id, text: data.name })),
+  ],
+}));
 ---
 
 <Base
@@ -28,21 +37,7 @@ const filters = [
 
   <section class="section split">
     <form class="filters" hidden>
-      {
-        filters.map(({ key, label, all, entries }) => (
-          <label>
-            {label}
-            <select name={key} autocomplete="off">
-              <option value="">{all}</option>
-              {entries
-                .filter(({ id }) => used(key).has(id))
-                .map(({ id, data }) => (
-                  <option value={id}>{data.name}</option>
-                ))}
-            </select>
-          </label>
-        ))
-      }
+      {choices.map((choice) => <Choice {...choice} />)}
       <p class="count" role="status"></p>
     </form>
     <div>
@@ -60,96 +55,53 @@ const filters = [
 
 <script>
   const form = document.querySelector<HTMLFormElement>(".filters")!;
-  const selects = [...form.querySelectorAll("select")];
+  const inputs = [...form.querySelectorAll("input")];
   const rows = [...document.querySelectorAll<HTMLElement>(".stories li")];
   const count = form.querySelector(".count")!;
   const empty = document.querySelector<HTMLElement>(".empty")!;
 
-  function show() {
+  function pick(name: string, value: string) {
+    const input = inputs.find((item) => item.name === name && item.value === value);
+    if (!input) return;
+    input.checked = true;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  form.addEventListener("change", () => {
+    const picked = inputs.filter(({ checked, value }) => checked && value);
     let shown = 0;
     for (const row of rows) {
-      row.hidden = !selects.every(({ name, value }) => !value || row.dataset[name] === value);
+      row.hidden = !picked.every(({ name, value }) => row.dataset[name] === value);
       if (!row.hidden) shown++;
     }
     empty.hidden = shown > 0;
     count.textContent = shown === 1 ? "1 story" : `${shown} stories`;
-  }
 
-  function read() {
-    const query = new URLSearchParams(location.search);
-    for (const select of selects) {
-      select.value = query.get(select.name) ?? "";
-      // An unknown value in the address leaves the select empty, so fall back to showing all.
-      if (select.selectedIndex < 0) select.value = "";
-    }
-    show();
-  }
-
-  function change() {
-    const query = new URLSearchParams(selects.filter(({ value }) => value).map(({ name, value }) => [name, value]));
+    const query = new URLSearchParams(picked.map(({ name, value }) => [name, value]));
     history.replaceState(null, "", query.size ? `?${query}` : location.pathname);
-    show();
-  }
-
-  form.addEventListener("change", change);
+  });
   form.addEventListener("submit", (event) => event.preventDefault());
   empty.querySelector("button")!.addEventListener("click", () => {
-    for (const select of selects) select.value = "";
-    change();
-    selects[0].focus();
+    for (const { name } of inputs.filter(({ value }) => !value)) pick(name, "");
+    form.querySelector("summary")!.focus();
   });
-  read();
+
+  // A shared address can have a pick in it. A value we don't know leaves everything on show.
+  const query = new URLSearchParams(location.search);
+  for (const { name } of inputs.filter(({ value }) => !value)) pick(name, query.get(name) ?? "");
   form.hidden = false;
 </script>
 
 <style>
   .filters {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-2);
     align-content: start;
   }
 
   .filters[hidden],
   .empty[hidden] {
     display: none;
-  }
-
-  label {
-    position: relative;
-    display: grid;
-    gap: var(--space-1);
-    font-size: var(--size-small);
-  }
-
-  select {
-    appearance: none;
-    width: 100%;
-    min-height: 3.75rem;
-    padding: 0 var(--space-6) 0 0;
-    border: 0;
-    border-bottom: 2px solid currentcolor;
-    background: var(--bg);
-    font-family: var(--font-display);
-    font-size: var(--size-h3);
-    font-weight: var(--weight-display);
-  }
-
-  /* The arrow, cut from orange. */
-  label::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    bottom: 1.5rem;
-    width: 1.25rem;
-    height: 0.75rem;
-    background: var(--accent);
-    clip-path: polygon(0 8%, 100% 0, 52% 100%);
-    pointer-events: none;
-  }
-
-  option {
-    font-family: var(--font-text);
-    font-size: var(--size-body);
   }
 
   .count {

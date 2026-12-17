@@ -326,6 +326,46 @@ async function checkGiving(chrome: Chrome, route: string) {
   return problems;
 }
 
+async function click(page: Page, selector: string) {
+  const [x, y] = await page.evaluate<number[]>(`(() => {
+    const item = document.querySelector(${JSON.stringify(selector)});
+    item.scrollIntoView({ block: "center", behavior: "instant" });
+    const box = item.getBoundingClientRect();
+    return [box.x + box.width / 2, box.y + box.height / 2];
+  })()`);
+  const event = { x, y, button: "left", clickCount: 1 };
+  await page.send("Input.dispatchMouseEvent", { type: "mousePressed", ...event });
+  await page.send("Input.dispatchMouseEvent", { type: "mouseReleased", ...event });
+  await sleep(120);
+}
+
+/** Every choice in a drop-down can be picked with the mouse. The list then closes and shows the pick. */
+async function checkChoices(chrome: Chrome, route: string) {
+  const problems: string[] = [];
+  for (const width of [375, 1440]) {
+    const { page } = await visit(chrome, route, { width, reduced: true });
+    const lists = await page.evaluate<string[][]>(`[...document.querySelectorAll(".choice")].map((choice, i) => {
+      choice.id = "choice-" + i;
+      return [...choice.querySelectorAll("label")].map((item) => item.textContent.trim());
+    })`);
+    for (const [i, names] of lists.entries()) {
+      // Backwards, because the first one is picked from the start.
+      for (const [j, name] of [...names.entries()].reverse()) {
+        await click(page, `#choice-${i} summary`);
+        await click(page, `#choice-${i} label:nth-child(${j + 1})`);
+        const picked = await page.evaluate<boolean>(`(() => {
+          const choice = document.querySelector("#choice-${i}");
+          return !choice.open && choice.querySelector(".value").textContent === ${JSON.stringify(name)} &&
+            document.activeElement === choice.querySelector("summary");
+        })()`);
+        if (!picked) problems.push(`${width} px: a click doesn't pick ${name}`);
+      }
+    }
+    await page.close();
+  }
+  return problems;
+}
+
 /** The bar leaves on the way down and is back after the first scroll up. */
 async function checkHeader(chrome: Chrome, route: string) {
   const { page } = await visit(chrome, route, { width: 375 });
@@ -373,6 +413,7 @@ async function work() {
         "without motion or JavaScript": await checkStill(chrome, route),
         keyboard: await checkKeyboard(chrome, route),
         giving: await checkGiving(chrome, route),
+        choices: await checkChoices(chrome, route),
         header: await checkHeader(chrome, route),
       };
       if (shots) await shoot(chrome, route);
