@@ -30,6 +30,8 @@ All of them are in `src/styles/tokens.css`. The print scripts read their three i
 ## Layout
 
 - Titles are big enough to be the picture. They're sized from their longest word (`longestWord`), so a word never runs out of its column.
+- Phones come first. The first screen shows the title, what it's about and the picture. No print or map is ever taller than the screen, however wide it is.
+- A title that's a link carries an arrow (`WithArrow.astro`), so people see it opens something without hovering over it.
 - Edges between black and orange are cut, never straight. The shapes come from `src/lib/cuts.ts`.
 - Words that sit on a print get an uncut black strip behind them, like the key block of a real print.
 - No cards and no boxes around content. Thin rules and space separate things.
@@ -47,8 +49,8 @@ All of them are in `src/styles/tokens.css`. The print scripts read their three i
 ## Imagery
 
 - The prints are drawn by our own scripts in `scripts/art/`. Each one has a single light (a lamp, a fire, the sun, a door), and the orange ink spreads out from it in rays.
-- People in the prints are silhouettes. No faces, and no landmark that could point to a place.
-- Only the US team has faces: portraits engraved from their own photos, black and paper on flat orange.
+- People in the prints are silhouettes. No faces, and no landmark that could point to a place. The four country pictures are the exception: each shows one thing the whole country is known for, such as the Taj Mahal, and never anything near the work.
+- Only the US team has faces: portraits cut from their own photos as flat shapes, black and paper on flat orange.
 - One photo treatment (crop, grade, grain) for all field photos. Sensitive photos get a duotone or a crop to hands, backs or landscape.
 - US shoots provide flame and ember video loops, material textures, and hands and objects.
 - AI illustration is allowed only for scenes, textures and landscapes, never as a realistic depiction of a real beneficiary, and is always captioned “Illustration”.
