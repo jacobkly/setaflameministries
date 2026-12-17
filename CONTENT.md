@@ -1,0 +1,64 @@
+# CONTENT.md
+
+Rules for every word, name, number and picture on the site.
+
+## Voice
+
+- Plain, warm and direct. Written the way the leaders talk, edited only for grammar.
+- One person before a statistic. Open with a person or a family, then give the number as context.
+- Say what a gift does: “Free a family”, “Stand with a pastor”.
+- Tell hard things truthfully and with restraint. State harm in measured words. Never describe an assault, and never illustrate or reenact abuse.
+- Show people with dignity. Every “before” is paired with an “after”.
+- Put a short content note before any detailed testimony (`contentNote: true`).
+
+## Facts
+
+- Never invent a number, a name, a place or a quote.
+- An unknown fact is written as `TODO: what is missing`, and the page shows it. `npm run check:launch` lists them all.
+- Every stat needs a `source` and an `asOf` date. The current figures come from the old website and carry a temporary source until the leaders confirm them.
+- A story that isn't ready uses lorem ipsum with `placeholder: true`. Never write a made-up story that reads like a real one.
+- The ministry isn't ECFA accredited, so never imply it.
+
+## Names
+
+- The ministry is **Set Aflame Ministries**, or **Set Aflame** for short. The line is “Setting a flame in the darkest of places”.
+- Leaders' names follow `src/content/leaders/`. Open spellings have a TODO there.
+- Pastors, partners, converts and freed families never appear under their real names unless their content file allows it. No surnames, and no church names for them.
+- Mark a changed name with an asterisk and add: “Names marked \* have been changed for security reasons.”
+
+## Places
+
+The site names four countries: Pakistan, India, Nepal and Bhutan. Nothing below country level, and no “North India” either. The build checks `scripts/blocked-places.json`. That file holds public geography only. Never add a place where the ministry works, because the repo would then leak it.
+
+## Privacy levels
+
+Pick the most protective level that's true. When in doubt, use `anonymous`.
+
+| Level | Use for | What the page shows |
+| --- | --- | --- |
+| `public` | The US team only | Name and photo |
+| `name-changed` | Someone in the field who agreed to be shown | A changed name with an asterisk, plus the note above |
+| `anonymous` | Everyone else | No name. Illustration or representative image only |
+
+Only `anonymous` media can be published without recorded consent. People from Muslim or Hindu backgrounds who came to faith are never shown identifiably.
+
+## Photo review checklist
+
+Every image and video goes through `src/content/media.json`. Before a field photo is published, a person checks it and adds their name as `privacyReviewedBy` with the date.
+
+- [ ] No recognizable face, unless consent is recorded
+- [ ] No flag, sign, shop name, school name, uniform, landmark or license plate
+- [ ] Nothing readable, including papers, screens and T-shirts
+- [ ] Nothing in a window or background that gives away the place
+- [ ] A clean crop or a duotone, never pixelation
+- [ ] The file name says nothing about who or where
+- [ ] The caption doesn't hint at the place
+- [ ] A photo staged in the US is marked `us-shoot` and never captioned as a field photo
+
+The build strips nothing by itself. It fails if a built image still holds EXIF, XMP, IPTC or GPS data, or if a video holds a location. Images imported from `src/assets/` through Astro are re-encoded clean. Files in `public/` are copied as they are.
+
+## Funding discretion
+
+- Say what a gift accomplishes. Never say how money physically reaches the field: no transfers, couriers, partners' roles, banks or routes.
+- “100% goes to the mission” and “this gift builds Church #14” have to be literally true.
+- Never promise that a gift lands on a specific brick. Church gifts fill the building in order of construction, and the page says so.
