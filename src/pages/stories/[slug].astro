@@ -15,17 +15,19 @@ const { Content } = await render(story);
 const work = ministry(story.data.ministry);
 const changed = privacyLevel === "name-changed";
 const print = mediaIds[0] ?? countries.find(({ id }) => id === country)!.data.heroMediaId;
+const about = placeholder ? "a placeholder, not a real story" : `a story from ${countryName(country)}, told with consent`;
+const longest = Math.max(...title.split(" ").map((word) => word.length));
 const more = stories.filter(({ id }) => id !== story.id).slice(0, 3);
 ---
 
 <Base
   title={title}
-  description={placeholder ? "A placeholder, not a real story." : `A story from ${countryName(country)}, told with consent.`}
+  description={`“${title}”, ${about}.`}
   share={print}
 >
   <article>
     <header class="top">
-      <h1>{title}</h1>
+      <h1 style={{ "--longest": longest }}>{title}</h1>
       <ul class="facts">
         {displayName && <li>Told by {displayName}{changed && "*"}</li>}
         <li><a href={`/work/${work.id}`}>{work.data.name}</a></li>
@@ -74,6 +76,7 @@ const more = stories.filter(({ id }) => id !== story.id).slice(0, 3);
 
   h1 {
     max-width: 13ch;
+    font-size: min(var(--size-h1), calc((100vw - 2 * var(--gutter)) / var(--longest) / 0.48));
   }
 
   .facts {
