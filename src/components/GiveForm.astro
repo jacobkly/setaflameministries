@@ -3,12 +3,13 @@
  * The pop-up that a Give button opens, with Zeffy's form in it. Nothing from Zeffy loads before
  * that. Without JavaScript the button is a plain link to the same form on zeffy.com.
  */
+import { settings } from "../lib/content.ts";
 ---
 
 <dialog class="give-form" aria-labelledby="give-form-title" data-lenis-prevent>
   <div class="bar">
     <h2 id="give-form-title">Give</h2>
-    <a target="_blank" rel="noopener">Open it on zeffy.com</a>
+    <a href={settings.generalFundUrl} target="_blank" rel="noopener">Open it on zeffy.com</a>
     <button type="button" autofocus>Close</button>
   </div>
   <div class="form">
