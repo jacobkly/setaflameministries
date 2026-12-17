@@ -32,6 +32,7 @@ const organization = {
   "@type": "NGO",
   name: settings.legalName,
   url: Astro.site,
+  logo: new URL("/logo.svg", Astro.site),
   email: settings.email,
   sameAs: [settings.instagramUrl],
   taxID: known(settings.ein),
@@ -55,7 +56,6 @@ const organization = {
     <meta property="og:image" content={new URL(image.src, Astro.site)} />
     <meta property="og:image:alt" content={picture.alt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- A flame that stands in until we have the logo. -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(organization)} />
     <slot name="head" />

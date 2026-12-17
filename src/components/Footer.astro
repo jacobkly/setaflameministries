@@ -35,7 +35,10 @@ const groups = [
 ---
 
 <footer class="footer">
-  <p class="display line">Setting a flame in the darkest of places</p>
+  <div class="sign">
+    <img src="/logo.svg" width="772" height="1200" alt="" loading="lazy" />
+    <p class="display line">Setting a flame in the darkest of places</p>
+  </div>
   <nav aria-label="All pages">
     {
       groups.map(({ title, links }) => (
@@ -77,6 +80,17 @@ const groups = [
     gap: var(--space-6);
     padding: var(--space-8) var(--gutter) var(--space-4);
     font-size: var(--size-small);
+  }
+
+  .sign {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .sign img {
+    width: auto;
+    height: calc(var(--size-h2) * 3);
   }
 
   .line {
@@ -130,7 +144,7 @@ const groups = [
       padding-top: var(--space-12);
     }
 
-    .line,
+    .sign,
     nav {
       grid-column: 1;
     }
