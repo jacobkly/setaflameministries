@@ -76,18 +76,6 @@ export function findProblems(collections: Collections): string[] {
     }
   }
 
-  const campaigns = new Map<string, string>();
-  for (const { id, data } of collections.churchProjects ?? []) {
-    if (isTodo(data.zeffyCampaignId)) continue;
-    const other = campaigns.get(data.zeffyCampaignId);
-    if (other) {
-      problems.push(
-        `churchProjects/${id} and churchProjects/${other} share zeffyCampaignId ${data.zeffyCampaignId}`,
-      );
-    }
-    campaigns.set(data.zeffyCampaignId, id);
-  }
-
   // The parts of a building have to add up to the goal, or the drawing would lie about what is left.
   for (const { id, data } of collections.churchProjects ?? []) {
     const total = projectParts(data, collections.buildingComponents ?? []).reduce(

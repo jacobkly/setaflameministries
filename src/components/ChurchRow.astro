@@ -32,7 +32,7 @@ const STATUS = {
           <ChurchDrawing
             id={`row-${id}`}
             tier={data.tier}
-            parts={fundParts(parts, data.amountRaisedAtBuildUsd)}
+            parts={fundParts(parts, data.raisedUsd)}
             finished={finished}
             copy={!finished}
           />
@@ -48,13 +48,13 @@ const STATUS = {
             <p class="raised">{usd(data.goalUsd)}, paid in full</p>
           ) : (
             <p class="raised">
-              {usd(data.amountRaisedAtBuildUsd)} of {usd(data.goalUsd)}
+              {usd(data.raisedUsd)} of {usd(data.goalUsd)}
             </p>
           )}
           {!finished && (
             <p class="note">
               {data.status === "funding"
-                ? `${usd(leftToRaise(data.goalUsd, data.amountRaisedAtBuildUsd))} to go`
+                ? `${usd(leftToRaise(data.goalUsd, data.raisedUsd))} to go`
                 : STATUS[data.status]}
             </p>
           )}

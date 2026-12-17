@@ -1,5 +1,4 @@
 # The edge network, the tunnel and Watchtower already run on the server.
-# The totals service joins this file in M3, when church projects need live progress.
 services:
   setaflame-web:
     image: ghcr.io/jacobkly/setaflame-web:latest

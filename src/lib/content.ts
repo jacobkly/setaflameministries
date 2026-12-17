@@ -83,9 +83,3 @@ export const churches = (await getCollection("churchProjects")).map((entry) => (
 }));
 /** The parts of a church of one size, before anyone has given to it. */
 export const tierParts = (tier: number) => projectParts({ tier }, components);
-
-/** The day this version of the site was built, where the ministry is. Totals are only as fresh as this. */
-export const builtAt = new Intl.DateTimeFormat("en-US", {
-  dateStyle: "long",
-  timeZone: "America/Los_Angeles",
-}).format(new Date());

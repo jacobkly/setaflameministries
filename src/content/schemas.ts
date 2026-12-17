@@ -125,7 +125,6 @@ export const churchProject = z.strictObject({
   believers: z.number().int().positive(),
   tier,
   goalUsd: usd,
-  zeffyCampaignId: text,
   zeffyFormUrl: orTodo(zeffyFormUrl),
   componentOverrides: z
     .array(
@@ -137,8 +136,9 @@ export const churchProject = z.strictObject({
     )
     .optional(),
   status: z.enum(["waiting", "funding", "building", "complete"]),
-  /** Always filled in, so a missing total can never show up as $0. */
-  amountRaisedAtBuildUsd: z.number().nonnegative(),
+  /** Typed in by hand from Zeffy, with the day it was read. The page shows both. */
+  raisedUsd: z.number().nonnegative(),
+  raisedAsOf: isoDate,
   mediaIds: z.array(id),
   updates: z.array(z.strictObject({ date: isoDate, body: text })),
   sample,

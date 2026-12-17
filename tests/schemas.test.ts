@@ -86,33 +86,13 @@ test("references must point at something real", () => {
   assert.equal(findProblems({ ministries, stats: [{ id: "missing", data: {} }] }).length, 0);
 });
 
-test("two church projects can't share a Zeffy campaign", () => {
-  const project = { country: "india", mediaIds: [], zeffyCampaignId: "abc", goalUsd: 0 };
-  const problems = findProblems({
-    countries: [{ id: "india", data: { statIds: [] } }],
-    churchProjects: [
-      { id: "one", data: project },
-      { id: "two", data: project },
-    ],
-  });
-  assert.equal(problems.length, 1);
-  assert.match(problems[0], /share zeffyCampaignId/);
-});
-
-test("two unfinished projects can both have a TODO campaign", () => {
-  const data = { country: "india", mediaIds: [], zeffyCampaignId: "TODO: campaign id", goalUsd: 0 };
-  const countries = [{ id: "india", data: { statIds: [] } }];
-  const churchProjects = [{ id: "one", data }, { id: "two", data }];
-  assert.deepEqual(findProblems({ countries, churchProjects }), []);
-});
-
 test("the parts of a church have to add up to its goal", () => {
   const buildingComponents = [
     { id: "walls", data: { tier: 2000, priceUsd: 600, constructionOrder: 2 } },
     { id: "foundation", data: { tier: 2000, priceUsd: 400, constructionOrder: 1 } },
     { id: "benches", data: { tier: 10000, priceUsd: 900, constructionOrder: 1 } },
   ];
-  const project = { country: "india", mediaIds: [], zeffyCampaignId: "a", tier: 2000, goalUsd: 1000 };
+  const project = { country: "india", mediaIds: [], tier: 2000, goalUsd: 1000 };
   const problems = (data: object) =>
     findProblems({
       countries: [{ id: "india", data: { statIds: [] } }],

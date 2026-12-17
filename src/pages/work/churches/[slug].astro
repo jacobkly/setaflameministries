@@ -4,7 +4,7 @@ import Copy from "../../../components/Copy.astro";
 import Give from "../../../components/Give.astro";
 import Next from "../../../components/Next.astro";
 import Base from "../../../layouts/Base.astro";
-import { builtAt, churches, countryName, date, usd } from "../../../lib/content.ts";
+import { churches, countryName, date, usd } from "../../../lib/content.ts";
 import { cutTop } from "../../../lib/cuts.ts";
 import { fundParts, leftToRaise } from "../../../lib/funding.ts";
 
@@ -12,8 +12,7 @@ export const getStaticPaths = () =>
   churches.map((church) => ({ params: { slug: church.id }, props: { church } }));
 
 const { data, id, parts } = Astro.props.church;
-const { displayName, goalUsd, believers, zeffyFormUrl, updates, sample } = data;
-const raised = data.amountRaisedAtBuildUsd;
+const { displayName, goalUsd, raisedUsd: raised, raisedAsOf, believers, zeffyFormUrl, updates, sample } = data;
 const left = leftToRaise(goalUsd, raised);
 const place = countryName(data.country);
 const HEADINGS = {
@@ -43,7 +42,7 @@ const HEADINGS = {
       <div class="total">
         <h2>{HEADINGS[data.status]}</h2>
         <p><strong>{usd(raised)} raised of {usd(goalUsd)}.</strong> Gifts to this church fill the building in order of construction.</p>
-        <p class="note">Total from {builtAt}.</p>
+        <p class="note">As of {date(raisedAsOf)}.</p>
         {left > 0 && <Give form={zeffyFormUrl} label={`Give to ${displayName}`} />}
       </div>
     </Builder>
