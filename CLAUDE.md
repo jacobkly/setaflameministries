@@ -10,7 +10,7 @@ The new setaflameministries.org: a static, story-first Astro site that turns vis
 - [.claude/CONTENT.md](.claude/CONTENT.md): voice, names, places, privacy levels, photo review and funding discretion.
 - `docs/` is local and not in git. `docs/prd.md` is the source of truth. If it's silent or unclear, ask.
 
-**Now:** the style is picked (block print) and every page is built, with made-up numbers and visible TODOs where facts are missing. Next: real content from the leaders, then the churches' own Zeffy forms, and launch. The site stays `noindex` until launch.
+**Now:** the style is picked (block print) and every page is built, with made-up numbers and visible TODOs where facts are missing. Next: real content from the leaders, then the real Zeffy forms, and launch. The site stays `noindex` until launch.
 
 ## Commands
 
@@ -31,10 +31,10 @@ npm run check:pages -- /give --shots   # one page, with pictures in docs/screens
 - Use tokens only. No raw hex values, font names or pixel radii outside the tokens file.
 - Never invent a name, a place or a quote. Use the content files or leave a visible TODO. Made-up numbers are allowed until launch, only with `sample: true`.
 - Every new image goes through `media` with a privacy level and an origin.
-- Every component gets built for 375, 768 and 1440 px, keyboard use and reduced motion before it's done.
+- Every component gets built for 375, 768 and 1440 px (phones first), keyboard use and with the animations off before it's done.
 - No new runtime dependencies without a note below explaining why.
 - Plain Astro components and TypeScript. No React, no Next.js.
-- Static first. The only runtime piece is the Zeffy modal. No live totals and no click counting: what a church has raised is typed into `churchProjects.json` by hand, with the date.
+- Static first. The only runtime piece is the Zeffy modal. No live totals and no click counting. The site doesn't list churches being built: nobody keeps that up to date.
 - $0. Free tools, self-hosted fonts with free licenses, no paid APIs or services.
 - No names, faces or places below country level for anyone in the field, unless the content files allow it.
 - About money, the site says what a gift accomplishes and nothing about how it's handled.
@@ -45,7 +45,7 @@ npm run check:pages -- /give --shots   # one page, with pictures in docs/screens
 - Schemas are in `src/content/schemas.ts`. References between files are checked in `src/content/integrity.ts`, which the base layout runs on every page.
 - JSON collections are objects keyed by id, not arrays.
 - `TODO: …` is allowed while building. An empty or missing field never is.
-- `sample: true` marks a made-up number or church. The page says so, and `check:launch` fails on it.
+- `sample: true` marks a made-up number. The page says so, and `check:launch` fails on it.
 
 ## Prints
 

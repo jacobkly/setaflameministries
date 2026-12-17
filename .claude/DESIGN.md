@@ -1,59 +1,116 @@
 # DESIGN.md
 
-The style is **block print**: two flat inks on black that look cut by hand, and light made by cutting the black away. It was picked from three in December 2026.
+The style is **block print**: two flat inks on black that look cut by hand, and light made by cutting the black away. This file says what it is, where it came from and how each part is made, so anyone can carry it on or build it again.
 
-## Fixed inputs
+## How it was chosen
 
-- **Idea:** a flame in the darkest of places. The site starts dark and warms as the visitor scrolls.
-- **Palette:** black and fire orange. Warm near-black backgrounds, off-white text, and one flat fire orange. No gradients and no glows. Every text pair passes WCAG AA.
-- **Shape:** sharp, not rounded. Corner radius 0 to 2 px, crisp rules, angular cuts. No pill buttons.
-- **Type:** one expressive display face plus one text face, both sharp. Big Shoulders at its heaviest for titles and numbers, set like wood type. Piazzolla for text. Free licenses only, self-hosted, at most 4 font files on first load.
-- **Breakpoints:** 375, 768, 1024 and 1440 px. Phone, tablet and desktop each get their own composition.
+In December 2026 one page, the home page, was built in three styles:
 
-## Anchor references
+- **A · Afterglow:** light as atmosphere. Wide type over a slow, soft fire.
+- **B · Block print:** light as a cut. Two flat inks on black, and the orange grows from one lamp until it fills the picture.
+- **C · Vigil:** light as a point. Black, one column of quiet type, and a single small flame.
+
+B won. It felt made by a person, not a template, and it has no gradients or glows, so it can't drift into the look every AI-made site has. Everything since has been checked against one question: could this have been cut into a block of wood and printed?
+
+## The idea
+
+- **A flame in the darkest of places.** Every page starts dark and gets warmer as you scroll. Light is never painted on. It's what's left where the black was cut away.
+- **One light per picture:** a lamp, a fire, the sun, a door. The orange spreads out from it in rays, and the rays always fit the picture because they start at its light.
+- **The words are the picture too.** Titles are set huge and heavy, like wood type, and lie over the prints.
+
+## References
 
 | Reference | Used for |
 | --- | --- |
+| Woodcuts, linocuts and wood engravings | The prints: gouge strokes, two inks, light made by how wide the cuts are |
+| Wood type posters | Titles: tall, heavy, tightly set, the size of the picture |
 | [The Spark](https://spark.ethanchiu.io/) | Home |
 | [A life in storeys](https://javaee.solutions/) | Church builder |
 | [Holodomor 1932–1933](https://holodomorhall.org/) | Freedom |
 | [sakazuki](https://sakazuki.io/) | Palette and type |
 
+## Fixed inputs
+
+- **Palette:** black and fire orange. Warm near-black backgrounds, off-white text, and one flat fire orange. No gradients and no glows. Every text pair passes WCAG AA.
+- **Shape:** sharp, not rounded. Corner radius 0 to 2 px, crisp rules, angular cuts. No pill buttons.
+- **Type:** Big Shoulders at its heaviest for titles and numbers, set like wood type. Piazzolla for text. Free licenses only, self-hosted, at most 4 font files on first load.
+- **Breakpoints:** 375, 768, 1024 and 1440 px. Phone, tablet and desktop each get their own composition. Phones come first: most visitors use one.
+
 ## Tokens
 
-All of them are in `src/styles/tokens.css`. The print scripts read their three inks from there too, so after changing `--bg`, `--text` or `--accent` the prints have to be drawn again.
+All of them are in `src/styles/tokens.css`, and nothing outside it holds a raw color, font name or radius. The print scripts read their three inks from there too, so after changing `--bg`, `--text` or `--accent` the prints have to be drawn again.
 
-- Buttons on the accent use `--on-accent` (near-black). Off-white on orange fails AA.
-- Orange sections use `--bg-warm` with `--on-warm` text. Use one or two on a page, for the gift or the next step.
+| Token | What it's for |
+| --- | --- |
+| `--bg` | The black of the block. Every page starts on it |
+| `--text` | The paper. Text, and the white ink of the prints |
+| `--accent` | The fire orange. One ink, never a tint or a gradient |
+| `--text-muted`, `--border` | Notes, sources and rules |
+| `--on-accent`, `--on-warm` | Near-black text on orange. Off-white on orange fails AA |
+| `--flame` | The small flame shape, used as a mark |
+| `--ease-move` | `steps(6)`: motion moves in pulls, never glides |
+
+- Orange sections (`.fire`, `--bg-warm`) are for the gift or the next step. One or two on a page.
 - A new text and background pair goes into `PAIRS` in `scripts/check-contrast.ts` first.
 
 ## Layout
 
 - Titles are big enough to be the picture. They're sized from their longest word (`longestWord`), so a word never runs out of its column.
-- Phones come first. The first screen shows the title, what it's about and the picture. No print or map is ever taller than the screen, however wide it is.
-- A title that's a link carries an arrow (`WithArrow.astro`), so people see it opens something without hovering over it.
-- Edges between black and orange are cut, never straight. The shapes come from `src/lib/cuts.ts`.
-- Words that sit on a print get an uncut black strip behind them, like the key block of a real print.
+- The first screen shows the title, what the page is about and the picture. No print or map is ever taller than the screen, however wide it is. A print is cropped around its light, so the light stays put at any size.
+- Titles lie over the prints, on phones as much as on computers. Words on a print get an uncut black strip behind them (`.on-print`), like the key block of a real print, so they stay readable.
+- Edges between black and orange are cut, never straight. The shapes come from `src/lib/cuts.ts`, from a seed, so they stay the same on every build.
 - No cards and no boxes around content. Thin rules and space separate things.
-- A dashed box means something is still missing. Don't use dashes for anything else, except parts of a church that aren't paid for yet.
+- A title that's a link carries an arrow (`WithArrow.astro`), so people see it opens something without hovering over it.
+- A dashed box means something is still missing. Don't use dashes for anything else.
+
+## Finding your way
+
+Many pages look alike, so the site always says where you are.
+
+- **Header:** "Set Aflame Ministries" top left, Give top right, always. It hides as you scroll down and comes back as you scroll up.
+- **Trail** (`Trail.astro`): under the header on phones and tablets. A back link to the page above, and where you are, with a small flame. On computers the main links underline the section you're in.
+- **Menu** (`Menu.astro`): on phones, an orange sheet torn down its left side that slides in from the right, with the figure carrying the lamp cut out at the bottom and the page you're on marked by a flame.
+- **Sideways links** (`Others.astro`): at the end of a ministry, country or story, the others of the same kind.
+
+## Panels
+
+All panels are popovers or dialogs, so they work with the keyboard and close with Escape, and the page behind goes dark.
+
+- **Drawers** (`Sheet.astro`): on phones they come up from the bottom, with a grab line you can pull down to close. On computers they're a pop-up in the middle. Used for countries on the map and the leaders' stories.
+- **Drop-down** (`Choice.astro`): an orange sheet that hangs from its button with a torn lower edge.
+- **Give** (`GiveForm.astro`): Zeffy's form in our own dialog. See CLAUDE.md.
 
 ## Motion
 
-- GSAP with ScrollTrigger for scroll scenes. Lenis for smooth scroll on desktop only.
-- Motion carries meaning: light spreading, a building rising, a counter reaching a real number. No generic fade-up on every section.
-- `prefers-reduced-motion` turns off Lenis, scroll scenes and counters, and shows final states.
-- Without JavaScript, every page shows its final state too.
-- Motion is stepped, like pulls of a print: `--ease-move`, with `--duration-quick` for hovers and `--duration-scene` for scenes.
-- Build the finished state first. Scenes start only through `startMotion()` in `src/lib/motion.ts`.
+- GSAP with ScrollTrigger for scroll scenes. Lenis for smooth scroll on computers with a mouse.
+- Motion carries meaning: light spreading, a wall rising, a church being built, a counter reaching a real number. No fade-up on every section.
+- Motion is stepped, like pulls of a print: `--ease-move` and `steps()`, with `--duration-quick` for hovers, `--duration-panel` for panels and `--duration-scene` for scenes.
+- **Animations play for everyone**, also when the computer asks for less motion, because the site is the story. The footer has a button to turn them off. It sets `localStorage.motion = "off"`, and `<html data-still>` then stops every animation and transition. Lenis alone still follows the system setting, because it moves the whole page.
+- Build the finished state first. Scenes start only through `startMotion()` in `src/lib/motion.ts`. Without JavaScript or with the animations off, every page shows its finished state.
+
+## Loading
+
+Nothing waits behind a grey bar or a spinner.
+
+- Pages are fetched ahead when their links come into view, so most open at once.
+- Between pages the new one is pulled up over the old one with a torn edge and a line of orange ink (a cross-document view transition in `base.css`).
+- While something is still on its way, a flame catches and grows (`.kindling`, frames in `src/lib/flame.ts`): grey first, then the orange climbs up through it, and it flickers until it's done. It burns at a print's light until the picture arrives, in the Give dialog until Zeffy's form is there, and over the page when the next page takes longer than 350 ms.
 
 ## Imagery
 
-- The prints are drawn by our own scripts in `scripts/art/`. Each one has a single light (a lamp, a fire, the sun, a door), and the orange ink spreads out from it in rays.
-- People in the prints are silhouettes. No faces, and no landmark that could point to a place. The four country pictures are the exception: each shows one thing the whole country is known for, such as the Taj Mahal, and never anything near the work.
-- Only the US team has faces: portraits engraved from their own photos, black and paper on flat orange.
-- One photo treatment (crop, grade, grain) for all field photos. Sensitive photos get a duotone or a crop to hands, backs or landscape.
-- US shoots provide flame and ember video loops, material textures, and hands and objects.
-- AI illustration is allowed only for scenes, textures and landscapes, never as a realistic depiction of a real beneficiary, and is always captioned “Illustration”.
+- **Prints** are drawn by our own scripts in `scripts/art/`. `engrave.py` is a small wood engraver: every mark is a gouge stroke along a direction field, with tapered ends and a hand wobble, and light is only how wide and close the cuts are. Each scene is in a `scenes_*.py` file. The orange ink is printed by growing rays from the light, so the page can print it in front of you.
+- **People** in the prints are silhouettes. No faces, and nothing that could point to a place. The four country prints are the exception: each shows one thing the whole country is known for, such as the Taj Mahal, and never anything near the work.
+- **Portraits:** only the US team has faces. They're engraved from their own photos by `portraits.py`, with all their cut lines, black and paper on flat orange. The face is never redrawn, only turned into cuts.
+- **The map and the church** are drawn while the site builds (`src/lib/map.ts`, `src/lib/church-drawing.ts`), in the same strokes.
+- **Captions:** a print that stays is just a picture, with no label. Only a print that stands in for a real person or their story says so: "Illustration", or "Still to add: a picture for the real story".
+- **Photos** from the field, once there are any: one treatment (crop, grade, grain) for all, a duotone or a crop to hands, backs or landscape for sensitive ones, and the review in CONTENT.md.
+
+## Tried and dropped
+
+- Flat portraits with fewer lines. They lost the likeness. Keep every cut.
+- An "Illustration" tag on every print. It read as if a picture was still missing.
+- Grey loading bars and skeletons. The growing flame replaced them.
+- Animations that stopped whenever the computer asked for less motion. Most visitors never saw them.
 
 ## Banned patterns
 

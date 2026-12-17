@@ -61,5 +61,5 @@ The build strips nothing by itself. It fails if a built image still holds EXIF, 
 ## Giving
 
 - Say what a gift accomplishes, and nothing about how it's handled.
-- “100% goes to the mission” and “this gift builds Church #14” have to be literally true.
-- Never promise that a gift lands on a specific brick. Church gifts fill the building in order of construction, and the page says so.
+- “100% goes to the mission” has to be literally true.
+- Never promise that a gift lands on a specific brick or church. The builder shows what a gift pays for, not which building it goes to.
