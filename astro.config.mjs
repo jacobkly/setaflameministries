@@ -5,7 +5,8 @@ export default defineConfig({
   site: "https://www.setaflameministries.org",
   output: "static",
   trailingSlash: "ignore",
-  build: { format: "directory" },
+  // A page's styles are a few small files. In the page itself they don't hold up the first paint.
+  build: { format: "directory", inlineStylesheets: "always" },
   integrations: [sitemap({ filter: (page) => !page.includes("/newsletter/thanks") })],
   devToolbar: { enabled: false },
   // Inlined images would skip the media review in scripts/check-privacy.ts.
