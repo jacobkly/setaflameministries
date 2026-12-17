@@ -5,7 +5,7 @@ church: "Messenger of Truth, Lake Stevens, WA"
 core: false
 board: false
 bioShort: "Ruvim grew up in a Slavic family and church in Washington State. He started out sharing the gospel on local streets. He also built a background in business, and a missions trip to Pakistan brought the two together in our team."
-portraitId: "TODO: portrait from the US shoot"
+portraitId: ruvim-kravchuk
 order: 6
 source: "About page on the current website, checked 2026-12-16"
 note: "TODO: confirm whether this is the Ruvim Borovets on the board list"

@@ -48,8 +48,9 @@ All of them are in `src/styles/tokens.css`. The print scripts read their three i
 
 - The prints are drawn by our own scripts in `scripts/art/`. Each one has a single light (a lamp, a fire, the sun, a door), and the orange ink spreads out from it in rays.
 - People in the prints are silhouettes. No faces, and no landmark that could point to a place.
+- Only the US team has faces: portraits engraved from their own photos, black and paper on flat orange.
 - One photo treatment (crop, grade, grain) for all field photos. Sensitive photos get a duotone or a crop to hands, backs or landscape.
-- US shoots provide flame and ember video loops, material textures, hands and objects, and leader portraits on one plain dark wall with the same window light.
+- US shoots provide flame and ember video loops, material textures, and hands and objects.
 - AI illustration is allowed only for scenes, textures and landscapes, never as a realistic depiction of a real beneficiary, and is always captioned “Illustration”.
 
 ## Banned patterns

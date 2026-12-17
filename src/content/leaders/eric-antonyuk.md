@@ -5,7 +5,7 @@ church: "Living Hope Church NW, Kent, WA"
 core: false
 board: false
 bioShort: "Eric was healed of a childhood kidney cancer. At 17 God called him into ministry, and he served teens and youth at his church. He went to India at 19, and twice in 2024, and wants to go where the name of Jesus hasn’t been heard."
-portraitId: "TODO: portrait from the US shoot"
+portraitId: eric-antonyuk
 order: 7
 source: "About page on the current website, checked 2026-12-16"
 ---

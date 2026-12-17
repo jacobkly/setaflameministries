@@ -5,7 +5,7 @@ church: "Woodmark Church, Kirkland, WA"
 core: true
 board: true
 bioShort: "Jacob is a youth pastor from the Seattle area. He grew up in church, but it was at 16, alone in his room with the Bible after a season of questions, that he met God. Since then he has spent years in youth ministry and traveled overseas for evangelism. He leads our work with families in bonded labor."
-portraitId: "TODO: portrait from the US shoot"
+portraitId: jacob-kuchmiy
 order: 3
 source: "About page on the current website, checked 2026-12-16"
 ---

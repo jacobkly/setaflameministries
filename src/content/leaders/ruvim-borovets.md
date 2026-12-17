@@ -5,7 +5,7 @@ church: "TODO: home church"
 core: false
 board: true
 bioShort: "TODO: short bio"
-portraitId: "TODO: portrait from the US shoot"
+portraitId: "TODO: portrait photo"
 order: 9
 source: "About page on the current website, checked 2026-12-16"
 note: "TODO: confirm whether this is Ruvim Kravchuk. Only the board list uses this name"

@@ -5,7 +5,7 @@ church: "The Finding, Bellevue, WA"
 core: false
 board: false
 bioShort: "Danny is from Tacoma and loves to teach the Word. Growing up with diagnosed disabilities, he thought his life couldn’t have a purpose. God healed him many years ago, and he has been walking with Jesus since."
-portraitId: "TODO: portrait from the US shoot"
+portraitId: danny-karcha
 order: 5
 source: "About page on the current website, checked 2026-12-16"
 ---

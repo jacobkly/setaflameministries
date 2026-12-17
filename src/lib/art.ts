@@ -1,10 +1,14 @@
-/** Finds a print and its media entry by id, so no picture is used without a review entry. */
+/** Finds a picture and its media entry by id, so no picture is used without a review entry. */
 import { getEntry } from "astro:content";
 import type { ImageMetadata } from "astro";
 
-const files = import.meta.glob<{ default: ImageMetadata }>("../assets/prints/*.webp", {
+const files = import.meta.glob<ImageMetadata>("../assets/{prints,portraits}/*.webp", {
   eager: true,
+  import: "default",
 });
+const pictures = new Map(
+  Object.entries(files).map(([path, file]) => [path.slice(path.lastIndexOf("/") + 1, -5), file]),
+);
 
 /** Where the light is in each print, in percent. The orange ink spreads from there. */
 const LIGHTS: Record<string, [number, number]> = {
@@ -37,12 +41,17 @@ const LIGHTS: Record<string, [number, number]> = {
   "pastor-3": [63, 21],
 };
 
-export async function art(id: string) {
-  const file = files[`../assets/prints/${id}.webp`];
+/** Any picture: a print or a portrait. */
+export async function picture(id: string) {
+  const src = pictures.get(id);
   const entry = await getEntry("media", id);
+  if (!src || !entry) throw new Error(`Picture ${id} needs a file and an entry in media.json`);
+  return { src, alt: entry.data.alt, caption: entry.data.caption };
+}
+
+/** A print, with its light. */
+export async function art(id: string) {
   const light = LIGHTS[id];
-  if (!file || !entry || !light) {
-    throw new Error(`Print ${id} needs a file, an entry in media.json and a light in art.ts`);
-  }
-  return { src: file.default, alt: entry.data.alt, caption: entry.data.caption, light };
+  if (!light) throw new Error(`Print ${id} needs a light in art.ts`);
+  return { ...(await picture(id)), light };
 }

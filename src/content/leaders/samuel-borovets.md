@@ -5,7 +5,7 @@ church: "Living Hope Church NW, Kent, WA"
 core: false
 board: false
 bioShort: "Samuel met Jesus young and always felt drawn to serve the church. Two mission trips to India gave him a burden for the nations. He leads worship at his church and preaches when he can."
-portraitId: "TODO: portrait from the US shoot"
+portraitId: samuel-borovets
 order: 4
 source: "About page on the current website, checked 2026-12-16"
 note: "The current website lists no church. The site's developer confirmed this one on 2026-12-16"

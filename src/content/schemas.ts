@@ -47,7 +47,8 @@ const maxWords = (limit: number) => (value: string) =>
 export const privacyLevel = z.enum(["public", "name-changed", "anonymous"], {
   error: "Set a privacyLevel: public, name-changed or anonymous",
 });
-export const mediaOrigin = z.enum(["field", "us-shoot", "illustration", "ai-illustration"]);
+/** A portrait is a photo of a leader from the old website, engraved by scripts/art/portraits.py. */
+export const mediaOrigin = z.enum(["field", "us-shoot", "portrait", "illustration", "ai-illustration"]);
 export const tier = z.union([z.literal(2000), z.literal(10000)]);
 
 /** The only countries the site names. Nothing below country level, ever. */

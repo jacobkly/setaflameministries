@@ -4,6 +4,7 @@ import { render } from "astro:content";
 import Copy from "../../components/Copy.astro";
 import Letters from "../../components/Letters.astro";
 import Next from "../../components/Next.astro";
+import Plate from "../../components/Plate.astro";
 import Base from "../../layouts/Base.astro";
 import { isTodo, leaders } from "../../lib/content.ts";
 
@@ -28,7 +29,11 @@ const board = people.filter((person) => person.board);
     {
       core.map(({ name, names, role, church, bioShort, portraitId, Content }) => (
         <article>
-          <Letters name={name} todo={portraitId} />
+          {isTodo(portraitId) ? (
+            <Letters name={name} todo={portraitId} />
+          ) : (
+            <Plate id={portraitId} sizes="(min-width: 48rem) 40vw, 100vw" />
+          )}
           <div class="text">
             <h2>{name}</h2>
             <p class="role">{role}</p>
@@ -50,7 +55,11 @@ const board = people.filter((person) => person.board);
       {
         team.map(({ name, names, role, church, bioShort, portraitId, Content }) => (
           <li>
-            <Letters name={name} todo={portraitId} quiet />
+            {isTodo(portraitId) ? (
+              <Letters name={name} todo={portraitId} quiet />
+            ) : (
+              <Plate id={portraitId} sizes="(min-width: 64rem) 18vw, (min-width: 48rem) 45vw, 38vw" />
+            )}
             <h3>{name}</h3>
             <p class="role">{role}</p>
             <p class="note">{church}</p>

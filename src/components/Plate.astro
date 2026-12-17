@@ -1,7 +1,7 @@
 ---
-/** One print as a picture: a few sizes to pick from, and a taller version for phones if there is one. */
+/** One print or portrait as a picture: a few sizes to pick from, and a taller version for phones if there is one. */
 import { getImage } from "astro:assets";
-import { art } from "../lib/art.ts";
+import { picture } from "../lib/art.ts";
 
 interface Props {
   id: string;
@@ -15,8 +15,8 @@ interface Props {
 }
 
 const { id, tall, sizes, first = false, silent = false, class: name } = Astro.props;
-const { src, alt } = await art(id);
-const widths = [480, 800, 1200, 1600, 2400].filter((width) => width <= src.width);
+const { src, alt } = await picture(id);
+const widths = [320, 480, 800, 960, 1200, 1600, 2400].filter((width) => width <= src.width);
 const image = await getImage({ format: "webp", quality: 60, src, widths, sizes });
 
 // AVIF is about half the size of WebP for these prints. Browsers take the first one they can show.
@@ -24,7 +24,7 @@ const sources: { media?: string; sizes: string; image: typeof image }[] = [
   { sizes, image: await getImage({ format: "avif", quality: 50, src, widths, sizes }) },
 ];
 if (tall) {
-  const phone = { src: (await art(tall)).src, widths: [480, 800, 1080], sizes: "100vw" };
+  const phone = { src: (await picture(tall)).src, widths: [480, 800, 1080], sizes: "100vw" };
   const media = "(max-width: 47.99rem)";
   sources.unshift(
     { media, sizes: "100vw", image: await getImage({ format: "avif", quality: 50, ...phone }) },
