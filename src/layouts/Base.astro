@@ -19,6 +19,8 @@ await contentChecked;
     <meta name="robots" content="noindex, nofollow" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <!-- TODO: the logo. Until then, this stops browsers asking for a favicon. -->
+    <link rel="icon" href="data:," />
     <slot name="head" />
   </head>
   <body>

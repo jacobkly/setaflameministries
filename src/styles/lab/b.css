@@ -352,10 +352,11 @@
 }
 
 .where li {
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
+  flex-wrap: wrap;
   gap: 0 var(--space-3);
   align-items: end;
+  justify-content: space-between;
   padding-block: var(--space-3);
   border-top: var(--rule) solid var(--border);
 }
@@ -380,8 +381,7 @@
 }
 
 .where li p:last-child {
-  grid-column: 1 / -1;
-  max-width: var(--width-text);
+  flex-basis: 100%;
   padding-top: var(--space-2);
 }
 
@@ -392,12 +392,12 @@
   }
 
   .where li {
+    display: grid;
     grid-template-columns: minmax(0, 1fr) 13rem 20rem;
     padding-block: var(--space-3) var(--space-4);
   }
 
   .where li p:last-child {
-    grid-column: auto;
     padding: 0;
   }
 }

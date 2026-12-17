@@ -135,6 +135,7 @@ a:hover {
 
 .header-name {
   margin-right: auto;
+  padding-block: var(--space-1);
   font-family: var(--font-display);
   font-size: var(--size-h3);
   font-stretch: var(--stretch-display);
@@ -233,9 +234,14 @@ a:hover {
 /* Newsletter */
 .newsletter {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-1);
-  min-width: 0;
   max-width: var(--width-text);
+}
+
+.newsletter,
+.newsletter fieldset {
+  min-width: 0;
 }
 
 .newsletter legend {
