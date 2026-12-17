@@ -1,18 +1,18 @@
 ---
 /** A page that is mostly one form or one address: the words on the left, a sealed letter on the right. */
 import Print from "./Print.astro";
+import { longestWord } from "../lib/content.ts";
 
 interface Props {
   title: string;
 }
 
 const { title } = Astro.props;
-const longest = Math.max(...title.split(" ").map((word) => word.length));
 ---
 
 <div class="letterhead">
   <div class="words">
-    <h1 style={{ "--longest": longest }}>{title}</h1>
+    <h1 style={{ "--longest": longestWord(title) }}>{title}</h1>
     <slot />
   </div>
   <Print id="letter" first fill sizes="(min-width: 48rem) max(50vw, 140vh), 100vw" />

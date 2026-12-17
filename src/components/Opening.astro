@@ -1,6 +1,7 @@
 ---
 /** The top of a page: a print over the whole screen, with the title and a few words cut into it. */
 import Print from "./Print.astro";
+import { longestWord } from "../lib/content.ts";
 import { cutLeft, cutRight } from "../lib/cuts.ts";
 
 interface Props {
@@ -19,7 +20,7 @@ const cut = side === "left" ? cutRight(3) : cutLeft(3);
 
 <section class:list={["opening", side]}>
   <div class="text">
-    <h1 data-text={title} style={{ "max-width": `${measure}ch` }}>{title}</h1>
+    <h1 data-text={title} style={{ "max-width": `${measure}ch`, "--longest": longestWord(title) }}>{title}</h1>
     <div class="plate" style={{ "--cut": cut }}>
       <slot />
     </div>
@@ -40,7 +41,7 @@ const cut = side === "left" ? cutRight(3) : cutLeft(3);
 
   h1 {
     position: relative;
-    font-size: min(var(--size-display), 18svh);
+    font-size: min(var(--size-display), 18svh, calc((100vw - 2 * var(--gutter)) / var(--longest) / 0.48));
     line-height: 0.88;
   }
 

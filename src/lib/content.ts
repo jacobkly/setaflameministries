@@ -11,6 +11,8 @@ const conjunction = new Intl.ListFormat("en-GB", { type: "conjunction" });
 const longDate = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
 
 export const usd = (amount: number) => money.format(amount);
+/** Titles are sized so their longest word fits the line. */
+export const longestWord = (text: string) => Math.max(...text.split(" ").map((word) => word.length));
 export const list = (items: string[]) => conjunction.format(items);
 export const date = (iso: string) => longDate.format(new Date(iso));
 export const isTodo = (value: string) => value.startsWith("TODO: ");
@@ -82,5 +84,8 @@ export const churches = (await getCollection("churchProjects")).map((entry) => (
 /** The parts of a church of one size, before anyone has given to it. */
 export const tierParts = (tier: number) => projectParts({ tier }, components);
 
-/** When this version of the site was built. Totals are only as fresh as this. */
-export const builtAt = date(new Date().toISOString());
+/** The day this version of the site was built, where the ministry is. Totals are only as fresh as this. */
+export const builtAt = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "long",
+  timeZone: "America/Los_Angeles",
+}).format(new Date());
