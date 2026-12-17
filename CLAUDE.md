@@ -45,6 +45,19 @@ npm run lab:shots       # check and screenshot the lab pages, needs Chrome and a
 - JSON collections are objects keyed by id, not arrays.
 - `TODO: …` is allowed while building. An empty or missing field never is.
 
+## Lab art
+
+The pictures in `src/assets/lab/` are drawn by scripts. Change the script and run it again, don't edit the picture.
+
+```bash
+python scripts/art/fire.py          # A: fire video and stills, needs ffmpeg
+python scripts/art/blockprint.py    # B: prints
+python scripts/art/candle.py        # C: candle parts
+node scripts/art/vigil.ts           # C: stills. Run it after changing src/lab/vigil.ts
+```
+
+The Python scripts need `numpy`, `scipy` and `Pillow`. The site build doesn't need Python.
+
 ## Packages
 
 | Package | Why |
