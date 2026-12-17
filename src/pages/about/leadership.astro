@@ -26,7 +26,7 @@ const board = people.filter((person) => person.board);
 
   <div class="core">
     {
-      core.map(({ id, name, names, role, church, bioShort, portraitId, Content }) => (
+      core.map(({ name, names, role, church, bioShort, portraitId, Content }) => (
         <article>
           <Letters name={name} todo={portraitId} />
           <div class="text">
