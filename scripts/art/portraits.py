@@ -1,8 +1,10 @@
-"""Engraves the leaders' portraits from photos. Run: python scripts/art/portraits.py [name ...]
+"""The leaders' portraits, from their photos. Run: python scripts/art/portraits.py [--engrave] [name ...]
 
 The photos are in docs/photos/leaders/, which git ignores. They are grey and already cut out of their
 background, all with the same crop.
-The face itself is never redrawn: the script only evens out the light and turns the tones into cuts.
+By default each one stays a photo: the same light for all, toned from black to paper, on flat orange.
+With --engrave they're cut into block prints instead.
+The face itself is never redrawn either way.
 """
 
 import sys
@@ -11,7 +13,7 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import distance_transform_edt, gaussian_filter
 
-from engrave import Block
+from engrave import Block, hex_rgb
 from prints import INKS, ROOT
 
 PHOTOS = ROOT / "docs/photos/leaders"
@@ -75,8 +77,36 @@ def light(block, grey, person, faces):
     return gaussian_filter(tone, 0.7 * s), around
 
 
+def photo(name):
+    """The photo itself on orange, with a dark edge like the prints have."""
+    image = np.asarray(Image.open(PHOTOS / f"{name}.webp").convert("RGBA")).astype(np.float32) / 255
+    grey, cover = image[..., 0], image[..., 3]
+    person = cover > 0.5
+
+    # The same light for every face: the darkest and brightest parts of the faces set the range,
+    # and the middle of the faces lands on the same grey.
+    face = np.zeros_like(person)
+    for x0, y0, x1, y1 in FACES[name]:
+        face[y0:y1, x0:x1] = True
+    low, middle, high = np.percentile(grey[face & person], [2, 50, 99.5])
+    tone = np.clip((grey - low) / (high - low), 0, 1)
+    tone = tone ** (np.log(0.5) / np.log(np.clip((middle - low) / (high - low), 0.05, 0.95)))
+
+    black, paper, fire = (np.array(hex_rgb(ink), np.float32) / 255 for ink in INKS)
+    colour = black + (paper - black) * tone[..., None]
+    edge = gaussian_filter((distance_transform_edt(person) < 3).astype(np.float32), 0.7)
+    colour = colour + (black - colour) * (edge * person)[..., None]
+    out = fire + (colour - fire) * cover[..., None]
+    return Image.fromarray((out * 255 + 0.5).astype(np.uint8), "RGB")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for name in sys.argv[1:] or FACES:
-        engrave(name, list(FACES).index(name) + 3).save(OUT / f"{name}.webp", INKS)
+    engraved = "--engrave" in sys.argv
+    for name in [arg for arg in sys.argv[1:] if not arg.startswith("--")] or FACES:
+        path = OUT / f"{name}.webp"
+        if engraved:
+            engrave(name, list(FACES).index(name) + 3).save(path, INKS)
+        else:
+            photo(name).save(path, quality=88, method=6)
         print(name)
