@@ -61,9 +61,9 @@ To add one: draw it in a `scenes_*.py` file, name it in `SCENES` in `prints.py`,
 
 Real photos stay in `docs/photos/`, which git ignores. Never commit one of anyone in the field, not even a grey or cropped copy. Only the print drawn from it goes into the repo.
 
-The repo holds only pictures the site shows. Spares, old versions and tries stay in `docs/`: the build fails on a picture in `src/assets/` that no page uses.
-
 The leaders are the exception: they asked for their real photos. A portrait is the leader's own photo from `docs/photos/leaders/originals/`, named after the leader's file. `portraits.py` cuts it to the same 4:5 frame (its place is in `FRAMES`) and saves it at 960 × 1200 in black and white, with its own background and light. Nothing else is changed. `--engrave` still cuts the grey cut-outs in `docs/photos/leaders/` into prints, if that's ever wanted again.
+
+The repo holds only pictures the site shows. Spares, old versions and tries stay in `docs/`: the build fails on a picture in `src/assets/` that no page uses.
 
 The scripts need `numpy`, `scipy` and `Pillow`. The site build doesn't need Python: it draws the church (`src/lib/church-drawing.ts`) and the map (`src/lib/map.ts`) itself.
 

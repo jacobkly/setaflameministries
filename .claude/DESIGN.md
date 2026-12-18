@@ -109,6 +109,7 @@ Nothing waits behind a grey bar or a spinner.
   - The top of most pages becomes a real photo. About and its pages can keep a print.
   - Prints stay as the thread through the site, but next to the photos, not instead of them. On the home page chapters, for example, a print sits in one corner and a photo steps in on the diagonal from it. Not every section gets a print.
   - Until a photo is there, the place says so: "Still to add: a photo from Pakistan", "Still to add: a photo for the real story". Never "a photo to draw from".
+  - The note is quiet: one short line in caption size, in the corner of the print away from the words (`todo` on `Print`, `Opening` and `Wall`). On tablets it goes to the top corner, because the words fill the bottom. It never moves the layout and never covers a title.
 
 ## Tried and dropped
 
