@@ -13,9 +13,11 @@ interface Props {
 const { tier, parts } = Astro.props;
 const { layers, box } = drawChurch(tier);
 const viewBox = [box.x - 34, box.y - 12, box.width + 68, box.height + 24].map(Math.round);
+const [, , width, height] = viewBox as [number, number, number, number];
+const ratio = (width / height).toFixed(4);
 ---
 
-<svg class="church" viewBox={viewBox.join(" ")} aria-hidden="true">
+<svg class="church" viewBox={viewBox.join(" ")} style={{ "--ratio": ratio }} aria-hidden="true">
   {
     layers.map((layer) => {
       const part = parts.find((item) => item.layer === layer.id)!;
@@ -53,6 +55,12 @@ const viewBox = [box.x - 34, box.y - 12, box.width + 68, box.height + 24].map(Ma
       }));
       const roof = Math.min(...layers.map(({ shift }) => shift));
       const scale = () => drawing.clientWidth / drawing.viewBox.baseVal.width;
+      // Where the top of the drawing is once it's all apart: just under the header.
+      const top = () => parseFloat(getComputedStyle(drawing).scrollMarginTop);
+      // When the church fits on the screen it starts low enough that every part is still in view at
+      // the end. On a phone it's taller than the screen, so it starts higher and the page goes on.
+      const start = () =>
+        top() + drawing.clientHeight <= innerHeight ? `top ${top() - roof * scale()}px` : "top 16%";
       const place = (moved: number) => {
         for (const { element, shift } of layers) {
           const y = Math.min(shift, roof + moved);
@@ -63,7 +71,7 @@ const viewBox = [box.x - 34, box.y - 12, box.width + 68, box.height + 24].map(Ma
       const update = ({ progress }: { progress: number }) => place(progress * -roof);
       ScrollTrigger.create({
         trigger: drawing,
-        start: "top 16%",
+        start,
         end: () => `+=${-roof * scale()}`,
         onUpdate: update,
         onRefresh: update,
@@ -77,8 +85,18 @@ const viewBox = [box.x - 34, box.y - 12, box.width + 68, box.height + 24].map(Ma
 
 <style>
   .church {
+    display: block;
     width: 100%;
+    margin-inline: auto;
     overflow: visible;
+    scroll-margin-top: calc(var(--header) + var(--space-3));
+  }
+
+  /* From tablets up it's never taller than the screen, so the whole church can be seen apart. */
+  @media (min-width: 48rem) {
+    .church {
+      width: min(100%, calc((100svh - var(--header) - var(--space-6)) * var(--ratio)));
+    }
   }
 
   .layer {
