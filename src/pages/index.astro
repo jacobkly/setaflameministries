@@ -21,7 +21,7 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
 ---
 
 <Base description={lede} newsletter={false}>
-  <Opening title="Setting a flame in the darkest of places" print="night-wide" tall="night-tall" measure={9}>
+  <Opening title="Setting a flame in the darkest of places" print="night-wide" tall="night-tall" measure={9} todo="TODO: a photo in place of this print">
     <p>{lede}</p>
     <a class="more" href="#work">See what a gift does</a>
   </Opening>
@@ -48,7 +48,7 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
     {
       flagships.map((ministry) => (
         <article class:list={["chapter", ministry.id]}>
-          <Print id={ministry.data.printId} sizes={`(min-width: 64rem) ${WIDTHS[ministry.id]}, (min-width: 48rem) 100vw, 125vw`} />
+          <Print id={ministry.data.printId} sizes={`(min-width: 64rem) ${WIDTHS[ministry.id]}, (min-width: 48rem) 100vw, 125vw`} todo="TODO: a photo of this work, next to the print" />
           <h3 class="on-print" data-text={ministry.data.name}>
             <a href={`/work/${ministry.id}`}><WithArrow text={ministry.data.name} /></a>
           </h3>

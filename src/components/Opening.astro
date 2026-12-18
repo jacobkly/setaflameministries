@@ -12,9 +12,11 @@ interface Props {
   measure?: number;
   /** The side with no light in it. */
   side?: "left" | "right";
+  /** What will take the print's place, starting with "TODO: ". A small note on the print says so. */
+  todo?: string;
 }
 
-const { title, print, tall, measure = 11, side = "left" } = Astro.props;
+const { title, print, tall, measure = 11, side = "left", todo } = Astro.props;
 const cut = side === "left" ? cutRight(3) : cutLeft(3);
 ---
 
@@ -25,7 +27,7 @@ const cut = side === "left" ? cutRight(3) : cutLeft(3);
       <slot />
     </div>
   </div>
-  <Print id={print} tall={tall} first fill sizes="(min-width: 48rem) max(100vw, 178vh), 125vw" />
+  <Print id={print} tall={tall} first fill sizes="(min-width: 48rem) max(100vw, 178vh), 125vw" todo={todo} />
 </section>
 
 <style>
@@ -73,6 +75,11 @@ const cut = side === "left" ? cutRight(3) : cutLeft(3);
       font-size: min(27vw, 17svh, calc((100vw - 2 * var(--gutter)) / var(--longest) / 0.47));
     }
 
+    /* The note on the print stays above the torn edge. */
+    .opening > :global(.print) :global(figcaption) {
+      bottom: var(--space-4);
+    }
+
     .plate {
       position: relative;
       z-index: 1;
@@ -102,6 +109,12 @@ const cut = side === "left" ? cutRight(3) : cutLeft(3);
       align-items: end;
     }
 
+    /* The note on the print goes in the corner away from the words. */
+    .right > :global(.print) :global(figcaption) {
+      right: auto;
+      left: 0;
+    }
+
     .plate {
       box-sizing: content-box;
       max-width: 27rem;
@@ -113,6 +126,14 @@ const cut = side === "left" ? cutRight(3) : cutLeft(3);
     .right .plate {
       margin: var(--space-4) calc(-1 * var(--gutter)) 0 0;
       padding: var(--space-3) var(--gutter) var(--space-6) var(--space-8);
+    }
+  }
+
+  /* On tablets the words fill the bottom, so the note goes to the top corner away from the title. */
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .opening > :global(.print) :global(figcaption) {
+      top: 0;
+      bottom: auto;
     }
   }
 </style>
