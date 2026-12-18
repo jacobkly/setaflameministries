@@ -30,7 +30,7 @@ const { id, title, wide = false } = Astro.props;
 >
   <div class="top">
     <button class="grab" type="button" tabindex="-1" aria-hidden="true" popovertarget={id} popovertargetaction="hide"></button>
-    <button class="close" type="button" popovertarget={id} popovertargetaction="hide">Close</button>
+    <button class="close" type="button" popovertarget={id} popovertargetaction="hide" aria-label="Close"><span class="x-mark" aria-hidden="true"></span></button>
   </div>
   {wide && <div class="picture"><slot name="picture" /></div>}
   <div class="words" tabindex={wide ? "-1" : undefined}>
@@ -149,18 +149,15 @@ const { id, title, wide = false } = Astro.props;
     background: var(--text);
   }
 
+  /* The X lines up with the right edge of the words, and with the grab line beside it. */
   .close {
+    display: grid;
+    place-items: center;
     min-height: 4rem;
-    padding: var(--space-2) var(--gutter) 0;
+    padding: 0 var(--gutter) var(--space-1) var(--space-2);
     border: 0;
     background: none;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  .close:hover {
-    text-decoration-thickness: 3px;
+    color: inherit;
   }
 
   .close:focus-visible {
@@ -285,8 +282,9 @@ const { id, title, wide = false } = Astro.props;
       margin-inline: calc(-1 * var(--space-3));
     }
 
+    /* A step lower, clear of the torn top. */
     .close {
-      padding-inline: var(--space-3);
+      padding: var(--space-1) var(--space-3) 0 var(--space-2);
     }
 
     .grab {

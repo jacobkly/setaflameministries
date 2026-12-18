@@ -11,7 +11,7 @@ import { settings } from "../lib/content.ts";
     <h2 id="give-form-title">Give</h2>
     <a href={settings.generalFundUrl} target="_blank" rel="noopener">Open it on zeffy.com<span class="arrow" aria-hidden="true"></span></a>
     <!-- Only until Zeffy's form is there: it has an X of its own. -->
-    <button class="close" type="button" aria-label="Close" autofocus><span class="x" aria-hidden="true"></span></button>
+    <button class="close" type="button" aria-label="Close" autofocus><span class="x-mark" aria-hidden="true"></span></button>
   </div>
   <div class="form">
     <p role="status"><span class="kindling"></span>Opening the form…</p>
@@ -149,22 +149,7 @@ import { settings } from "../lib/content.ts";
     padding: 0;
     border: 0;
     background: none;
-    color: var(--text);
-    transition: color var(--duration-quick) var(--ease-move);
-  }
-
-  /* Cut like the arrows: two strokes of a knife, not quite even. */
-  .x {
-    width: 1.375rem;
-    height: 1.375rem;
-    background: currentColor;
-    clip-path: polygon(
-      2% 14%, 13% 1%, 50% 37%, 86% 2%, 99% 12%, 63% 51%, 98% 87%, 87% 99%, 49% 63%, 11% 98%, 1% 86%, 37% 49%
-    );
-  }
-
-  .close:hover {
-    color: var(--accent-glow);
+    color: inherit;
   }
 
   .zeffy .close {

@@ -77,11 +77,11 @@ Many pages look alike, so the site always says where you are.
 
 ## Panels
 
-All panels are popovers or dialogs, so they work with the keyboard and close with Escape, and the page behind goes dark.
+All panels are popovers or dialogs, so they work with the keyboard and close with Escape, and the page behind goes dark. Every one closes with the same X at its top right, cut like the arrows (`.x-mark` in `base.css`), with "Close" as its name for screen readers.
 
 - **Drawers** (`Sheet.astro`): on phones they come up from the bottom, with a grab line you can pull down to close. On computers they're a pop-up in the middle. Used for countries on the map and the leaders' stories. On computers a leader's photo stays put and only the words beside it scroll: when the whole card scrolled, the photo moved a fraction of a pixel at the end and a line of orange showed under it.
 - **Drop-down** (`Choice.astro`): an orange sheet that hangs from its button with a torn lower edge.
-- **Give** (`GiveForm.astro`): Zeffy's form in our own black dialog, so only Zeffy's form is white. Zeffy's colours can't be changed. One close at a time: our cut X while the form loads, then Zeffy's own X once the form is there. See CLAUDE.md.
+- **Give** (`GiveForm.astro`): Zeffy's form in our own black dialog, so only Zeffy's form is white. Zeffy's colours can't be changed. One close at a time: our X while the form loads, then Zeffy's own X once the form is there. See CLAUDE.md.
 
 ## Motion
 
@@ -123,6 +123,7 @@ Nothing waits behind a grey bar or a spinner.
 - An "Illustration" tag on every print. It read as if a picture was still missing.
 - Grey loading bars and skeletons. The growing flame replaced them.
 - The Give dialog on paper. Next to Zeffy's white form the paper looked yellowish grey, and our Close showed beside Zeffy's X.
+- "Close" written out on panels. Zeffy's form closes with an X, so the X became the one close everywhere.
 - Animations that stopped whenever the computer asked for less motion. Most visitors never saw them.
 
 ## Banned patterns

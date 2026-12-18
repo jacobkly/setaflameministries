@@ -25,7 +25,7 @@ const current = (href: string) =>
 ---
 
 <nav id="menu" class="menu" popover aria-label="Main" data-panel style={{ "--torn": cutLeft(44, 26, 1.5), "--ground": cutTop(8, 30, 1.25) }}>
-  <button class="close" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
+  <button class="close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close"><span class="x-mark" aria-hidden="true"></span></button>
   <ul class="links">
     <li class="narrow">
       <a href="/" aria-current={current("/")}><span class="flame-mark"></span>Home</a>
@@ -118,15 +118,17 @@ const current = (href: string) =>
       translate: none;
     }
 
+    /* The X sits where the Menu button was, at the edge of the words. */
     .close {
       flex: none;
       align-self: flex-end;
+      display: grid;
+      place-items: center;
       height: var(--bar);
-      padding: 0 var(--gutter);
+      padding: 0 var(--gutter) 0 var(--space-2);
       border: 0;
       background: none;
-      font-size: var(--size-h4);
-      font-weight: inherit;
+      color: inherit;
     }
 
     .links {
