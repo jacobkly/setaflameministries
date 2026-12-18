@@ -13,7 +13,7 @@ import { countryName, isTodo, pastors, usd } from "../lib/content.ts";
         <div class="text">
           <h3>{isTodo(data.displayName) ? `A pastor in ${countryName(data.country)}` : `${data.displayName}*`}</h3>
           {isTodo(data.displayName) ? (
-            <Todo text={`TODO: ${data.displayName.slice(6)}, ${data.line.slice(6)}, and a photo to draw the picture from`} />
+            <Todo text={`TODO: ${data.displayName.slice(6)}, ${data.line.slice(6)}, and a photo`} />
           ) : (
             <p>{data.line}</p>
           )}

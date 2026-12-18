@@ -21,7 +21,7 @@ interface Props {
   fill?: boolean;
   /**
    * Only for a print that stands for a real person or their story. "drawn" says it's an illustration,
-   * "missing" says the real picture is still to come.
+   * "missing" says the real photo is still to come.
    */
   tag?: "drawn" | "missing";
 }
@@ -46,7 +46,7 @@ const style = {
     <Plate class="both" id={id} tall={tall} sizes={sizes} first={first} />
   </div>
   {tag === "drawn" && <figcaption class="note">{caption}</figcaption>}
-  {tag === "missing" && <figcaption class="todo">a picture for the real story</figcaption>}
+  {tag === "missing" && <figcaption class="todo">a photo for the real story</figcaption>}
 </figure>
 
 <script>
