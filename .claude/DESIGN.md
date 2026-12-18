@@ -101,14 +101,14 @@ Nothing waits behind a grey bar or a spinner.
 
 - **Prints** are drawn by our own scripts in `scripts/art/`. `engrave.py` is a small wood engraver: every mark is a gouge stroke along a direction field, with tapered ends and a hand wobble, and light is only how wide and close the cuts are. Each scene is in a `scenes_*.py` file. The orange ink is printed by growing rays from the light, so the page can print it in front of you.
 - **People** in the prints are silhouettes. No faces, and nothing that could point to a place. The four country prints are the exception: each shows one thing the whole country is known for, such as the Taj Mahal, and never anything near the work.
-- **Portraits:** only the US team has faces. They're engraved from their own photos by `portraits.py`, with all their cut lines, black and paper on flat orange. The face is never redrawn, only turned into cuts.
+- **Portraits:** only the US team has faces, and they're real photos, because the leaders asked for that. `portraits.py` gives them all the same crop, the same light and one tone from black to paper, cut out on flat orange with a dark edge. The face is never changed.
 - **The map and the church** are drawn while the site builds (`src/lib/map.ts`, `src/lib/church-drawing.ts`), in the same strokes.
 - **Captions:** a print that stays is just a picture, with no label. Only a print that stands in for a real person or their story says so: "Illustration", or "Still to add: a picture for the real story".
 - **Photos** from the field, once there are any: one treatment (crop, grade, grain) for all, a duotone or a crop to hands, backs or landscape for sensitive ones, and the review in CONTENT.md.
 
 ## Tried and dropped
 
-- Flat portraits with fewer lines. They lost the likeness. Keep every cut.
+- Engraved portraits. They looked good, but the leaders wanted their real photos. Flat ones with fewer lines lost the likeness.
 - An "Illustration" tag on every print. It read as if a picture was still missing.
 - Grey loading bars and skeletons. The growing flame replaced them.
 - Animations that stopped whenever the computer asked for less motion. Most visitors never saw them.
