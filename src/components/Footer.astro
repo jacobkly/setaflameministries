@@ -1,6 +1,7 @@
 ---
 import Copy from "./Copy.astro";
 import Newsletter from "./Newsletter.astro";
+import Todo from "./Todo.astro";
 import { ministries, settings } from "../lib/content.ts";
 
 interface Props {
@@ -71,6 +72,7 @@ const groups = [
     </p>
     <Copy text={settings.ein} />
     <Copy text={settings.nonprofitStatement} />
+    <Todo text="TODO: real photos, stories and numbers from the leaders. Until then this site is a draft, and every note like this one marks something that will change" />
     <button class="motion" type="button" hidden></button>
   </div>
 </footer>
