@@ -15,7 +15,10 @@ interface Props {
   sizes: string;
   /** The print at the top of a page. It loads right away and isn't tied to scrolling. */
   first?: boolean;
-  /** When the orange is printed. "show" does it every time the print appears. */
+  /**
+   * When the orange is printed. "show" does it every time the print appears. Below the top of a page,
+   * the first time waits until all of it is on the screen.
+   */
   ink?: "scroll" | "show";
   /** Fills its container and crops around the light. On phones it fills its own row. */
   fill?: boolean;
@@ -41,7 +44,7 @@ const style = {
 };
 ---
 
-<figure class:list={["print", { fill, tall }]} data-print={ink}>
+<figure class:list={["print", { fill, tall }]} data-print={ink} data-first={first || undefined}>
   <div class="plates" style={style} data-plates>
     <span class="kindling"></span>
     <Plate class="dark" id={id} tall={tall} sizes={sizes} first={first} silent />
@@ -55,8 +58,9 @@ const style = {
 <script>
   import { gsap, startMotion } from "../lib/motion.ts";
 
-  // The orange ink spreads from the light in each picture over two thirds of a screen of scrolling,
-  // from when its top comes into view until it's near the top, however tall the picture is.
+  // Every print below the top of a page comes into view dark. Once all of it is on the screen, the
+  // orange spreads from its light in twelve pulls. Tied to scrolling, a picture nearly as tall as the
+  // screen was half lit before its bottom came into view.
   const phone = matchMedia("(max-width: 47.99rem)");
 
   /** How far the rays have to reach to cover the farthest corner. Their shortest point is 0.62. */
@@ -69,23 +73,30 @@ const style = {
   }
 
   startMotion(() => {
-    for (const plates of document.querySelectorAll<HTMLElement>('[data-print="scroll"] .plates')) {
+    const scrolled: HTMLElement[] = [];
+    for (const plates of document.querySelectorAll<HTMLElement>("[data-print]:not([data-first]) .plates")) {
+      // One that is hidden until the mouse is on it, as on Our work, prints its orange every time it shows.
+      if (!plates.getClientRects().length) continue;
+      plates.dataset.scroll = "";
+      scrolled.push(plates);
       gsap.fromTo(
         plates,
         { "--r": "0px" },
         {
           "--r": () => `${reach(plates)}px`,
+          duration: 1.5,
+          delay: 0.25,
           ease: "steps(12)",
           scrollTrigger: {
             trigger: plates,
-            start: "clamp(top 80%)",
-            end: "clamp(top 15%)",
-            scrub: true,
+            // When its bottom is in view, or for a very tall one, when it's in the middle of the screen.
+            start: () => (plates.offsetHeight < innerHeight * 0.84 ? "clamp(bottom 92%)" : "clamp(center center)"),
             invalidateOnRefresh: true,
           },
         },
       );
     }
+    return () => scrolled.forEach((plates) => delete plates.dataset.scroll);
   });
 </script>
 
@@ -154,8 +165,8 @@ const style = {
     animation: spread 1500ms steps(11, end) 400ms backwards;
   }
 
-  /* The ink waits for the picture. */
-  :global([data-js]) [data-print="show"] .plates:not([data-ready]) {
+  /* The ink waits for the picture, and further down the page for scrolling. */
+  :global([data-js]) [data-print="show"] .plates:is(:not([data-ready]), [data-scroll]) {
     animation: none;
   }
 
