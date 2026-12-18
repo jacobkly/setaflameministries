@@ -103,8 +103,12 @@ Nothing waits behind a grey bar or a spinner.
 - **People** in the prints are silhouettes. No faces, and nothing that could point to a place. The four country prints are the exception: each shows one thing the whole country is known for, such as the Taj Mahal, and never anything near the work.
 - **Portraits:** only the US team has faces, and they're real photos, because the leaders asked for that. `portraits.py` gives them all the same crop, the same light and one tone from black to paper, cut out on flat orange with a dark edge. The face is never changed.
 - **The map and the church** are drawn while the site builds (`src/lib/map.ts`, `src/lib/church-drawing.ts`), in the same strokes.
-- **Captions:** a print that stays is just a picture, with no label. Only a print that stands in for a real person or their story says so: "Illustration", or "Still to add: a picture for the real story".
+- **Captions:** a print that stays is just a picture, with no label. Only a print that stands in for a real person or their story says so: "Illustration", or "Still to add: a photo for the real story".
 - **Photos** from the field, once there are any: one treatment (crop, grade, grain) for all, a duotone or a crop to hands, backs or landscape for sensitive ones, and the review in CONTENT.md.
+- **More photos are coming** (December 2026). Some of the board want the site to feel calmer and more professional, and older visitors trust photos more than drawings. So:
+  - The top of most pages becomes a real photo. About and its pages can keep a print.
+  - Prints stay as the thread through the site, but next to the photos, not instead of them. On the home page chapters, for example, a print sits in one corner and a photo steps in on the diagonal from it. Not every section gets a print.
+  - Until a photo is there, the place says so: "Still to add: a photo from Pakistan", "Still to add: a photo for the real story". Never "a photo to draw from".
 
 ## Tried and dropped
 
