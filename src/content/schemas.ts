@@ -47,7 +47,7 @@ const maxWords = (limit: number) => (value: string) =>
 export const privacyLevel = z.enum(["public", "name-changed", "anonymous"], {
   error: "Set a privacyLevel: public, name-changed or anonymous",
 });
-/** A portrait is a photo of a leader from the old website, put on orange by scripts/art/portraits.py. */
+/** A portrait is a leader's own photo from the old website, cut to one frame in black and white by scripts/art/portraits.py. */
 export const mediaOrigin = z.enum(["field", "us-shoot", "portrait", "illustration", "ai-illustration"]);
 export const tier = z.union([z.literal(2000), z.literal(10000)]);
 

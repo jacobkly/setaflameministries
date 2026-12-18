@@ -1,9 +1,9 @@
 """The leaders' portraits, from their photos. Run: python scripts/art/portraits.py [--engrave] [name ...]
 
-The photos are in docs/photos/leaders/, which git ignores. They are grey and already cut out of their
-background, all with the same crop.
-By default each one stays a photo: the same light for all, toned from black to paper, on flat orange.
-With --engrave they're cut into block prints instead.
+The photos are in docs/photos/leaders/, which git ignores.
+By default each one is the leader's own photo from originals/, cut to the same frame and turned black
+and white, with its own background and light. Nothing else is changed.
+With --engrave the grey cut-outs beside it are cut into block prints instead.
 The face itself is never redrawn either way.
 """
 
@@ -13,12 +13,25 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import distance_transform_edt, gaussian_filter
 
-from engrave import Block, hex_rgb
+from engrave import Block
 from prints import INKS, ROOT
 
 PHOTOS = ROOT / "docs/photos/leaders"
 OUT = ROOT / "src/assets/portraits"
+SIZE = (960, 1200)
 BLACK, PAPER, FIRE = 0, 1, 2
+
+# Where each frame starts in the original and how wide it is, in its pixels. It's 4:5, like SIZE.
+FRAMES = {
+    "mark-andriyuk": (460, 50, 512.4),
+    "nazar-emily-pekhotin": (270, 40, 512.4),
+    "jacob-kuchmiy": (171, 11, 558.8),
+    "samuel-borovets": (360, 30, 447.7),
+    "danny-karcha": (540, 370, 448.1),
+    "ruvim-kravchuk": (362, 60, 495.9),
+    "eric-antonyuk": (307, 61, 430.9),
+    "david-esther-borishkevich": (455, 65, 320.2),
+}
 
 # Where each face is: left, top, right, bottom.
 FACES = {
@@ -78,32 +91,17 @@ def light(block, grey, person, faces):
 
 
 def photo(name):
-    """The photo itself on orange, with a dark edge like the prints have."""
-    image = np.asarray(Image.open(PHOTOS / f"{name}.webp").convert("RGBA")).astype(np.float32) / 255
-    grey, cover = image[..., 0], image[..., 3]
-    person = cover > 0.5
-
-    # The same light for every face: the darkest and brightest parts of the faces set the range,
-    # and the middle of the faces lands on the same grey.
-    face = np.zeros_like(person)
-    for x0, y0, x1, y1 in FACES[name]:
-        face[y0:y1, x0:x1] = True
-    low, middle, high = np.percentile(grey[face & person], [2, 50, 99.5])
-    tone = np.clip((grey - low) / (high - low), 0, 1)
-    tone = tone ** (np.log(0.5) / np.log(np.clip((middle - low) / (high - low), 0.05, 0.95)))
-
-    black, paper, fire = (np.array(hex_rgb(ink), np.float32) / 255 for ink in INKS)
-    colour = black + (paper - black) * tone[..., None]
-    edge = gaussian_filter((distance_transform_edt(person) < 3).astype(np.float32), 0.7)
-    colour = colour + (black - colour) * (edge * person)[..., None]
-    out = fire + (colour - fire) * cover[..., None]
-    return Image.fromarray((out * 255 + 0.5).astype(np.uint8), "RGB")
+    """The photo as it was taken, only cut to the frame and in black and white."""
+    original = next((PHOTOS / "originals").glob(f"{name}.*"))
+    x, y, width = FRAMES[name]
+    box = (x, y, x + width, y + width * SIZE[1] / SIZE[0])
+    return Image.open(original).convert("L").resize(SIZE, Image.LANCZOS, box=box)
 
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     engraved = "--engrave" in sys.argv
-    for name in [arg for arg in sys.argv[1:] if not arg.startswith("--")] or FACES:
+    for name in [arg for arg in sys.argv[1:] if not arg.startswith("--")] or FRAMES:
         path = OUT / f"{name}.webp"
         if engraved:
             engrave(name, list(FACES).index(name) + 3).save(path, INKS)
