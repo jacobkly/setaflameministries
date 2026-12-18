@@ -54,14 +54,14 @@ Every picture in `src/assets/prints/` and `src/assets/portraits/` is made by our
 ```bash
 python scripts/art/prints.py              # all of them
 python scripts/art/prints.py kiln door    # only these
-python scripts/art/portraits.py           # the leaders' photos from docs/photos/leaders/, on orange
+python scripts/art/portraits.py           # the leaders' photos from docs/photos/leaders/originals/, in black and white
 ```
 
 To add one: draw it in a `scenes_*.py` file, name it in `SCENES` in `prints.py`, give it an entry in `src/content/media.json` and say where its light is in `src/lib/art.ts`.
 
 Real photos stay in `docs/photos/`, which git ignores. Never commit one of anyone in the field, not even a grey or cropped copy. Only the print drawn from it goes into the repo.
 
-The leaders are the exception: they asked for their real photos. A portrait starts from a photo in `docs/photos/leaders/`, in grey with the background cut out, 960 × 1200 `.webp`, named after the leader's file. `portraits.py` keeps it a photo, toned from black to paper on flat orange. `--engrave` still cuts them into prints, if that's ever wanted again.
+The leaders are the exception: they asked for their real photos. A portrait is the leader's own photo from `docs/photos/leaders/originals/`, named after the leader's file. `portraits.py` cuts it to the same 4:5 frame (its place is in `FRAMES`) and saves it at 960 × 1200 in black and white, with its own background and light. Nothing else is changed. `--engrave` still cuts the grey cut-outs in `docs/photos/leaders/` into prints, if that's ever wanted again.
 
 The scripts need `numpy`, `scipy` and `Pillow`. The site build doesn't need Python: it draws the church (`src/lib/church-drawing.ts`) and the map (`src/lib/map.ts`) itself.
 
