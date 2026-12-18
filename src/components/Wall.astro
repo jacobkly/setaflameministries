@@ -2,6 +2,8 @@
 /**
  * The problem, told over time. A low wall rises behind the chapters course by course, and breaks open
  * on the last one. Without motion the open wall stays at the top, and the chapters follow in a row.
+ * The picture stays behind the next section until both leave the screen, so that section needs a
+ * background and has to be at least a screen tall.
  */
 import Plate from "./Plate.astro";
 import Todo from "./Todo.astro";
@@ -82,7 +84,8 @@ const sizes = "(min-width: 48rem) max(100vw, 178vh), 100vw";
       {
         "--r": `${reach}px`,
         ease: "steps(12)",
-        scrollTrigger: { trigger: last, start: "top 45%", end: "top -5%", scrub: true },
+        // Slowly, over more than a screen of scrolling, and fully open a little before the page moves on.
+        scrollTrigger: { trigger: last, start: "top 70%", end: "bottom 130%", scrub: true },
       },
     );
   });
@@ -165,8 +168,9 @@ const sizes = "(min-width: 48rem) max(100vw, 178vh), 100vw";
     min-height: 100svh;
   }
 
+  /* The wall opens while this one passes, so it leaves room to watch. */
   .chapter:last-child {
-    min-height: 150svh;
+    min-height: 180svh;
   }
 
   .plate {
@@ -195,12 +199,13 @@ const sizes = "(min-width: 48rem) max(100vw, 178vh), 100vw";
       clip-path: var(--rays);
     }
 
+    /* The wall shows beside the words here, so the chapters follow closely instead of a screen apart. */
     .chapter {
-      align-content: center;
+      min-height: 0;
+      padding-block: 10svh;
     }
 
     .chapter:last-child {
-      align-content: start;
       padding-top: 24svh;
     }
 
@@ -231,7 +236,7 @@ const sizes = "(min-width: 48rem) max(100vw, 178vh), 100vw";
   :global([data-still]) .chapter {
     align-content: start;
     min-height: 0;
-    padding-top: var(--space-6);
+    padding: var(--space-6) 0 0;
   }
 
   :global([data-still]) .plate {
