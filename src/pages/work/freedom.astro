@@ -38,6 +38,12 @@ const { name, tagline, chapters, stages } = freedom.data;
     clip-path: var(--cut);
   }
 
+  /* The wall's picture stays a screen tall behind this section until both leave, so this has to cover it all. */
+  :global(html:not([data-still])) .why {
+    align-content: center;
+    min-height: 100svh;
+  }
+
   .display {
     padding-inline: var(--gutter);
     font-size: var(--size-h2);
