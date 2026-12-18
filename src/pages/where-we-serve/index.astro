@@ -1,8 +1,9 @@
 ---
-/** The four countries: on the map, in a list next to it, and one print each further down. */
+/** The four countries: on the map, in a list next to it, and one picture each further down. */
 import Next from "../../components/Next.astro";
 import Plate from "../../components/Plate.astro";
 import Sheet from "../../components/Sheet.astro";
+import Todo from "../../components/Todo.astro";
 import WithArrow from "../../components/WithArrow.astro";
 import WorldMap from "../../components/WorldMap.astro";
 import Base from "../../layouts/Base.astro";
@@ -68,6 +69,7 @@ const year = places[0]!.wwlYear;
       places.map(({ id, name, workLine, heroMediaId, light }) => (
         <article style={{ "--light": light }}>
           <Plate id={heroMediaId} sizes="(min-width: 64rem) 60vw, 100vw" />
+          <Todo text={`TODO: a photo from ${name}`} />
           <h2>
             <a href={`/where-we-serve/${id}`}><WithArrow text={name} /></a>
           </h2>
@@ -83,7 +85,7 @@ const year = places[0]!.wwlYear;
       <p class="lede">In these places, a name or a town is enough to find someone.</p>
       <p>
         So this site says which country we work in and nothing smaller. Pastors have changed names,
-        and we draw them instead of showing their faces. We ask before we tell anyone’s story.
+        and we never show their faces. We ask before we tell anyone’s story.
       </p>
       <p>
         If you give and want to know more about the work, write to us. Some things we can say in a
@@ -199,6 +201,15 @@ const year = places[0]!.wwlYear;
     aspect-ratio: 4 / 3;
     object-fit: cover;
     object-position: var(--light);
+  }
+
+  /* The print holds the place until there's a photo. */
+  .strip article > :global(.todo) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: var(--space-1) var(--space-2);
+    background: var(--bg);
   }
 
   .strip h2 {
