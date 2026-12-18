@@ -1,5 +1,9 @@
 ---
-/** A church taken apart: the drawing, and every part with its price in a list next to it. */
+/**
+ * A church taken apart, in every size: a choice of size, the drawing, and every part with its price in a
+ * list next to it. On computers the choice sits over the list, so both are next to the church when it's
+ * all apart.
+ */
 import ChurchDrawing from "./ChurchDrawing.astro";
 import Give from "./Give.astro";
 import Sheet from "./Sheet.astro";
@@ -7,57 +11,164 @@ import { known, ministry, tierParts, usd } from "../lib/content.ts";
 import type { Tier } from "../lib/church-drawing.ts";
 
 interface Props {
-  tier: Tier;
+  sizes: readonly { tier: Tier; price: string; people: string }[];
+  /** What to do, over the choice of size. */
+  legend: string;
 }
 
-const { tier } = Astro.props;
-const parts = tierParts(tier).map((part) => ({ ...part, sheet: `${tier}-${part.layer}` }));
+const { sizes, legend } = Astro.props;
+const tiers = sizes.map(({ tier }) => ({
+  tier,
+  parts: tierParts(tier).map((part) => ({ ...part, sheet: `${tier}-${part.layer}` })),
+}));
 const form = known(ministry("churches").data.zeffyFormUrl);
 ---
 
 <div class="builder">
-  <div class="drawing">
-    <ChurchDrawing tier={tier} parts={parts} />
-  </div>
-  <div class="list">
-    <ol>
-      {
-        parts.map(({ sheet, order, name, priceUsd }) => (
-          <li>
-            <button type="button" popovertarget={sheet}>
-              <span class="order">{order}</span>
-              <span class="name">{name}</span>
-              <span class="price">{usd(priceUsd)}</span>
-            </button>
-          </li>
-        ))
-      }
-    </ol>
-    {parts.some(({ sample }) => sample) && <p class="note">Made-up prices. The real ones are still to come.</p>}
-  </div>
+  <fieldset>
+    <legend>{legend}</legend>
+    {
+      sizes.map(({ tier, price, people }, i) => (
+        <label>
+          <input type="radio" name="size" value={tier} checked={i === 0} />
+          <span class="size">{price}</span>
+          <span class="people">{people}</span>
+        </label>
+      ))
+    }
+  </fieldset>
   {
-    parts.map(({ sheet, name, what, why, priceUsd }) => (
-      <Sheet id={sheet} title={name}>
-        <p class="amount display">{usd(priceUsd)}</p>
-        <p>
-          {what} {why}
-        </p>
-        {form ? (
-          <Give form={form} label="Help build a church" />
-        ) : (
-          <a class="button" href="#gift">
-            Help build a church
-          </a>
-        )}
-      </Sheet>
+    tiers.map(({ tier, parts }) => (
+      <>
+        <div class={`drawing tier-${tier}`}>
+          <ChurchDrawing tier={tier} parts={parts} />
+        </div>
+        <div class={`list tier-${tier}`}>
+          <ol>
+            {parts.map(({ sheet, order, name, priceUsd }) => (
+              <li>
+                <button type="button" popovertarget={sheet}>
+                  <span class="order">{order}</span>
+                  <span class="name">{name}</span>
+                  <span class="price">{usd(priceUsd)}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          {parts.some(({ sample }) => sample) && <p class="note">Made-up prices. The real ones are still to come.</p>}
+        </div>
+        {parts.map(({ sheet, name, what, why, priceUsd }) => (
+          <Sheet id={sheet} title={name}>
+            <p class="amount display">{usd(priceUsd)}</p>
+            <p>
+              {what} {why}
+            </p>
+            {form ? (
+              <Give form={form} label="Help build a church" />
+            ) : (
+              <a class="button" href="#gift">
+                Help build a church
+              </a>
+            )}
+          </Sheet>
+        ))}
+      </>
     ))
   }
 </div>
+
+<script>
+  import { ScrollTrigger, startMotion } from "../lib/motion.ts";
+
+  const builder = document.querySelector<HTMLElement>(".builder")!;
+
+  // The two sizes aren't equally tall, so everything below them moves.
+  builder.querySelector("fieldset")!.addEventListener("change", () => ScrollTrigger.refresh());
+
+  // Once the church is all apart, the size and every part are on the screen next to it. When the
+  // heading over it fits as well, the church gets that much shorter and stops under it.
+  startMotion(() => {
+    const section = builder.parentElement!;
+    const shown = <T extends Element>(selector: string) =>
+      [...builder.querySelectorAll<T>(selector)].find((element) => element.getClientRects().length)!;
+    const fit = () => {
+      builder.style.removeProperty("--above");
+      const top = builder.getBoundingClientRect().top;
+      const head = top - section.getBoundingClientRect().top - parseFloat(getComputedStyle(section).paddingTop);
+      const column = shown(".list").getBoundingClientRect().bottom - top;
+      const margin = getComputedStyle(shown(".church"));
+      if (parseFloat(margin.scrollMarginTop) + head + column + parseFloat(margin.scrollMarginBottom) <= innerHeight) {
+        builder.style.setProperty("--above", `${head}px`);
+      }
+    };
+    ScrollTrigger.addEventListener("refreshInit", fit);
+    fit();
+    ScrollTrigger.refresh();
+    return () => {
+      ScrollTrigger.removeEventListener("refreshInit", fit);
+      builder.style.removeProperty("--above");
+    };
+  });
+</script>
 
 <style>
   .builder {
     display: grid;
     gap: var(--space-6);
+  }
+
+  /* Only the chosen size shows. */
+  .builder:not(:has([value="2000"]:checked)) .tier-2000,
+  .builder:not(:has([value="10000"]:checked)) .tier-10000 {
+    display: none;
+  }
+
+  fieldset {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  legend {
+    max-width: var(--width-text);
+    padding: 0 0 var(--space-2);
+    font-size: var(--size-h3);
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  label {
+    display: grid;
+    padding: var(--space-2);
+    border: 2px solid var(--border);
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .size {
+    font-family: var(--font-display);
+    font-size: var(--size-h2);
+    font-weight: var(--weight-display);
+    line-height: 1;
+  }
+
+  label:hover {
+    border-color: var(--text);
+  }
+
+  label:has(:checked) {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--on-accent);
+  }
+
+  label:has(:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
   }
 
   .drawing {
@@ -126,25 +237,63 @@ const form = known(ministry("churches").data.zeffyFormUrl);
     line-height: 0.8;
   }
 
+  @media (min-width: 48rem) {
+    fieldset {
+      grid-template-columns: repeat(2, minmax(0, 30rem));
+    }
+  }
+
+  /* The church on the left. The size and the parts on the right, over each other. */
   @media (min-width: 64rem) {
     .builder {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-      gap: var(--space-8);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: var(--space-4) var(--space-8);
+      align-items: start;
+    }
+
+    fieldset {
+      grid-column: 2;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    legend {
+      font-size: var(--size-body);
+      font-weight: normal;
+    }
+
+    /* Small enough that "About $10,000" stays on one line in its half of the column. */
+    .size {
+      font-size: min(var(--size-h2), 2.8vw);
     }
 
     .drawing {
-      margin: 0;
-      max-width: 40rem;
+      grid-row: 1 / 3;
+      max-width: none;
     }
 
     .list {
-      position: sticky;
-      top: calc(var(--header) + var(--space-2));
-      align-self: start;
+      grid-column: 2;
+    }
+
+    .people {
+      font-size: var(--size-small);
     }
 
     li button {
       min-height: 3.25rem;
+    }
+  }
+
+  /* On a short screen the parts sit closer, so all of them still fit beside the open church. */
+  @media (min-width: 64rem) and (max-height: 56rem) {
+    .builder {
+      row-gap: var(--space-3);
+    }
+
+    li button {
+      min-height: 2.75rem;
+      padding-block: 0.25rem;
     }
   }
 </style>

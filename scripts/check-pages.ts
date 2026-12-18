@@ -14,7 +14,7 @@ import { launch, serve, sleep, type Page } from "./chrome.ts";
 const OUT = "docs/screens";
 const HEIGHTS: Record<number, number> = { 320: 568, 375: 812, 768: 1024, 1024: 768, 1440: 900 };
 /** Shown one at a time, by hovering or by picking a size. CSS does that, so nothing is lost. */
-const SWAPS = ".works .print, .size";
+const SWAPS = ".works .print, .builder :is(.drawing, .list)";
 const MAX_FONTS = 4;
 const MAX_SCRIPT_KB = 150;
 const MAX_SHIFT = 0.1;

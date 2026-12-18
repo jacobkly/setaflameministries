@@ -55,10 +55,11 @@ interface Props {
 
   li {
     --burned: 1;
+    --number: 3.5rem;
 
     position: relative;
     display: grid;
-    grid-template-columns: 3.5rem minmax(0, 1fr);
+    grid-template-columns: var(--number) minmax(0, 1fr);
     gap: var(--space-1) var(--space-2);
     padding-bottom: var(--space-6);
     counter-increment: stage;
@@ -72,6 +73,7 @@ interface Props {
     font-size: var(--size-h1);
     font-weight: var(--weight-display);
     line-height: 0.78;
+    text-align: center;
     transition: color var(--duration-quick) var(--ease-move);
   }
 
@@ -79,13 +81,13 @@ interface Props {
     color: var(--text-muted);
   }
 
-  /* The fuse from this number to the next. */
+  /* The fuse from this number to the next, down the middle of the numbers. */
   li:not(:last-child)::after {
     content: "";
     position: absolute;
     top: calc(var(--size-h1) * 0.78 + var(--space-2));
     bottom: var(--space-2);
-    left: 1rem;
+    left: calc(var(--number) / 2 - 0.25rem);
     width: 0.5rem;
     background: linear-gradient(var(--accent), var(--accent)) top / 100% calc(var(--burned) * 100%) no-repeat
       var(--border);
@@ -104,17 +106,15 @@ interface Props {
 
   @container (min-width: 44rem) {
     li {
-      grid-template-columns: 7rem minmax(0, 6fr) minmax(0, 5fr);
+      --number: 7rem;
+
+      grid-template-columns: var(--number) minmax(0, 6fr) minmax(0, 5fr);
       gap: var(--space-4);
       min-height: 13rem;
     }
 
     li::before {
       grid-row: 1;
-    }
-
-    li:not(:last-child)::after {
-      left: 1.5rem;
     }
   }
 </style>

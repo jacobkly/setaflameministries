@@ -33,11 +33,13 @@ const { id, title, wide = false } = Astro.props;
     <button class="close" type="button" popovertarget={id} popovertargetaction="hide">Close</button>
   </div>
   {wide && <div class="picture"><slot name="picture" /></div>}
-  <div class="head">
-    <h3 id={`${id}-title`}>{title}</h3>
-    <slot name="head" />
+  <div class="words" tabindex={wide ? "-1" : undefined}>
+    <div class="head">
+      <h3 id={`${id}-title`}>{title}</h3>
+      <slot name="head" />
+    </div>
+    <div class="body"><slot /></div>
   </div>
-  <div class="body"><slot /></div>
 </div>
 
 <script>
@@ -73,6 +75,13 @@ const { id, title, wide = false } = Astro.props;
 
   for (const [id, sheet] of sheets) {
     closable(sheet, "down");
+    // A wide one scrolls only its words on a computer, so the keys that scroll start there.
+    sheet.addEventListener("toggle", (event) => {
+      const words = sheet.querySelector<HTMLElement>(".wide > .words");
+      if ((event as ToggleEvent).newState === "open" && words && getComputedStyle(words).overflowY === "auto") {
+        words.focus({ preventScroll: true });
+      }
+    });
     sheet.addEventListener("beforetoggle", (event) => {
       const open = (event as ToggleEvent).newState === "open";
       highlight(id, open);
@@ -176,6 +185,15 @@ const { id, title, wide = false } = Astro.props;
     height: 0.4375rem;
     background: var(--accent);
     clip-path: polygon(0 55%, 30% 18%, 66% 0, 88% 22%, 100% 50%, 84% 78%, 60% 100%, 26% 84%);
+  }
+
+  /* On phones the whole card scrolls, and the words are laid out with the rest. */
+  .words {
+    display: contents;
+  }
+
+  .words:focus {
+    outline: none;
   }
 
   .head,
@@ -283,11 +301,12 @@ const { id, title, wide = false } = Astro.props;
 
     .wide:popover-open {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      grid-template-rows: auto auto 1fr;
+      grid-template-rows: auto minmax(0, 1fr);
       gap: 0 var(--space-6);
+      overflow: hidden;
     }
 
-    /* The portrait stands on the bottom edge while the words scroll past it. */
+    /* The portrait stands still on the bottom edge. Only the words beside it scroll. */
     .wide .picture {
       grid-area: 1 / 1 / -1;
       display: grid;
@@ -295,12 +314,14 @@ const { id, title, wide = false } = Astro.props;
       background: var(--bg-warm);
     }
 
-    .wide .picture > :global(*) {
-      position: sticky;
-      bottom: 0;
+    .wide .words {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
-    .wide :is(.top, .head, .body) {
+    .wide :is(.top, .words) {
       grid-column: 2;
     }
 

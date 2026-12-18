@@ -141,7 +141,10 @@ import { ministries } from "../../lib/content.ts";
       padding-block: var(--space-2);
     }
 
+    /* The tails of y, p and g, with their black edge, reach a quarter of the name's size below its line.
+       This room keeps them off the line underneath, which stays close. */
     h2 {
+      padding-bottom: 0.17em;
       font-size: calc(var(--size-h1) * 0.78);
       white-space: nowrap;
     }

@@ -56,6 +56,9 @@ All of them are in `src/styles/tokens.css`, and nothing outside it holds a raw c
 ## Layout
 
 - Titles are big enough to be the picture. They're sized from their longest word (`longestWord`), so a word never runs out of its column.
+- A title can sit close to the line under it, but not on it. The tails of y, p and g, with their black edge, reach a quarter of the title's size below its line, so a title with a line right under it gets room for them (0.17em on Our work).
+- Numbered steps (`Stages.astro`) have their numbers centred in their own column, with the fuse running down through the middle.
+- **The church builder** (`Builder.astro`): on computers, once the church is all apart it stops under the header with the size picker and the parts list still beside it, and the heading above when the screen is tall enough for that. On a short screen the parts sit closer and the church gets smaller, so nothing leaves the screen.
 - The first screen shows the title, what the page is about and the picture. No print or map is ever taller than the screen, however wide it is. A print is cropped around its light, so the light stays put at any size.
 - Titles lie over the prints, on phones as much as on computers. Words on a print get an uncut black strip behind them (`.on-print`), like the key block of a real print, so they stay readable.
 - Edges between black and orange are cut, never straight. The shapes come from `src/lib/cuts.ts`, from a seed, so they stay the same on every build.
@@ -76,15 +79,15 @@ Many pages look alike, so the site always says where you are.
 
 All panels are popovers or dialogs, so they work with the keyboard and close with Escape, and the page behind goes dark.
 
-- **Drawers** (`Sheet.astro`): on phones they come up from the bottom, with a grab line you can pull down to close. On computers they're a pop-up in the middle. Used for countries on the map and the leaders' stories.
+- **Drawers** (`Sheet.astro`): on phones they come up from the bottom, with a grab line you can pull down to close. On computers they're a pop-up in the middle. Used for countries on the map and the leaders' stories. On computers a leader's photo stays put and only the words beside it scroll: when the whole card scrolled, the photo moved a fraction of a pixel at the end and a line of orange showed under it.
 - **Drop-down** (`Choice.astro`): an orange sheet that hangs from its button with a torn lower edge.
-- **Give** (`GiveForm.astro`): Zeffy's form in our own dialog. See CLAUDE.md.
+- **Give** (`GiveForm.astro`): Zeffy's form in our own black dialog, so only Zeffy's form is white. Zeffy's colours can't be changed. One close at a time: our cut X while the form loads, then Zeffy's own X once the form is there. See CLAUDE.md.
 
 ## Motion
 
 - GSAP with ScrollTrigger for scroll scenes. Lenis for smooth scroll on computers with a mouse.
 - Motion carries meaning: light spreading, a wall rising, a church being built, a counter reaching a real number. No fade-up on every section.
-- Things happen where people are looking, not at the bottom edge of the screen. A print below the top of a page comes into view dark. Once all of it is on the screen (a very tall one: once it's in the middle), the orange spreads from its light in twelve pulls over 1.5 s, and that happens once. Tying the light to scrolling always failed somewhere: a picture nearly as tall as the screen was half lit before its bottom came into view, or finished in one turn of the wheel. A print that shows on hover, as on Our work on computers, lights each time it shows. The print at the top of a page lights as soon as its picture is there. A number waits at 0 until it's 70% down the screen, then counts.
+- Things happen where people are looking, not at the bottom edge of the screen. A print below the top of a page comes into view dark. The moment all of it is on the screen, under the header (one taller than that: once it's in the middle), the orange spreads from its light in twelve pulls over 1.5 s, and that happens once. Tying the light to scrolling always failed somewhere: a picture nearly as tall as the screen was half lit before its bottom came into view, or finished in one turn of the wheel. A print that shows on hover, as on Our work on computers, lights each time it shows. The print at the top of a page lights as soon as its picture is there. A number waits at 0 until it's 70% down the screen, then counts.
 - On Freedom the wall opens over more than a screen of scrolling, and on computers the chapters follow each other closely, because the wall shows beside them. A screen per chapter left big empty gaps on wide screens. The section after the wall is at least a screen tall, because the wall's picture stays behind it until both leave, and on 16:9 and 16:10 screens its bottom showed behind the steps.
 - Motion is stepped, like pulls of a print: `--ease-move` and `steps()`, with `--duration-quick` for hovers, `--duration-panel` for panels and `--duration-scene` for scenes.
 - **Animations play for everyone**, also when the computer asks for less motion, because the site is the story. The footer has a button to turn them off. It sets `localStorage.motion = "off"`, and `<html data-still>` then stops every animation and transition. Lenis alone still follows the system setting, because it moves the whole page.
@@ -119,6 +122,7 @@ Nothing waits behind a grey bar or a spinner.
 - The leaders' photos in colour. Black and white fits the site much better, and one of them was black and white already.
 - An "Illustration" tag on every print. It read as if a picture was still missing.
 - Grey loading bars and skeletons. The growing flame replaced them.
+- The Give dialog on paper. Next to Zeffy's white form the paper looked yellowish grey, and our Close showed beside Zeffy's X.
 - Animations that stopped whenever the computer asked for less motion. Most visitors never saw them.
 
 ## Banned patterns

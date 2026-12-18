@@ -30,40 +30,15 @@ const SIZES = [
 
   <section class="section sizes" aria-labelledby="parts">
     <h2 id="parts">What a church is made of</h2>
-    <fieldset>
-      <legend class="lede">Pick a size, then pick any part to see what it is for.</legend>
-      {
-        SIZES.map(({ tier, price, people }, i) => (
-          <label>
-            <input type="radio" name="size" value={tier} checked={i === 0} />
-            <span class="price">{price}</span>
-            <span>{people}</span>
-          </label>
-        ))
-      }
-    </fieldset>
-    {
-      SIZES.map(({ tier }) => (
-        <div class={`size size-${tier}`}>
-          <Builder tier={tier} />
-        </div>
-      ))
-    }
+    <Builder sizes={SIZES} legend="Pick a size, then pick any part to see what it is for." />
   </section>
 
   <MinistryEnd ministry={building} numbers="Churches that have started so far" />
 </Base>
 
-<script>
-  import { ScrollTrigger } from "../../../lib/motion.ts";
-
-  // The two sizes aren't equally tall, so everything below them moves.
-  document.querySelector("fieldset")!.addEventListener("change", () => ScrollTrigger.refresh());
-</script>
-
 <style>
   .why .lede {
-    max-width: 46rem;
+    max-width: none;
     font-size: var(--size-h2);
     font-family: var(--font-display);
     font-weight: var(--weight-display);
@@ -73,63 +48,5 @@ const SIZES = [
   .sizes {
     display: grid;
     gap: var(--space-4);
-  }
-
-  fieldset {
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  legend {
-    padding: 0 0 var(--space-2);
-  }
-
-  label {
-    display: grid;
-    padding: var(--space-2);
-    border: 2px solid var(--border);
-    cursor: pointer;
-  }
-
-  input {
-    position: absolute;
-    opacity: 0;
-  }
-
-  .price {
-    font-family: var(--font-display);
-    font-size: var(--size-h2);
-    font-weight: var(--weight-display);
-    line-height: 1;
-  }
-
-  label:hover {
-    border-color: var(--text);
-  }
-
-  label:has(:checked) {
-    border-color: var(--text);
-    background: var(--text);
-    color: var(--on-accent);
-  }
-
-  label:has(:focus-visible) {
-    outline: 3px solid var(--focus);
-    outline-offset: 3px;
-  }
-
-  .size {
-    display: none;
-  }
-
-  .sizes:has([value="2000"]:checked) .size-2000,
-  .sizes:has([value="10000"]:checked) .size-10000 {
-    display: block;
-  }
-
-  @media (min-width: 48rem) {
-    fieldset {
-      grid-template-columns: repeat(2, minmax(0, 30rem));
-    }
   }
 </style>

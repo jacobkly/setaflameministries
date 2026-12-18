@@ -89,13 +89,14 @@ const ratio = (width / height).toFixed(4);
     width: 100%;
     margin-inline: auto;
     overflow: visible;
-    scroll-margin-top: calc(var(--header) + var(--space-3));
+    /* Where it stops once it's all apart: under the header, or under whatever is --above it. */
+    scroll-margin: calc(var(--header) + var(--space-3) + var(--above, 0px)) 0 var(--space-3);
   }
 
   /* From tablets up it's never taller than the screen, so the whole church can be seen apart. */
   @media (min-width: 48rem) {
     .church {
-      width: min(100%, calc((100svh - var(--header) - var(--space-6)) * var(--ratio)));
+      width: min(100%, calc((100svh - var(--header) - var(--space-6) - var(--above, 0px)) * var(--ratio)));
     }
   }
 
