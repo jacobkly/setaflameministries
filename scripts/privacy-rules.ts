@@ -64,12 +64,15 @@ const stem = (file: string) => path.basename(file).split(".")[0];
 export async function checkPrivacy(options: {
   builtDir: string;
   contentDir: string;
+  /** The pictures in the repo. Each one has to be on a page: the rest stay in docs/, out of git. */
+  assetsDir?: string;
   media: Record<string, MediaEntry>;
   places: Place[];
 }): Promise<string[]> {
-  const { builtDir, contentDir, media, places } = options;
+  const { builtDir, contentDir, assetsDir, media, places } = options;
   const problems: string[] = [];
   const byStem = new Map(Object.values(media).map((entry) => [stem(entry.file), entry]));
+  const built = new Set<string>();
 
   for (const root of [contentDir, builtDir]) {
     for (const file of await listFiles(root)) {
@@ -101,11 +104,21 @@ export async function checkPrivacy(options: {
         problems.push(`${label}: still holds location data`);
       }
       if (IMAGE.test(file) || VIDEO.test(file)) {
+        built.add(stem(file));
         const entry = byStem.get(stem(file));
         if (!entry) problems.push(`${label}: has no entry in media.json`);
         else if (entry.origin === "field" && !entry.privacyReviewedBy) {
           problems.push(`${label}: is a field image with no privacy review`);
         }
+      }
+    }
+  }
+
+  if (assetsDir) {
+    for (const file of await listFiles(assetsDir)) {
+      if ((IMAGE.test(file) || VIDEO.test(file)) && !built.has(stem(file))) {
+        const label = `${path.basename(assetsDir)}/${path.relative(assetsDir, file).replaceAll("\\", "/")}`;
+        problems.push(`${label}: no page shows it, so keep it in docs/ instead of the repo`);
       }
     }
   }

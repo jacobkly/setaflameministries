@@ -51,6 +51,18 @@ test("an image with no media entry fails", async () => {
   assert.match((await check("other.jpg", await blank().toBuffer(), shoot)).join(), /no entry/);
 });
 
+test("a picture in the repo that no page shows fails", async () => {
+  const dir = await mkdtemp(path.join(root, "case-"));
+  const [builtDir, contentDir, assetsDir] = ["dist", "content", "assets"].map((name) => path.join(dir, name));
+  for (const folder of [builtDir, contentDir, assetsDir]) await mkdir(folder);
+  const image = await blank().toBuffer();
+  await writeFile(path.join(assetsDir, "photo.jpg"), image);
+  await writeFile(path.join(assetsDir, "spare.jpg"), image);
+  await writeFile(path.join(builtDir, "photo.a1b2.jpg"), image);
+  const problems = await checkPrivacy({ builtDir, contentDir, assetsDir, media: shoot, places });
+  assert.deepEqual(problems, ["assets/spare.jpg: no page shows it, so keep it in docs/ instead of the repo"]);
+});
+
 test("a field image with no review fails", async () => {
   const media = { photo: { file: "photo.jpg", origin: "field" } };
   const image = await blank().toBuffer();

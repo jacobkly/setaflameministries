@@ -7,6 +7,7 @@ const readJson = async (file: string) => JSON.parse(await readFile(file, "utf8")
 const problems = await checkPrivacy({
   builtDir: "dist",
   contentDir: "src/content",
+  assetsDir: "src/assets",
   media: await readJson("src/content/media.json"),
   places: buildPlaces(await readJson("scripts/blocked-places.json")),
 });
