@@ -190,11 +190,11 @@ export const media = z
   })
   .refine((item) => item.origin !== "field" || item.privacyReviewedBy, {
     path: ["privacyReviewedBy"],
-    error: "A field image needs privacyReviewedBy before it can be published",
+    error: "A field image needs privacyReviewedBy, or a TODO until someone has checked it",
   })
   .refine((item) => item.origin !== "field" || item.reviewedAt, {
     path: ["reviewedAt"],
-    error: "A field image needs reviewedAt before it can be published",
+    error: "A field image needs reviewedAt, or a TODO until someone has checked it",
   })
   .refine((item) => item.privacyLevel === "anonymous" || item.consent, {
     path: ["consent"],
