@@ -8,10 +8,17 @@
   },
   "salvations": {
     "label": "Salvations",
-    "value": 1000,
+    "value": 10000,
     "suffix": "+",
-    "source": "The current website. TODO: confirm with the leaders",
-    "asOf": "TODO: the date this was counted"
+    "source": "The leaders of Set Aflame Ministries",
+    "asOf": "2026-12-18"
+  },
+  "healings": {
+    "label": "Testimonies of healing",
+    "value": 3000,
+    "suffix": "+",
+    "source": "The leaders of Set Aflame Ministries",
+    "asOf": "2026-12-18"
   },
   "freed-from-slavery": {
     "label": "People freed from slavery",

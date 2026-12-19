@@ -3,6 +3,7 @@ import Flames from "../../components/Flames.astro";
 import MinistryEnd from "../../components/MinistryEnd.astro";
 import Opening from "../../components/Opening.astro";
 import Pastors from "../../components/Pastors.astro";
+import Photo from "../../components/Photo.astro";
 import Stages from "../../components/Stages.astro";
 import Base from "../../layouts/Base.astro";
 import { ministry } from "../../lib/content.ts";
@@ -13,7 +14,7 @@ const [problem, answer] = pastors.body!.trim().split("\n\n");
 ---
 
 <Base title={name} description={tagline} share="road">
-  <Opening title={name} print="road" measure={12} todo="TODO: a photo in place of this print">
+  <Opening title={name} photo="teaching" measure={12} line>
     <p class="lede">{tagline}</p>
   </Opening>
 
@@ -28,13 +29,16 @@ const [problem, answer] = pastors.body!.trim().split("\n\n");
   </section>
 
   <section class="section split">
-    <h2>How a pastor is sent</h2>
+    <div class="aside">
+      <h2>How a pastor is sent</h2>
+      <Photo id="bicycles" sizes="(min-width: 64rem) 40vw, 100vw" />
+    </div>
     <Stages stages={stages} />
   </section>
 
   <section class="section out">
     <h2>Who you stand with</h2>
-    <p class="lede">We change every name and never show a face, so nobody can be found through this site.</p>
+    <p class="lede">We change every name and only say the country, so nobody can be found through this site.</p>
     <Pastors />
   </section>
 

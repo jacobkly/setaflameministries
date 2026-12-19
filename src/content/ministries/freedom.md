@@ -37,8 +37,8 @@ faq:
     a: "TODO: answer from the leaders"
   - q: Does paying a debt reward the kiln owner?
     a: "TODO: answer from the leaders. Careful donors will ask this"
-  - q: Why don’t you show names and faces?
-    a: To keep people safe. Freed families and local leaders can be put in danger if someone recognizes them.
+  - q: Why don’t you say who they are?
+    a: To keep people safe. Freed families and local leaders can be put in danger if their name or town gets out.
 statIds: [freed-from-slavery, families-freed, average-debt, children-in-school, slavery-pakistan]
 featuredStory: placeholder
 prayer:

@@ -1,5 +1,5 @@
 ---
-/** One print or portrait as a picture: a few sizes to pick from, and a taller version for phones if there is one. */
+/** One print, portrait or photo as a picture: a few sizes to pick from, and a taller version for phones if there is one. */
 import { getImage } from "astro:assets";
 import { picture } from "../lib/art.ts";
 
@@ -9,26 +9,37 @@ interface Props {
   sizes: string;
   /** Load it right away, because it's the first thing people see. */
   first?: boolean;
+  /** A photo in color. It's saved with more detail, up to its own full size. */
+  photo?: boolean;
   /** Leave out the description, for a second copy of the same print. */
   silent?: boolean;
   class?: string;
 }
 
-const { id, tall, sizes, first = false, silent = false, class: name } = Astro.props;
+const { id, tall, sizes, first = false, photo = false, silent = false, class: name } = Astro.props;
 const { src, alt } = await picture(id);
-const widths = [320, 480, 800, 960, 1200, 1600, 2400].filter((width) => width <= src.width);
-const image = await getImage({ format: "webp", quality: 60, src, widths, sizes });
+/** The steps that fit. A photo also gets its own width, so nothing of it is lost. */
+const fitting = (steps: number[], full: number) => {
+  const fit = steps.filter((step) => step <= full);
+  return photo && full < Math.max(...steps) && !fit.includes(full) ? [...fit, full] : fit;
+};
+const steps = [320, 480, 800, 960, 1200, 1600, 2400];
+const widths = fitting(photo ? [...steps, 2880, 3840] : steps, src.width);
+const webp = { format: "webp", quality: photo ? 75 : 60 } as const;
+const avif = { format: "avif", quality: photo ? 60 : 50 } as const;
+const image = await getImage({ ...webp, src, widths, sizes });
 
 // AVIF is about half the size of WebP for these prints. Browsers take the first one they can show.
 const sources: { media?: string; sizes: string; image: typeof image }[] = [
-  { sizes, image: await getImage({ format: "avif", quality: 50, src, widths, sizes }) },
+  { sizes, image: await getImage({ ...avif, src, widths, sizes }) },
 ];
 if (tall) {
-  const phone = { src: (await picture(tall)).src, widths: [480, 800, 1080], sizes: "100vw" };
+  const tallSrc = (await picture(tall)).src;
+  const phone = { src: tallSrc, widths: fitting(photo ? [480, 800, 1080, 1440] : [480, 800, 1080], tallSrc.width), sizes: "100vw" };
   const media = "(max-width: 47.99rem)";
   sources.unshift(
-    { media, sizes: "100vw", image: await getImage({ format: "avif", quality: 50, ...phone }) },
-    { media, sizes: "100vw", image: await getImage({ format: "webp", quality: 60, ...phone }) },
+    { media, sizes: "100vw", image: await getImage({ ...avif, ...phone }) },
+    { media, sizes: "100vw", image: await getImage({ ...webp, ...phone }) },
   );
 }
 ---

@@ -102,6 +102,17 @@ async function checkLayout(chrome: Chrome, route: string) {
       })
       .map((item) => item.textContent.trim().slice(0, 60))`);
     problems.push(...wide.map((text) => `${width} px: a word is wider than its column: ${text}`));
+    const soft = await page.evaluate<string[]>(`Promise.all([...document.querySelectorAll(".photo img")].map(async (image) => {
+      // The largest copy of the one shown: the photo has no more detail than that.
+      const set = [...image.parentElement.querySelectorAll("source")].find((item) => !item.media || matchMedia(item.media).matches);
+      const file = new Image();
+      file.src = set.srcset.split(", ").at(-1).split(" ")[0];
+      await file.decode();
+      const { width, height } = image.getBoundingClientRect();
+      const shown = Math.max(width, (height * file.naturalWidth) / file.naturalHeight);
+      return shown > file.naturalWidth ? file.src.split("/").at(-1).split(".")[0] + " is " + Math.round(shown) + " px wide and has only " + file.naturalWidth : "";
+    })).then((found) => found.filter(Boolean))`);
+    problems.push(...soft.map((text) => `${width} px: a photo is stretched: ${text}`));
     problems.push(...errors.map((error) => `${width} px: ${error}`));
     await page.close();
   }

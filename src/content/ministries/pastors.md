@@ -24,7 +24,7 @@ stages:
     body: A monthly gift lets them give their time to the work. Sponsors get updates on the pastor they support.
 faq:
   - q: Will I know my pastor’s real name?
-    a: No. Every name and picture is changed, because being known can put a pastor in danger.
+    a: No. Every name is changed, because being known can put a pastor in danger.
   - q: What updates will I get?
     a: "You’ll get updates on the pastor you sponsor. TODO: how often, and what’s in them"
   - q: Why is the amount different from one country to another?

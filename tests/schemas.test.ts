@@ -45,6 +45,10 @@ test("a field image needs a reviewer and a review date", () => {
   assert.ok(ok(schemas.media, without({ ...media, origin: "us-shoot" }, "privacyReviewedBy")));
 });
 
+test("a field photo that still waits for its review can be shown", () => {
+  assert.ok(ok(schemas.media, { ...media, privacyReviewedBy: "TODO: who checked it", reviewedAt: "TODO: the date" }));
+});
+
 test("only anonymous media can go without consent", () => {
   assert.ok(!ok(schemas.media, { ...media, privacyLevel: "name-changed" }));
   assert.ok(ok(schemas.media, { ...media, privacyLevel: "name-changed", consent: true }));

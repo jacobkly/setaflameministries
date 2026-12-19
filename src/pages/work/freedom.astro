@@ -1,5 +1,6 @@
 ---
 import MinistryEnd from "../../components/MinistryEnd.astro";
+import Photo from "../../components/Photo.astro";
 import Print from "../../components/Print.astro";
 import Stages from "../../components/Stages.astro";
 import Wall from "../../components/Wall.astro";
@@ -12,7 +13,7 @@ const { name, tagline, chapters, stages } = freedom.data;
 ---
 
 <Base title={name} description={tagline} share="wall-open-wide">
-  <Wall title={name} lede={tagline} chapters={chapters!} todo="TODO: a photo in place of this print" />
+  <Wall title={name} lede={tagline} chapters={chapters!} />
 
   <section class="why" style={{ "--cut": cutTop(31) }}>
     <p class="display">{freedom.body}</p>
@@ -20,8 +21,16 @@ const { name, tagline, chapters, stages } = freedom.data;
   </section>
 
   <section class="section split">
-    <h2>How a family is freed</h2>
+    <div class="aside">
+      <h2>How a family is freed</h2>
+      <Photo id="loading-the-truck" sizes="(min-width: 64rem) 40vw, 100vw" />
+    </div>
     <Stages stages={stages} />
+  </section>
+
+  <section class="free">
+    <Photo id="debt-paid" sizes="(min-width: 64rem) 62vw, 100vw" />
+    <Photo id="hug-at-the-kiln" sizes="(min-width: 64rem) 32vw, 80vw" />
   </section>
 
   <MinistryEnd ministry={freedom} numbers="What we know so far" />
@@ -50,7 +59,31 @@ const { name, tagline, chapters, stages } = freedom.data;
     line-height: 1.02;
   }
 
+  /* Two photos of the same joy, one large and one lower and to the side. */
+  .free {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .free > :global(:last-child) {
+    width: 80%;
+    justify-self: end;
+  }
+
   @media (min-width: 64rem) {
+    .free {
+      grid-template-columns: minmax(0, 62fr) minmax(0, 32fr);
+      gap: var(--space-4);
+      align-items: start;
+      padding-right: var(--gutter);
+    }
+
+    .free > :global(:last-child) {
+      width: auto;
+      justify-self: stretch;
+      margin-top: var(--space-16);
+    }
+
     .why {
       grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
       align-items: center;

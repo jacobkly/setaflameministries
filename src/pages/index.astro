@@ -4,6 +4,7 @@ import Countries from "../components/Countries.astro";
 import Give from "../components/Give.astro";
 import Newsletter from "../components/Newsletter.astro";
 import Opening from "../components/Opening.astro";
+import Photo from "../components/Photo.astro";
 import Print from "../components/Print.astro";
 import Stats from "../components/Stats.astro";
 import WithArrow from "../components/WithArrow.astro";
@@ -16,12 +17,12 @@ const lede = `We free families held by debt, stand with local pastors and build 
 const story = stories[0];
 const flagships = ministries.filter(({ data }) => data.flagship);
 const others = ministries.filter(({ data }) => !data.flagship);
-/** How wide each chapter's print is on a large screen. */
-const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churches: "100vw" };
+/** The print shows the part of the work we can't show. The photo on top of it shows what came of it. */
+const PHOTOS: Record<string, string> = { freedom: "leaving-the-kiln", pastors: "under-a-tree", churches: "church-family" };
 ---
 
 <Base description={lede} newsletter={false}>
-  <Opening title="Setting a flame in the darkest of places" print="night-wide" tall="night-tall" measure={9} todo="TODO: a photo in place of this print">
+  <Opening title="Setting a flame in the darkest of places" print="night-wide" tall="night-tall" measure={9}>
     <p>{lede}</p>
     <a class="more" href="#work">See what a gift does</a>
   </Opening>
@@ -48,24 +49,29 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
     {
       flagships.map((ministry) => (
         <article class:list={["chapter", ministry.id]}>
-          <Print id={ministry.data.printId} sizes={`(min-width: 64rem) ${WIDTHS[ministry.id]}, (min-width: 48rem) 100vw, 125vw`} todo="TODO: a photo of this work, next to the print" />
-          <h3 class="on-print" data-text={ministry.data.name}>
-            <a href={`/work/${ministry.id}`}><WithArrow text={ministry.data.name} /></a>
-          </h3>
-          <div class="text">
+          <div class="lead">
+            <h3 class="on-print" data-text={ministry.data.name}>
+              <a href={`/work/${ministry.id}`}><WithArrow text={ministry.data.name} /></a>
+            </h3>
             <p class="lede">{ministry.data.tagline}</p>
-            <p>{ministry.body!.trim().split("\n\n")[0]}</p>
-            <a class="more" href={`/work/${ministry.id}`}>
-              How it works<span class="hidden-label">: {ministry.data.name}</span>
-            </a>
+            <Print id={ministry.data.printId} sizes={`(min-width: 64rem) ${ministry.id === "churches" ? "100vw" : "50vw"}, (min-width: 48rem) 100vw, 125vw`} />
           </div>
-          <div class="gift">
-            <ul>
-              {prices(ministry).map((price) => (
-                <li>{price}</li>
-              ))}
-            </ul>
-            <Give form={ministry.data.zeffyFormUrl} label={ministry.data.givingUnit.label} />
+          <div class="rest">
+            <Photo id={PHOTOS[ministry.id]} sizes="(min-width: 64rem) 58vw, 100vw" />
+            <div class="text">
+              <p>{ministry.body!.trim().split("\n\n")[0]}</p>
+              <a class="more" href={`/work/${ministry.id}`}>
+                How it works<span class="hidden-label">: {ministry.data.name}</span>
+              </a>
+            </div>
+            <div class="gift">
+              <ul>
+                {prices(ministry).map((price) => (
+                  <li>{price}</li>
+                ))}
+              </ul>
+              <Give form={ministry.data.zeffyFormUrl} label={ministry.data.givingUnit.label} />
+            </div>
           </div>
         </article>
       ))
@@ -103,7 +109,7 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
   <div class="fire" style={{ "--cut": cutTop(7) }}>
     <section class="proof">
       <h2>What has happened so far</h2>
-      <Stats ids={["people-reached", "salvations", "freed-from-slavery", "church-plants"]} />
+      <Stats ids={["salvations", "healings", "freed-from-slavery", "church-plants"]} />
       <a class="more" href="/about/accountability">How we look after gifts</a>
     </section>
 
@@ -172,29 +178,51 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
     padding-bottom: var(--space-8);
   }
 
-  .chapter > :global(:not(.print)) {
-    margin-inline: var(--gutter);
-  }
-
   .chapter h3 {
     font-size: var(--size-h1);
   }
 
-  /* The name sits in the sky of its print. */
+  .chapter :global(.photo) {
+    z-index: 1;
+    border-block: var(--space-1) solid var(--bg);
+  }
+
+  /* The name sits in the sky of its print, and the photo steps in over the bottom of it. */
   @media (max-width: 63.99rem) {
-    .chapter > :global(.print),
+    .lead,
+    .rest {
+      display: contents;
+    }
+
+    .chapter :global(.print),
     .chapter h3 {
       grid-area: 1 / 1;
     }
 
     .chapter h3 {
       align-self: start;
-      margin-top: var(--space-3);
+      margin: var(--space-3) var(--gutter) 0;
+    }
+
+    .chapter :global(.photo) {
+      grid-row: 2;
+      margin: calc(-1 * var(--space-12)) 0 0 var(--space-6);
+      border-left: var(--space-1) solid var(--bg);
+    }
+
+    .pastors :global(.photo) {
+      margin-inline: 0 var(--space-6);
+      border-right: var(--space-1) solid var(--bg);
+      border-left: 0;
+    }
+
+    .chapter :is(.lede, .text, .gift) {
+      margin-inline: var(--gutter);
     }
   }
 
   @media (max-width: 47.99rem) {
-    .chapter :global(img) {
+    .chapter :global(.print img) {
       aspect-ratio: 4 / 5;
     }
   }
@@ -354,51 +382,97 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
       padding-bottom: var(--space-16);
     }
 
+    /* Two columns that meet in the middle: the print reaches under the photo next to it. */
     .freedom,
     .pastors {
-      grid-template-rows: 1fr auto auto;
-      align-items: end;
+      gap: 0;
     }
 
-    .freedom {
-      grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
-    }
-
+    /* --photo is how tall the photo is at this width. */
     .pastors {
+      --photo: 43.5vw;
+
       grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
     }
 
-    .freedom > :global(.print) {
-      grid-row: 1 / 4;
+    .freedom {
+      --photo: 38.7vw;
+
+      grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+    }
+
+    .freedom .rest {
+      grid-area: 1 / 1;
+    }
+
+    /* The bottom of the print hangs below the photo, however long the words next to it are. */
+    :is(.freedom, .pastors) .lead {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
       align-self: start;
+      min-height: calc(min(var(--photo), 100svh - var(--header)) + 19vw);
     }
 
-    .pastors > :global(.print) {
-      grid-row: 1 / 3;
-      grid-column: 2;
-      align-self: start;
+    :is(.freedom, .pastors) .lead > :global(:not(.print)) {
+      margin-inline: var(--space-4) var(--gutter);
     }
 
-    .freedom > :global(:not(.print)) {
-      margin-left: 0;
+    .pastors .lead > :global(:not(.print)) {
+      margin-inline: var(--gutter) var(--space-4);
     }
 
-    .pastors > :global(:not(.print)) {
-      grid-column: 1;
-      margin-right: 0;
+    :is(.freedom, .pastors) h3 {
+      font-size: min(var(--size-h1), 6.6vw);
     }
 
-    .freedom h3 {
-      font-size: min(var(--size-h1), 7.3vw);
+    :is(.freedom, .pastors) :global(.print) {
+      width: 119%;
+      margin-top: auto;
     }
 
-    .pastors h3 {
-      font-size: min(var(--size-h1), 7.1vw);
+    .freedom :global(.print) {
+      margin-left: -19%;
     }
 
-    .pastors > .gift {
-      grid-column: 2;
-      margin: 0 var(--gutter) 0 0;
+    :is(.freedom, .pastors) .rest {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(max-content, calc(50% - var(--space-2)));
+      gap: var(--space-4);
+      align-content: start;
+      padding-inline: var(--gutter) calc(8vw + var(--space-4));
+    }
+
+    .pastors .rest {
+      padding-inline: calc(8vw + var(--space-4)) var(--gutter);
+    }
+
+    :is(.freedom, .pastors) .gift li {
+      font-size: min(var(--size-h2), 3.4vw);
+    }
+
+    /* The column is never narrower than its button. The prices don't get to widen it. */
+    :is(.freedom, .pastors) .gift ul {
+      width: 0;
+      min-width: 100%;
+    }
+
+    :is(.freedom, .pastors) .gift :global(.button) {
+      white-space: nowrap;
+    }
+
+    .freedom :global(.photo) {
+      grid-column: 1 / -1;
+      margin-inline: calc(-1 * var(--gutter)) calc(-8vw - var(--space-4));
+      border-right: var(--space-1) solid var(--bg);
+    }
+
+    .pastors :global(.photo) {
+      grid-column: 1 / -1;
+      margin-inline: calc(-8vw - var(--space-4)) calc(-1 * var(--gutter));
+      border-left: var(--space-1) solid var(--bg);
     }
 
     /* The name sits in the print's own night sky. */
@@ -407,7 +481,11 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
       padding-bottom: var(--space-12);
     }
 
-    .churches > :global(.print),
+    .churches :is(.lead, .rest) {
+      display: contents;
+    }
+
+    .churches :global(.print),
     .churches h3 {
       grid-row: 1;
       grid-column: 1 / -1;
@@ -416,7 +494,29 @@ const WIDTHS: Record<string, string> = { freedom: "64vw", pastors: "58vw", churc
     .churches h3 {
       align-self: start;
       max-width: 7ch;
-      margin-top: var(--space-8);
+      margin: var(--space-8) var(--gutter) 0;
+    }
+
+    .churches :global(.photo) {
+      grid-row: 2 / 4;
+      grid-column: 2;
+      margin-top: -10vw;
+      border-left: var(--space-1) solid var(--bg);
+    }
+
+    .churches :is(.lede, .text) {
+      grid-column: 1;
+      margin-inline: var(--gutter) 0;
+    }
+
+    .churches .text {
+      grid-row: 3 / 5;
+    }
+
+    .churches .gift {
+      grid-row: 4;
+      grid-column: 2;
+      margin-inline: var(--space-1) var(--gutter);
     }
 
     .others {

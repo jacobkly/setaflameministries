@@ -1,33 +1,46 @@
 ---
-/** The top of a page: a print over the whole screen, with the title and a few words cut into it. */
+/** The top of a page: a photo or a print over the whole screen, with the title and a few words cut into it. */
+import Photo from "./Photo.astro";
 import Print from "./Print.astro";
+import { picture } from "../lib/art.ts";
 import { longestWord } from "../lib/content.ts";
 import { cutLeft, cutRight, cutTop } from "../lib/cuts.ts";
 
 interface Props {
   title: string;
-  print: string;
+  /** A photo, or a print where there is no photo yet. */
+  photo?: string;
+  print?: string;
+  /** A taller version of the same picture for phones. */
   tall?: string;
   /** Widest line of the title, in characters. */
   measure?: number;
-  /** The side with no light in it. */
+  /** On computers the title is one line, so it stays in the sky of a photo and off the faces. */
+  line?: boolean;
+  /** On phones the picture starts behind the last line of the title. It's less tall then, so more of its width fits. */
+  low?: boolean;
+  /** The side for the words, with nothing in it that has to be seen. */
   side?: "left" | "right";
   /** What will take the print's place, starting with "TODO: ". A small note on the print says so. */
   todo?: string;
 }
 
-const { title, print, tall, measure = 11, side = "left", todo } = Astro.props;
+const { title, photo, print, tall, measure = 11, line, low, side = "left", todo } = Astro.props;
+/** As wide as the screen, or as wide as it has to be to fill the height. */
+const { src } = await picture((photo ?? print)!);
+const sizes = `(min-width: 48rem) max(100vw, ${Math.round((100 * src.width) / src.height)}vh), 125vw`;
 const cut = side === "left" ? cutRight(3) : cutLeft(3);
 ---
 
-<section class:list={["opening", side]} style={{ "--edge": cutTop(23, 46, 1.5) }}>
+<section class:list={["opening", side, { low }]} style={{ "--edge": cutTop(23, 46, 1.5) }}>
   <div class="text">
-    <h1 class:list={["on-print", { short: title.length < 10 }]} data-text={title} style={{ "max-width": `${measure}ch`, "--longest": longestWord(title) }}>{title}</h1>
+    <h1 class:list={["on-print", { short: title.length < 10, line }]} data-text={title} style={{ "--measure": `${measure}ch`, "--longest": longestWord(title), "--letters": title.length }}>{title}</h1>
     <div class="plate" style={{ "--cut": cut }}>
       <slot />
     </div>
   </div>
-  <Print id={print} tall={tall} first fill sizes="(min-width: 48rem) max(100vw, 178vh), 125vw" todo={todo} />
+  {photo && <Photo id={photo} tall={tall} first fill sizes={sizes} />}
+  {print && <Print id={print} tall={tall} first fill sizes={sizes} todo={todo} />}
 </section>
 
 <style>
@@ -39,6 +52,7 @@ const cut = side === "left" ? cutRight(3) : cutLeft(3);
   }
 
   h1 {
+    max-width: var(--measure);
     font-size: min(var(--size-display), 18svh, calc((100vw - 2 * var(--gutter)) / var(--longest) / 0.48));
     line-height: 0.88;
   }
@@ -51,7 +65,7 @@ const cut = side === "left" ? cutRight(3) : cutLeft(3);
     background: var(--bg);
   }
 
-  /* The title hangs in the sky of the print, and the words stand on black that bites into its ground. */
+  /* The title hangs in the sky of the picture, and the words stand on black that bites into its ground. */
   @media (max-width: 47.99rem) {
     .opening {
       grid-template-rows: auto minmax(12.5rem, 1fr) auto;
@@ -61,8 +75,14 @@ const cut = side === "left" ? cutRight(3) : cutLeft(3);
       display: contents;
     }
 
-    .opening > :global(.print) {
+    .opening > :global(figure) {
       grid-area: 1 / 1 / 3;
+    }
+
+    .low > :global(figure) {
+      grid-area: 2 / 1;
+      margin-top: calc(-1 * var(--space-6));
+      clip-path: var(--edge);
     }
 
     h1 {
@@ -126,6 +146,14 @@ const cut = side === "left" ? cutRight(3) : cutLeft(3);
     .right .plate {
       margin: var(--space-4) calc(-1 * var(--gutter)) 0 0;
       padding: var(--space-3) var(--gutter) var(--space-6) var(--space-8);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    h1.line {
+      max-width: none;
+      font-size: min(var(--size-display), 18svh, calc((100vw - 2 * var(--gutter)) / var(--letters) / 0.46));
+      white-space: nowrap;
     }
   }
 

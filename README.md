@@ -10,7 +10,7 @@ The website of Set Aflame Ministries, a Christian ministry that plants churches,
 
 - **The story comes first.** It starts in the dark and gets warmer as you scroll: what life there is like, what the ministry does about it, and how to give, pray or go.
 - **Every illustration is a block print, drawn by code.** Two inks on black, and one light in each picture. The map and the church you can take apart are drawn while the site builds.
-- **It protects people.** No names, faces or places smaller than a country for anyone in the field. The build stops if a picture still holds location data.
+- **It protects people.** No names, and no places smaller than a country, for anyone in the field. The build stops if a picture still holds location data.
 - **It's light and quiet.** Plain pages with no backend, no tracking and no cookies, readable without JavaScript, and every animation can be turned off at the bottom of each page.
 
 Built with [Astro](https://astro.build), TypeScript and [GSAP](https://gsap.com). Set in Big Shoulders and Piazzolla.

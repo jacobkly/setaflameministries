@@ -1,6 +1,7 @@
 ---
 import MinistryEnd from "../../components/MinistryEnd.astro";
 import Opening from "../../components/Opening.astro";
+import Photo from "../../components/Photo.astro";
 import Base from "../../layouts/Base.astro";
 import { ministry } from "../../lib/content.ts";
 
@@ -9,11 +10,11 @@ const { name, tagline, stages } = revive.data;
 ---
 
 <Base title={name} description={tagline} share="gathering">
-  <Opening title={name} print="gathering" measure={9} todo="TODO: a photo in place of this print">
+  <Opening title={name} photo="youth-prayer" tall="youth-prayer-tall" side="right" measure={9} line>
     <p class="lede">{tagline}</p>
   </Opening>
 
-  <section class="section">
+  <section class="what">
     <h2 class="hidden-label">What we do</h2>
     <ol class="words">
       {
@@ -25,15 +26,23 @@ const { name, tagline, stages } = revive.data;
         ))
       }
     </ol>
+    <Photo id="youth-gathering" sizes="(min-width: 64rem) 42vw, 100vw" />
   </section>
 
   <MinistryEnd ministry={revive} numbers="So far" next="go" />
 </Base>
 
 <style>
+  .what {
+    display: grid;
+    gap: var(--space-8);
+    padding-top: var(--space-8);
+  }
+
   .words {
     display: grid;
     gap: var(--space-8);
+    margin-inline: var(--gutter);
   }
 
   li {
@@ -63,14 +72,17 @@ const { name, tagline, stages } = revive.data;
   }
 
   @media (min-width: 64rem) {
-    li {
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: var(--space-6);
-      align-items: end;
+    .what {
+      grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+      gap: 0;
+      padding-top: var(--space-12);
     }
 
-    li:nth-child(2) {
-      margin-left: 12vw;
+    /* The photo stays in view while the words grow next to it. */
+    .what > :global(.photo) {
+      position: sticky;
+      top: var(--header);
+      align-self: start;
     }
   }
 </style>

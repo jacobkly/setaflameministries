@@ -2,6 +2,7 @@
 import Faq from "../components/Faq.astro";
 import Next from "../components/Next.astro";
 import Opening from "../components/Opening.astro";
+import Photo from "../components/Photo.astro";
 import Todo from "../components/Todo.astro";
 import Base from "../layouts/Base.astro";
 import { settings } from "../lib/content.ts";
@@ -10,6 +11,7 @@ const mail = (subject: string) => `mailto:${settings.email}?subject=${encodeURIC
 const WAYS = [
   {
     title: "Join a trip",
+    photo: "walking-together",
     body: "Go with a small team, meet local believers and share the gospel next to them.",
     note: "We don’t post where or when a team travels. Write to us, and we’ll tell you in person.",
     todo: "TODO: who can join, how long a trip is and what it costs",
@@ -40,15 +42,18 @@ const QUESTIONS = [
 ---
 
 <Base title="Go" description="Join a trip, volunteer from home or host a fundraiser with Set Aflame Ministries." share="sending">
-  <Opening title="Go" print="sending" side="right" todo="TODO: a photo in place of this print">
+  <Opening title="Go" photo="a-full-room" tall="a-full-room-tall">
     <p class="lede">Some are sent far away. Some light a lamp right where they live.</p>
   </Opening>
 
   {
-    WAYS.map(({ title, body, note, todo, action, subject }) => (
+    WAYS.map(({ title, photo, body, note, todo, action, subject }) => (
       <section class="section way">
-        <h2>{title}</h2>
-        <div>
+        <div class="name">
+          <h2>{title}</h2>
+          {photo && <Photo id={photo} sizes="(min-width: 64rem) 55vw, 100vw" />}
+        </div>
+        <div class="words">
           <p class="lede">{body}</p>
           {note && <p>{note}</p>}
           <Todo text={todo} />
@@ -79,7 +84,12 @@ const QUESTIONS = [
     line-height: var(--leading-display);
   }
 
-  .way div {
+  .name {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .words {
     display: grid;
     gap: var(--space-3);
     justify-items: start;

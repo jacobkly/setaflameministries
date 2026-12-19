@@ -2,6 +2,7 @@
 import Builder from "../../../components/Builder.astro";
 import MinistryEnd from "../../../components/MinistryEnd.astro";
 import Opening from "../../../components/Opening.astro";
+import Photo from "../../../components/Photo.astro";
 import Stages from "../../../components/Stages.astro";
 import Base from "../../../layouts/Base.astro";
 import { ministry } from "../../../lib/content.ts";
@@ -15,7 +16,7 @@ const SIZES = [
 ---
 
 <Base title={name} description={`${tagline} See what a church is made of and what every part costs.`} share="church">
-  <Opening title={name} print="church" measure={8} todo="TODO: a photo in place of this print">
+  <Opening title={name} photo="worship" tall="worship-tall" measure={8}>
     <p class="lede">{tagline}</p>
   </Opening>
 
@@ -24,9 +25,14 @@ const SIZES = [
   </section>
 
   <section class="section split">
-    <h2>From one leader to a building</h2>
+    <div class="aside">
+      <h2>From one leader to a building</h2>
+      <Photo id="fifty-believers" sizes="(min-width: 64rem) 40vw, 100vw" />
+    </div>
     <Stages stages={stages} />
   </section>
+
+  <Photo id="church-family" sizes="100vw" />
 
   <section class="section sizes" aria-labelledby="parts">
     <h2 id="parts">What a church is made of</h2>

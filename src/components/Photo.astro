@@ -1,0 +1,69 @@
+---
+/**
+ * A real photo in its own colors, only cropped. It has no ink and never moves: the prints tell the
+ * part we can't show, and the photo answers with what really happened.
+ */
+import Plate from "./Plate.astro";
+import { focus } from "../lib/art.ts";
+
+interface Props {
+  id: string;
+  /** A taller crop of the same photo for phones. */
+  tall?: string;
+  sizes: string;
+  /** The photo at the top of a page. It loads right away. */
+  first?: boolean;
+  /** Fills its container. On phones it fills its own row. */
+  fill?: boolean;
+  class?: string;
+}
+
+const { id, tall, sizes, first, fill, class: name } = Astro.props;
+---
+
+<figure class:list={["photo", { fill }, name]} style={{ "--focus": focus(id), "--focus-tall": focus(tall ?? id) }}>
+  <Plate id={id} tall={tall} sizes={sizes} first={first} photo />
+</figure>
+
+<style>
+  .photo {
+    position: relative;
+  }
+
+  .photo :global(picture) {
+    display: block;
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    object-fit: cover;
+    object-position: var(--focus);
+  }
+
+  /* Never taller than the screen, like the prints, or than the --tallest its place allows. */
+  .photo:not(.fill) :global(img) {
+    max-height: var(--tallest, calc(100svh - var(--header)));
+  }
+
+  @media (max-width: 47.99rem) {
+    .photo :global(img) {
+      object-position: var(--focus-tall);
+    }
+  }
+
+  .fill :global(picture) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .fill :global(img) {
+    height: 100%;
+  }
+
+  @media (min-width: 48rem) {
+    .fill {
+      position: absolute;
+      inset: 0;
+    }
+  }
+</style>

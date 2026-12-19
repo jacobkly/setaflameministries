@@ -60,7 +60,7 @@ All of them are in `src/styles/tokens.css`, and nothing outside it holds a raw c
 - Numbered steps (`Stages.astro`) have their numbers centred in their own column, with the fuse running down through the middle.
 - **The church builder** (`Builder.astro`): on computers, once the church is all apart it stops under the header with the size picker and the parts list still beside it, and the heading above when the screen is tall enough for that. On a short screen the parts sit closer and the church gets smaller, so nothing leaves the screen.
 - The first screen shows the title, what the page is about and the picture. No print or map is ever taller than the screen, however wide it is. A print is cropped around its light, so the light stays put at any size.
-- Titles lie over the prints, on phones as much as on computers. Words on a print get an uncut black strip behind them (`.on-print`), like the key block of a real print, so they stay readable.
+- Titles lie over the pictures, on phones as much as on computers. Words on a print or a photo get an uncut black strip behind them (`.on-print`), like the key block of a real print, so they stay readable.
 - Edges between black and orange are cut, never straight. The shapes come from `src/lib/cuts.ts`, from a seed, so they stay the same on every build.
 - No cards and no boxes around content. Thin rules and space separate things.
 - A title that's a link carries an arrow (`WithArrow.astro`), so people see it opens something without hovering over it.
@@ -105,21 +105,30 @@ Nothing waits behind a grey bar or a spinner.
 
 - **Prints** are drawn by our own scripts in `scripts/art/`. `engrave.py` is a small wood engraver: every mark is a gouge stroke along a direction field, with tapered ends and a hand wobble, and light is only how wide and close the cuts are. Each scene is in a `scenes_*.py` file. The orange ink is printed by growing rays from the light, so the page can print it in front of you.
 - **People** in the prints are silhouettes. No faces, and nothing that could point to a place. The four country prints are the exception: each shows one thing the whole country is known for, such as the Taj Mahal, and never anything near the work.
-- **Portraits:** only the US team has faces, and they're their own photos, because the leaders asked for that. `portraits.py` cuts them all to the same frame and turns them black and white. Their light and their background stay as they were taken: no cut-out, no orange and no toning, because the photos from the field won't be edited either.
+- **Portraits** of the US team are their own photos, because the leaders asked for that. `portraits.py` cuts them all to the same frame and turns them black and white. Their light and their background stay as they were taken: no cut-out, no orange and no toning, because the photos from the field won't be edited either.
 - **The map and the church** are drawn while the site builds (`src/lib/map.ts`, `src/lib/church-drawing.ts`), in the same strokes.
 - **Captions:** a print that stays is just a picture, with no label. Only a print that stands in for a real person or their story says so: "Illustration", or "Still to add: a photo for the real story".
-- **Photos** from the field, once there are any: one treatment (crop, grade, grain) for all, a duotone or a crop to hands, backs or landscape for sensitive ones, and the review in CONTENT.md.
-- **More photos are coming** (December 2026). Some of the board want the site to feel calmer and more professional, and older visitors trust photos more than drawings. So:
-  - The top of most pages becomes a real photo. About and its pages can keep a print.
-  - Prints stay as the thread through the site, but next to the photos, not instead of them. On the home page chapters, for example, a print sits in one corner and a photo steps in on the diagonal from it. Not every section gets a print.
-  - Until a photo is there, the place says so: "Still to add: a photo from Pakistan", "Still to add: a photo for the real story". Never "a photo to draw from".
-  - The note is quiet: one short line in caption size, in the corner of the print away from the words (`todo` on `Print`, `Opening` and `Wall`). On tablets it goes to the top corner, because the words fill the bottom. It never moves the layout and never covers a title.
+- **Photos** are the leaders' own, from the field and from the US (`Photo.astro`). They keep their own colors. They are only cropped: no duotone, no grain, no ink and no animation. Words that give away a place or a church are smoothed over, and nothing else is changed. The review is in CONTENT.md.
+- **Sharpness:** keep as much of a photo as you can, because a deep crop turns soft. A photo across the whole screen comes from a large original and is saved at up to 3840 px, so it stays sharp on a big monitor. A small original goes in a small place. The crusade photo is the one exception: it's only 1600 px wide, until the leaders find the original.
+
+### Prints and photos together
+
+The print tells the part we can't show, and the photo answers with what really happened: the kiln at night, then a family riding away from it.
+
+- The home page keeps its prints. In its three chapters a photo steps in over the corner of the print, with a thin black edge like a second sheet laid on the first. The freedom and pastors chapters mirror each other.
+- The top of each ministry page, Pray and Go is a photo, and the widest places get the best ones. Freedom keeps its wall, because the wall is the story. Home, About, Stories and the countries keep their prints.
+- Pick a photo for what the words next to it say: prayer next to Pray, a church next to Build a Church. A photo that only fills a gap stays out.
+- A title never covers a face. It goes in the sky or the dark part of the photo, on one line if two would reach the people (`line` on `Opening`), on the side with nobody in it (`side`). On phones the photo can start behind the last line of the title instead of the first (`low`).
+- A photo under a section title (`.aside`) stays in view with it while the steps go by.
+- Never say or hint which country a photo is from. The leaders haven't told us, and it could point to someone.
+- Where a photo is still missing, a quiet note says so: one short line in caption size, in the corner of the print away from the words (`todo` on `Print`, `Opening` and `Wall`). On tablets it goes to the top corner, because the words fill the bottom. It never moves the layout and never covers a title. Say "a photo from Pakistan", never "a photo to draw from".
 
 ## Tried and dropped
 
 - Engraved portraits. They looked good, but the leaders wanted their real photos. Flat ones with fewer lines lost the likeness.
 - Grey photos cut out on orange. They matched the prints, but they'd have stood out next to the raw photos from the field.
 - The leaders' photos in colour. Black and white fits the site much better, and one of them was black and white already.
+- One look for every photo from the field (duotone, grain, hands and backs only). That was the plan while faces had to stay hidden. Now they don't, and the leaders' colors say more.
 - An "Illustration" tag on every print. It read as if a picture was still missing.
 - Grey loading bars and skeletons. The growing flame replaced them.
 - The Give dialog on paper. Next to Zeffy's white form the paper looked yellowish grey, and our Close showed beside Zeffy's X.

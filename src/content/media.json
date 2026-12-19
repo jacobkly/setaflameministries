@@ -270,5 +270,206 @@
     "origin": "portrait",
     "privacyLevel": "public",
     "consent": true
+  },
+  "a-full-room-tall": {
+    "file": "src/assets/photos/a-full-room-tall.webp",
+    "alt": "A team member raises a hand in prayer, with an interpreter next to them. In front of them women in colorful scarves sit on the floor and pray too",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "a-full-room": {
+    "file": "src/assets/photos/a-full-room.webp",
+    "alt": "A team member raises a hand in prayer, with an interpreter next to them. In front of them women in colorful scarves sit on the floor and pray too",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "bicycles": {
+    "file": "src/assets/photos/bicycles.webp",
+    "alt": "Ten pastors and evangelists stand in a row on a rooftop, each with a new bicycle",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "church-family": {
+    "file": "src/assets/photos/church-family.webp",
+    "alt": "About a hundred people of all ages stand in front of their yellow and green church with a red cross on top",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "crowd-tall": {
+    "file": "src/assets/photos/crowd-tall.webp",
+    "alt": "Thousands of people at night under two rows of bright lights, all the way to the horizon",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "crowd": {
+    "file": "src/assets/photos/crowd.webp",
+    "alt": "Thousands of people at night under two rows of bright lights, all the way to the horizon",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "debt-paid": {
+    "file": "src/assets/photos/debt-paid.webp",
+    "alt": "Freed families raise their arms in front of a brick kiln. Their banner says: Debt paid. Slavery to freedom",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "fifty-believers": {
+    "file": "src/assets/photos/fifty-believers.webp",
+    "alt": "Men, women and children stand in front of a small house between trees and raise their hands",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "hand-of-prayer": {
+    "file": "src/assets/photos/hand-of-prayer.webp",
+    "alt": "A man bends down and prays with his hand on the head of a woman in an orange and black scarf",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "hug-at-the-kiln": {
+    "file": "src/assets/photos/hug-at-the-kiln.webp",
+    "alt": "Two people hug at a brick kiln, next to long rows of bricks that dry in the sun. Others stand around them",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "leaving-the-kiln": {
+    "file": "src/assets/photos/leaving-the-kiln.webp",
+    "alt": "Freed families sit on the back of a truck and wave. The chimney of the brick kiln they are leaving stands behind them",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "loading-the-truck": {
+    "file": "src/assets/photos/loading-the-truck.webp",
+    "alt": "Three men load a family’s things onto a truck, a child’s orange tricycle with them. A brick kiln smokes behind them",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "prayed-for": {
+    "file": "src/assets/photos/prayed-for.webp",
+    "alt": "A team member prays with his hand on the head of a person in a yellow scarf, in the middle of a seated crowd",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "praying-together-tall": {
+    "file": "src/assets/photos/praying-together-tall.webp",
+    "alt": "Women in bright scarves stand close together outside in the evening and pray with raised hands. Some hold a Bible",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "praying-together": {
+    "file": "src/assets/photos/praying-together.webp",
+    "alt": "Women in bright scarves stand close together outside in the evening and pray with raised hands. Some hold a Bible",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "teaching": {
+    "file": "src/assets/photos/teaching.webp",
+    "alt": "People sit in rows in a hall with blue walls and listen to a speaker and an interpreter",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "under-a-tree": {
+    "file": "src/assets/photos/under-a-tree.webp",
+    "alt": "A pastor with a Bible in his hand speaks under a tree in a brick courtyard. People sit on the ground in front of him, some with their hands raised",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "walking-together": {
+    "file": "src/assets/photos/walking-together.webp",
+    "alt": "Team members and local believers walk together along a muddy road between trees",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "worship-tall": {
+    "file": "src/assets/photos/worship-tall.webp",
+    "alt": "A full church stands and sings under a high ceiling with lights",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "worship": {
+    "file": "src/assets/photos/worship.webp",
+    "alt": "A full church stands and sings under a high ceiling with lights",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "youth-gathering": {
+    "file": "src/assets/photos/youth-gathering.webp",
+    "alt": "Young people kneel and raise their hands in prayer while a speaker with a microphone bends down to them",
+    "origin": "us-shoot",
+    "privacyLevel": "anonymous",
+    "consent": true
+  },
+  "youth-prayer-tall": {
+    "file": "src/assets/photos/youth-prayer-tall.webp",
+    "alt": "A young man in a hoodie bows his head while another man prays with a hand on his head",
+    "origin": "us-shoot",
+    "privacyLevel": "anonymous",
+    "consent": true
+  },
+  "youth-prayer": {
+    "file": "src/assets/photos/youth-prayer.webp",
+    "alt": "A young man in a hoodie bows his head while another man prays with a hand on his head",
+    "origin": "us-shoot",
+    "privacyLevel": "anonymous",
+    "consent": true
   }
 }

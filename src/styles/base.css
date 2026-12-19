@@ -498,10 +498,25 @@ button:hover > .x-mark {
     gap: var(--space-8);
   }
 
-  .split > h2 {
+  .split :is(h2, .aside h2) {
     font-size: min(var(--size-h1), 8vw);
+  }
+
+  .split > :is(h2, .aside) {
     position: sticky;
     top: calc(var(--header) + var(--space-4));
     align-self: start;
+  }
+}
+
+/* A title with a photo under it. Both stay in view while the steps next to them go by. */
+.aside {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 64rem) {
+  .aside {
+    --tallest: min(58svh, 100svh - var(--header) - 18rem);
   }
 }

@@ -184,8 +184,9 @@ export const media = z
     caption: text.optional(),
     privacyLevel,
     consent: z.boolean(),
+    /** Who checked a field photo, and when. A TODO means it still waits, and the launch check fails on it. */
     privacyReviewedBy: text.optional(),
-    reviewedAt: isoDate.optional(),
+    reviewedAt: orTodo(isoDate).optional(),
   })
   .refine((item) => item.origin !== "field" || item.privacyReviewedBy, {
     path: ["privacyReviewedBy"],

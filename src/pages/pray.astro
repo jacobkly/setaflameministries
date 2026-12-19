@@ -2,6 +2,7 @@
 /** A week of prayer: four countries and three ministries, one a day. Today's day is printed in orange. */
 import Next from "../components/Next.astro";
 import Opening from "../components/Opening.astro";
+import Photo from "../components/Photo.astro";
 import WithArrow from "../components/WithArrow.astro";
 import Base from "../layouts/Base.astro";
 import { countries, ministries, settings } from "../lib/content.ts";
@@ -23,7 +24,7 @@ const week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
   description="Seven days, seven things to pray for. Pray with us for four countries and the people who serve there."
   share="prayer"
 >
-  <Opening title="Pray" print="prayer" todo="TODO: a photo in place of this print">
+  <Opening title="Pray" photo="praying-together" tall="praying-together-tall" side="right" low>
     <p class="lede">Seven days, seven things to pray for, so we all pray for the same one on the same day.</p>
     <a class="more today" href="#week">See the week</a>
   </Opening>
@@ -50,7 +51,10 @@ const week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
   </section>
 
   <section class="section split">
-    <h2>Pray with others</h2>
+    <div class="aside">
+      <h2>Pray with others</h2>
+      <Photo id="prayed-for" sizes="(min-width: 64rem) 40vw, 100vw" />
+    </div>
     <div class="together">
       <p>
         Want to pray with a friend, a small group or your church? <a href="/newsletter">Get the newsletter</a>. It has new

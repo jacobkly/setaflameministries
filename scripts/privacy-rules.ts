@@ -16,6 +16,7 @@ export interface MediaEntry {
   file: string;
   origin: string;
   privacyReviewedBy?: string;
+  reviewedAt?: string;
 }
 
 export interface Place {
@@ -58,6 +59,14 @@ export async function findImageMetadata(file: string): Promise<string[]> {
 export const hasVideoLocation = (bytes: Buffer) =>
   VIDEO_LOCATION_MARKS.some((mark) => bytes.includes(Buffer.from(mark, "latin1")));
 
+/** A field image is ready once a person has checked it. A TODO means it still waits. */
+const reviewed = ({ privacyReviewedBy, reviewedAt }: MediaEntry) =>
+  [privacyReviewedBy, reviewedAt].every((value) => value && !value.startsWith("TODO"));
+
+/** The field photos nobody has checked yet. The build names them, and only the launch check fails on them. */
+export const findUnreviewed = (media: Record<string, MediaEntry>) =>
+  Object.keys(media).filter((id) => media[id]!.origin === "field" && !reviewed(media[id]!));
+
 /** Astro names a built file "name.hash.webp", so the first part is the source name. */
 const stem = (file: string) => path.basename(file).split(".")[0];
 
@@ -71,7 +80,7 @@ export async function checkPrivacy(options: {
 }): Promise<string[]> {
   const { builtDir, contentDir, assetsDir, media, places } = options;
   const problems: string[] = [];
-  const byStem = new Map(Object.values(media).map((entry) => [stem(entry.file), entry]));
+  const listed = new Set(Object.values(media).map((entry) => stem(entry.file)));
   const built = new Set<string>();
 
   for (const root of [contentDir, builtDir]) {
@@ -105,11 +114,7 @@ export async function checkPrivacy(options: {
       }
       if (IMAGE.test(file) || VIDEO.test(file)) {
         built.add(stem(file));
-        const entry = byStem.get(stem(file));
-        if (!entry) problems.push(`${label}: has no entry in media.json`);
-        else if (entry.origin === "field" && !entry.privacyReviewedBy) {
-          problems.push(`${label}: is a field image with no privacy review`);
-        }
+        if (!listed.has(stem(file))) problems.push(`${label}: has no entry in media.json`);
       }
     }
   }

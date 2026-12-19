@@ -36,7 +36,7 @@ npm run check:pages -- /give --shots   # one page, with pictures in docs/screens
 - Plain Astro components and TypeScript. No React, no Next.js.
 - Static first. The only runtime piece is the Zeffy modal. No live totals and no click counting. The site doesn't list churches being built: nobody keeps that up to date.
 - $0. Free tools, self-hosted fonts with free licenses, no paid APIs or services.
-- No names, faces or places below country level for anyone in the field, unless the content files allow it.
+- No names and no places below country level for anyone in the field, unless the content files allow it. Faces are fine: the leaders said yes to all of them in December 2026.
 - About money, the site says what a gift accomplishes and nothing about how it's handled.
 - No third-party trackers. No secrets in the repo. The site doesn't need any.
 
@@ -59,9 +59,17 @@ python scripts/art/portraits.py           # the leaders' photos from docs/photos
 
 To add one: draw it in a `scenes_*.py` file, name it in `SCENES` in `prints.py`, give it an entry in `src/content/media.json` and say where its light is in `src/lib/art.ts`.
 
-Real photos stay in `docs/photos/`, which git ignores. Never commit one of anyone in the field, not even a grey or cropped copy. Only the print drawn from it goes into the repo.
+A portrait is the leader's own photo from `docs/photos/leaders/originals/`, named after the leader's file. `portraits.py` cuts it to the same 4:5 frame (its place is in `FRAMES`) and saves it at 960 × 1200 in black and white, with its own background and light. Nothing else is changed. `--engrave` still cuts the grey cut-outs in `docs/photos/leaders/` into prints, if that's ever wanted again.
 
-The leaders are the exception: they asked for their real photos. A portrait is the leader's own photo from `docs/photos/leaders/originals/`, named after the leader's file. `portraits.py` cuts it to the same 4:5 frame (its place is in `FRAMES`) and saves it at 960 × 1200 in black and white, with its own background and light. Nothing else is changed. `--engrave` still cuts the grey cut-outs in `docs/photos/leaders/` into prints, if that's ever wanted again.
+## Photos
+
+The leaders' photos from the field and from the US are in `src/assets/photos/`, in their own colors. Each one is a finished crop. The originals, with their camera data and file names, never go into the repo.
+
+- Only crop. Never redraw, recolor or retouch a person. Words that give away a place or a church are smoothed over, and nothing else is.
+- Keep crops loose and the file as large as the original allows, up to 3840 px wide for a photo across the whole screen. `check:pages` fails on a photo shown larger than its own pixels.
+- Name the file after what it shows, never after who or where.
+- Give it an entry in `src/content/media.json`, and a focus in `src/lib/art.ts` if a screen may cut it.
+- A person checks every field photo before launch, and their name and date go in `media.json`. Until then the photo can be on the site, because the leaders look at it there: `npm run build` lists the ones that wait, and `check:launch` fails on them. Never fill in a name without that person's word.
 
 The repo holds only pictures the site shows. Spares, old versions and tries stay in `docs/`: the build fails on a picture in `src/assets/` that no page uses.
 

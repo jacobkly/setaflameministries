@@ -39,19 +39,19 @@ Pick the most protective level that's true. When in doubt, use `anonymous`.
 | --- | --- | --- |
 | `public` | The US team only | Name and photo |
 | `name-changed` | Someone in the field who agreed to be shown | A changed name with an asterisk, plus the note above |
-| `anonymous` | Everyone else | No name. Illustration or representative image only |
+| `anonymous` | Everyone else | No name. A photo may show their face |
 
-Only `anonymous` media can be published without recorded consent. People from Muslim or Hindu backgrounds who came to faith are never shown identifiably.
+Faces may be shown. The leaders said yes to any and all of them in December 2026, so every photo they sent has `consent: true`. Names and places stay as strict as before: a face never comes with a real name, a church name, a town or a region. Anything but `anonymous` still needs recorded consent.
 
 ## Photo review checklist
 
-Every image and video goes through `src/content/media.json`. Before a field photo is published, a person checks it and adds their name as `privacyReviewedBy` with the date.
+Every image and video goes through `src/content/media.json`. Before launch a person checks every field photo and adds their name as `privacyReviewedBy` with the date. Until then the leaders look at the photos on the live site, which search engines are told to skip.
 
-- [ ] No recognizable face, unless consent is recorded
+- [ ] It came from the leaders, so its faces are fine
 - [ ] No flag, sign, shop name, school name, uniform, landmark or license plate
-- [ ] Nothing readable, including papers, screens and T-shirts
+- [ ] Nothing readable that points to a person, a church or a place, including papers, badges, screens and T-shirts
 - [ ] Nothing in a window or background that gives away the place
-- [ ] A clean crop or a duotone, never pixelation
+- [ ] Its own colors and a clean crop. Words that have to go are smoothed over, never pixelated
 - [ ] The file name says nothing about who or where
 - [ ] The caption doesn't hint at the place
 - [ ] A photo staged in the US is marked `us-shoot` and never captioned as a field photo

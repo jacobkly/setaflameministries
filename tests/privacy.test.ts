@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, before, test } from "node:test";
 import sharp from "sharp";
-import { buildPlaces, checkPrivacy, findPlaces, type MediaEntry } from "../scripts/privacy-rules.ts";
+import { buildPlaces, checkPrivacy, findPlaces, findUnreviewed, type MediaEntry } from "../scripts/privacy-rules.ts";
 
 const places = buildPlaces(JSON.parse(await readFile("scripts/blocked-places.json", "utf8")));
 let root: string;
@@ -63,12 +63,19 @@ test("a picture in the repo that no page shows fails", async () => {
   assert.deepEqual(problems, ["assets/spare.jpg: no page shows it, so keep it in docs/ instead of the repo"]);
 });
 
-test("a field image with no review fails", async () => {
-  const media = { photo: { file: "photo.jpg", origin: "field" } };
-  const image = await blank().toBuffer();
-  assert.match((await check("photo.jpg", image, media)).join(), /no privacy review/);
-  media.photo = { ...media.photo, privacyReviewedBy: "Test reviewer" } as MediaEntry;
-  assert.deepEqual(await check("photo.jpg", image, media), []);
+test("a field photo waits until it has both a name and a date", () => {
+  const reviews: Partial<MediaEntry>[] = [
+    {},
+    { privacyReviewedBy: "Test reviewer" },
+    { privacyReviewedBy: "Test reviewer", reviewedAt: "TODO: the date" },
+    { privacyReviewedBy: "TODO: who checked it", reviewedAt: "2026-12-18" },
+  ];
+  const photo = { file: "photo.jpg", origin: "field" };
+  for (const review of reviews) {
+    assert.deepEqual(findUnreviewed({ photo: { ...photo, ...review } }), ["photo"]);
+  }
+  const approved = { ...photo, privacyReviewedBy: "Test reviewer", reviewedAt: "2026-12-18" };
+  assert.deepEqual(findUnreviewed({ photo: approved, youth: shoot.photo }), []);
 });
 
 test("an inline image can't dodge the review", async () => {
