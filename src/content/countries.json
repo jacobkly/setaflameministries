@@ -4,7 +4,8 @@
     "enabled": true,
     "wwlRank": 8,
     "wwlYear": 2026,
-    "summary": "Nearly every people group in Pakistan is unreached, and Christians are a very small part of the country. TODO: two sentences from the leaders on what they have seen here",
+    "summary": "Nearly every people group in Pakistan is unreached, and Christians are a very small part of the country.",
+    "seen": "At our gospel meetings, many people have heard about Jesus for the first time and received Him. Families have been set free from slavery that was handed down to them, and many of them are Christians.",
     "workLine": "Frees families held in brick kilns by debt, and supports local pastors and evangelists.",
     "statIds": [
       "unreached-groups-pakistan",
@@ -25,8 +26,9 @@
     "enabled": true,
     "wwlRank": 12,
     "wwlYear": 2026,
-    "summary": "India has more than two thousand people groups, and about nine in ten of them are unreached. TODO: two sentences from the leaders on what they have seen here",
-    "workLine": "Supports local pastors and evangelists sent to unreached people.",
+    "summary": "India has more than two thousand people groups, and about nine in ten of them are unreached.",
+    "seen": "We’ve seen God move there in healing and deliverance. Pastors are planting churches in remote places the gospel hadn’t reached, and it keeps spreading even though they’re persecuted.",
+    "workLine": "Works with local pastors who plant churches in remote, unreached places.",
     "statIds": [
       "unreached-groups-india",
       "christians-india"
@@ -44,8 +46,9 @@
     "enabled": true,
     "wwlRank": 46,
     "wwlYear": 2026,
-    "summary": "Most people groups in Nepal are unreached, and the church there is small. TODO: two sentences from the leaders on what they have seen here",
-    "workLine": "Supports local pastors and evangelists sent to unreached people.",
+    "summary": "Most people groups in Nepal are unreached, and the church there is small.",
+    "seen": "It’s persecuted, as it is in India. But the gospel is spreading, and people are coming to Christ.",
+    "workLine": "Works with local believers who share the gospel where the church is persecuted.",
     "statIds": [
       "unreached-groups-nepal",
       "christians-nepal"
@@ -63,8 +66,9 @@
     "enabled": true,
     "wwlRank": 34,
     "wwlYear": 2026,
-    "summary": "All but one of the people groups in Bhutan are unreached, and very few people there are Christian. TODO: two sentences from the leaders on what they have seen here",
-    "workLine": "Supports local pastors and evangelists sent to unreached people.",
+    "summary": "All but one of the people groups in Bhutan are unreached, and very few people there are Christian.",
+    "seen": "Churches can’t meet in the open, so believers gather in secret. Even so, more and more people are coming to know Christ.",
+    "workLine": "Works with local believers whose churches have to meet in secret.",
     "statIds": [
       "unreached-groups-bhutan",
       "christians-bhutan"

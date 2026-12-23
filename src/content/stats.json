@@ -1,10 +1,10 @@
 {
   "people-reached": {
     "label": "People reached through local outreach",
-    "value": 7000,
+    "value": 10000,
     "suffix": "+",
-    "source": "The current website. TODO: confirm with the leaders",
-    "asOf": "TODO: the date this was counted"
+    "source": "The leaders of Set Aflame Ministries",
+    "asOf": "2026-12-23"
   },
   "salvations": {
     "label": "Salvations",
@@ -22,17 +22,17 @@
   },
   "freed-from-slavery": {
     "label": "People freed from slavery",
-    "value": 100,
+    "value": 120,
     "suffix": "+",
-    "source": "The current website. TODO: confirm with the leaders",
-    "asOf": "TODO: the date this was counted",
+    "source": "The leaders of Set Aflame Ministries",
+    "asOf": "2026-12-23",
     "ministry": "freedom"
   },
   "church-plants": {
     "label": "Church plants",
     "value": 4,
-    "source": "The current website. TODO: confirm with the leaders",
-    "asOf": "TODO: the date this was counted",
+    "source": "The leaders of Set Aflame Ministries",
+    "asOf": "2026-12-23",
     "ministry": "churches"
   },
   "countries-served": {
@@ -143,110 +143,85 @@
   },
   "families-freed": {
     "label": "Families freed",
-    "value": 24,
-    "source": "TODO: made up to hold the layout. The leaders have the real number",
-    "asOf": "TODO: the date this was counted",
-    "ministry": "freedom",
-    "sample": true
-  },
-  "average-debt": {
-    "label": "Average debt paid for one family",
-    "value": 900,
-    "prefix": "$",
-    "source": "TODO: made up to hold the layout. The leaders have the real number",
-    "asOf": "TODO: the date this was counted",
-    "ministry": "freedom",
-    "sample": true
+    "value": 10,
+    "suffix": "+",
+    "source": "The leaders of Set Aflame Ministries. TODO: the exact count",
+    "asOf": "2026-12-23",
+    "ministry": "freedom"
   },
   "children-in-school": {
-    "label": "Children from freed families now in school",
-    "value": 31,
-    "source": "TODO: made up to hold the layout. The leaders have the real number",
-    "asOf": "TODO: the date this was counted",
-    "ministry": "freedom",
-    "sample": true
+    "label": "Children from freed families now in school, as a best guess",
+    "value": 20,
+    "source": "The leaders of Set Aflame Ministries. TODO: the exact count",
+    "asOf": "2026-12-23",
+    "ministry": "freedom"
   },
   "pastors-pakistan": {
     "label": "Pastors and evangelists supported in Pakistan",
-    "value": 12,
-    "source": "TODO: made up to hold the layout. The leaders have the real number",
-    "asOf": "TODO: the date this was counted",
-    "ministry": "pastors",
-    "sample": true
+    "value": 4,
+    "source": "The leaders of Set Aflame Ministries",
+    "asOf": "2026-12-23",
+    "ministry": "pastors"
   },
   "pastors-india": {
     "label": "Pastors and evangelists supported in India",
-    "value": 9,
-    "source": "TODO: made up to hold the layout. The leaders have the real number",
-    "asOf": "TODO: the date this was counted",
-    "ministry": "pastors",
-    "sample": true
+    "value": 0,
+    "source": "The leaders of Set Aflame Ministries",
+    "asOf": "2026-12-23",
+    "ministry": "pastors"
   },
   "pastors-nepal": {
     "label": "Pastors and evangelists supported in Nepal",
-    "value": 4,
-    "source": "TODO: made up to hold the layout. The leaders have the real number",
-    "asOf": "TODO: the date this was counted",
-    "ministry": "pastors",
-    "sample": true
+    "value": 0,
+    "source": "The leaders of Set Aflame Ministries",
+    "asOf": "2026-12-23",
+    "ministry": "pastors"
   },
   "pastors-bhutan": {
     "label": "Pastors and evangelists supported in Bhutan",
-    "value": 3,
-    "source": "TODO: made up to hold the layout. The leaders have the real number",
-    "asOf": "TODO: the date this was counted",
-    "ministry": "pastors",
-    "sample": true
+    "value": 0,
+    "source": "The leaders of Set Aflame Ministries",
+    "asOf": "2026-12-23",
+    "ministry": "pastors"
   },
   "crusades": {
     "label": "Gospel crusades held",
-    "value": 6,
-    "source": "TODO: made up to hold the layout. The leaders have the real number",
-    "asOf": "TODO: the date this was counted",
-    "ministry": "pastors",
-    "sample": true
+    "value": 5,
+    "suffix": "+",
+    "source": "The leaders of Set Aflame Ministries",
+    "asOf": "2026-12-23",
+    "ministry": "pastors"
   },
   "believers-in-plants": {
-    "label": "Believers meeting in the churches we helped plant",
-    "value": 420,
-    "source": "TODO: made up to hold the layout. The leaders have the real number",
-    "asOf": "TODO: the date this was counted",
-    "ministry": "churches",
-    "sample": true
-  },
-  "bibles-given": {
-    "label": "Bibles given",
-    "value": 1200,
-    "suffix": "+",
-    "source": "TODO: made up to hold the layout. The leaders have the real number",
-    "asOf": "TODO: the date this was counted",
-    "ministry": "outreach",
-    "sample": true
+    "label": "People who meet in each church",
+    "value": 250,
+    "prefix": "50 to ",
+    "source": "The leaders of Set Aflame Ministries",
+    "asOf": "2026-12-23",
+    "ministry": "churches"
   },
   "people-helped": {
-    "label": "People given food and practical help",
-    "value": 850,
+    "label": "People given food at gospel meetings",
+    "value": 1000,
     "suffix": "+",
-    "source": "TODO: made up to hold the layout. The leaders have the real number",
-    "asOf": "TODO: the date this was counted",
-    "ministry": "outreach",
-    "sample": true
+    "source": "The leaders of Set Aflame Ministries",
+    "asOf": "2026-12-23",
+    "ministry": "outreach"
   },
   "young-people": {
-    "label": "Young people at our gatherings",
-    "value": 400,
-    "suffix": "+",
-    "source": "TODO: made up to hold the layout. The leaders have the real number",
-    "asOf": "TODO: the date this was counted",
-    "ministry": "revive",
-    "sample": true
+    "label": "Of the people at our gatherings are young, as a rough guess",
+    "value": 35,
+    "suffix": "%",
+    "source": "The leaders of Set Aflame Ministries. TODO: a better count",
+    "asOf": "2026-12-23",
+    "ministry": "revive"
   },
   "mission-trips": {
     "label": "Mission trips taken",
-    "value": 5,
-    "source": "TODO: made up to hold the layout. The leaders have the real number",
-    "asOf": "TODO: the date this was counted",
-    "ministry": "revive",
-    "sample": true
+    "value": 10,
+    "suffix": "+",
+    "source": "The leaders of Set Aflame Ministries",
+    "asOf": "2026-12-23",
+    "ministry": "revive"
   }
 }

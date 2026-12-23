@@ -21,7 +21,8 @@ const QUESTIONS = [
     a: "Yes. Zeffy charges us no fees. It asks you for an optional tip to keep itself running, and you can set that to nothing.",
   },
   { q: "How do I change or stop a monthly gift?", a: "TODO: the steps in Zeffy" },
-  { q: "Can I give by check, or in someone’s name?", a: "TODO: answer from the leaders, with the mailing address" },
+  { q: "Can I give by check?", a: "Yes. Write to us by email first, and we’ll tell you how." },
+  { q: "Can I give in someone’s name?", a: "TODO: answer from the leaders" },
 ];
 ---
 
@@ -63,6 +64,15 @@ const QUESTIONS = [
         <p>Youth gatherings, outreach, mission trips, and needs that come up in the field.</p>
         <div class="act">
           <Give form={settings.generalFundUrl} label="Give to the general fund" />
+        </div>
+      </section>
+      <section>
+        <h2>Stock or crypto</h2>
+        <p>We accept both. Write to us, and we’ll walk you through it.</p>
+        <div class="act">
+          <a class="button" href={`mailto:${settings.email}?subject=${encodeURIComponent("Giving stock or crypto")}`}>
+            Email us
+          </a>
         </div>
       </section>
     </div>

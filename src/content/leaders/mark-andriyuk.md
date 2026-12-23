@@ -1,7 +1,7 @@
 ---
 name: "Mark Andriyuk"
 role: "President"
-church: "Seattle Bethany Church, Renton, WA"
+church: "Seattle Bethany Church, Maple Valley, WA"
 core: true
 board: true
 bioShort: "As a child, Mark was healed of a disability in his legs. At 13 he met Jesus, and he has served in youth, evangelism, preaching and worship ever since. At 19 he visited a region in South Asia where the gospel hadn’t been heard and Christians weren’t safe. He came home with a burden for the persecuted church and for people still waiting to hear."

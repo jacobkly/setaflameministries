@@ -2,10 +2,10 @@
 /** One story: who and where, as far as it's safe to say, then their words, then the gift that does the same again. */
 import { render } from "astro:content";
 import Gift from "../../components/Gift.astro";
-import Print from "../../components/Print.astro";
 import Stories from "../../components/Stories.astro";
+import StoryPicture from "../../components/StoryPicture.astro";
 import Base from "../../layouts/Base.astro";
-import { countries, countryName, date, longestWord, ministry, stories } from "../../lib/content.ts";
+import { countryName, date, longestWord, ministry, stories } from "../../lib/content.ts";
 
 export const getStaticPaths = () => stories.map((story) => ({ params: { slug: story.id }, props: { story } }));
 
@@ -14,7 +14,6 @@ const { title, country, privacyLevel, displayName, contentNote, publishedAt, med
 const { Content } = await render(story);
 const work = ministry(story.data.ministry);
 const changed = privacyLevel === "name-changed";
-const print = mediaIds[0] ?? countries.find(({ id }) => id === country)!.data.heroMediaId;
 const about = placeholder ? "a placeholder, not a real story" : `a story from ${countryName(country)}, told with consent`;
 const more = stories.filter(({ id }) => id !== story.id).slice(0, 3);
 ---
@@ -22,7 +21,7 @@ const more = stories.filter(({ id }) => id !== story.id).slice(0, 3);
 <Base
   title={title}
   description={`“${title}”, ${about}.`}
-  share={print}
+  share={mediaIds[0]!}
 >
   <article>
     <header class="top">
@@ -35,7 +34,7 @@ const more = stories.filter(({ id }) => id !== story.id).slice(0, 3);
       </ul>
       {placeholder && <p class="todo">the real story. These words are only here to show the layout</p>}
     </header>
-    <div class="picture"><Print id={print} sizes="100vw" ink="show" first tag={placeholder ? "missing" : "drawn"} /></div>
+    <div class="picture"><StoryPicture story={story} sizes="100vw" first /></div>
     <div class="section words">
       {
         contentNote ? (
@@ -85,7 +84,7 @@ const more = stories.filter(({ id }) => id !== story.id).slice(0, 3);
     font-weight: 600;
   }
 
-  /* The picture is a wide band around its light. */
+  /* The picture is a wide band around its light, or around the faces in a photo. */
   .picture :global(img) {
     height: clamp(16rem, 56vw, 44rem);
   }

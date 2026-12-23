@@ -5,7 +5,7 @@ country: pakistan
 privacyLevel: anonymous
 contentNote: true
 publishedAt: 2026-12-13
-mediaIds: []
+mediaIds: [lamp]
 placeholder: true
 ---
 

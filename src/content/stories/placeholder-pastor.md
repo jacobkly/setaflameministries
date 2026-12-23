@@ -6,7 +6,7 @@ privacyLevel: name-changed
 displayName: Lorem
 contentNote: false
 publishedAt: 2026-12-15
-mediaIds: []
+mediaIds: [road]
 placeholder: true
 ---
 

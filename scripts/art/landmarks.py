@@ -1,6 +1,6 @@
 """What a country is known for: one national landmark each, never anything that points to where the work is.
 
-Everything stands on (x, y). `size` is the width of a building, the height of the tower and the length of the truck.
+Everything stands on (x, y). `size` is the width of a building or the height of the tower.
 """
 
 import numpy as np
@@ -15,7 +15,11 @@ def outline(b, mask, width):
     grown = np.zeros_like(mask)
     for angle in np.linspace(0, 2 * np.pi, 16, endpoint=False):
         dy, dx = round(np.sin(angle) * width * b.s), round(np.cos(angle) * width * b.s)
-        grown |= np.roll(mask, (dy, dx), (0, 1))
+        moved = np.roll(mask, (dy, dx), (0, 1))
+        # What rolls out on one side must not come back on the other.
+        moved[: max(dy, 0)] = moved[b.H + min(dy, 0) :] = False
+        moved[:, : max(dx, 0)] = moved[:, b.W + min(dx, 0) :] = False
+        grown |= moved
     b.fill(grown & ~mask, BLACK)
 
 
@@ -91,67 +95,6 @@ def minar(b, x, y, size):
         b.fill(petal, PAPER)
         b.fill(b.rim(petal, (x - size, y), 5, .2), BLACK)
     b.fill(put(mirrored([(.042, -.862), (.042, -.852)])) | put(mirrored([(.062, -.318), (.062, -.31)])), BLACK)
-
-
-def flower(b, x, y, size, petals, heart):
-    """A painted flower: eight petals around a dot."""
-    angle, r = np.arctan2(b.y - y, b.x - x), np.hypot(b.x - x, b.y - y)
-    b.fill(r < size * (.72 + .28 * np.cos(angle * 8)), petals)
-    b.fill(r < size * .34, 0)
-    b.fill(r < size * .2, heart)
-
-
-def truck(b, x, y, size):
-    """A painted truck, as they are all over Pakistan: a carved crown over the cab, and flowers on every panel."""
-    put = lambda points, smooth=False: shape(b, points, x, y, size, smooth=smooth)
-    cab = put([(-.5, -.1), (-.5, -.28), (-.475, -.46), (-.27, -.46), (-.27, -.1)])
-    crown = put([(-.25, -.46), (-.25, -.74), (-.33, -.80), (-.43, -.80), (-.55, -.86), (-.6, -.76), (-.565, -.6), (-.49, -.46)])
-    box = put([(-.25, -.12), (-.25, -.62), (.5, -.62), (.5, -.12)])
-    floor = put([(-.53, -.085), (-.53, -.145), (.52, -.145), (.52, -.085)])
-    wheels = [b.ellipse(x + c * size, y - .083 * size, .083 * size, .083 * size) for c in (-.385, .2, .375)]
-    scallops = [b.ellipse(x + (-.215 + i * .0755) * size, y - .62 * size, .038 * size, .045 * size) for i in range(10)]
-    whole = np.logical_or.reduce([cab, crown, box, floor, *wheels, *scallops])
-    outline(b, whole, 7)
-    b.fill(whole, BLACK)
-
-    for mask in scallops:
-        b.fill(mask & (b.y < y - .628 * size), PAPER)
-    for i in range(10):
-        b.fill(b.ellipse(x + (-.215 + i * .0755) * size, y - .634 * size, .015 * size, .017 * size), FIRE)
-    width = .1425
-    for i in range(5):
-        left = -.2375 + i * (width + .0035)
-        b.fill(put([(left, -.2), (left, -.6), (left + width - .006, -.6), (left + width - .006, -.2)]), PAPER if i % 2 == 0 else FIRE)
-        inner = put(arch(left + .012, left + width - .018, -.215, -.52, .06))
-        b.fill(inner, BLACK)
-        cx, cy = x + (left + width / 2 - .003) * size, y - .4 * size
-        flower(b, cx, cy, .052 * size, FIRE if i % 2 == 0 else PAPER, PAPER if i % 2 == 0 else FIRE)
-        for dy in (-.1, .115):
-            b.fill(np.abs(b.x - cx) / (.026 * size) + np.abs(b.y - cy - dy * size) / (.036 * size) < 1, PAPER if i % 2 == 0 else FIRE)
-    for i in range(21):
-        left = -.24 + i * .0352
-        b.fill(put([(left, -.186), (left + .0176, -.162), (left + .0352, -.186)]), FIRE if i % 2 else PAPER)
-    # The cab: window, crown, lamp and the chains along the bumper.
-    b.fill(put([(-.475, -.3), (-.455, -.43), (-.385, -.43), (-.385, -.3)]) | put([(-.37, -.3), (-.37, -.43), (-.295, -.43), (-.295, -.3)]), PAPER)
-    b.fill(put([(-.482, -.17), (-.482, -.265), (-.29, -.265), (-.29, -.17)]), FIRE)
-    b.fill(put([(-.47, -.182), (-.47, -.253), (-.302, -.253), (-.302, -.182)]), BLACK)
-    flower(b, x - .386 * size, y - .218 * size, .032 * size, PAPER, FIRE)
-    b.fill(put([(-.275, -.49), (-.275, -.725), (-.335, -.77), (-.435, -.77), (-.54, -.82), (-.57, -.75), (-.54, -.61), (-.475, -.49)]), FIRE)
-    b.fill(put([(-.29, -.505), (-.29, -.715), (-.34, -.752), (-.44, -.752), (-.53, -.795), (-.552, -.745), (-.525, -.615), (-.465, -.505)]), BLACK)
-    flower(b, x - .4 * size, y - .625 * size, .068 * size, PAPER, FIRE)
-    for cx, cy in ((-.5, -.72), (-.325, -.69), (-.325, -.545), (-.47, -.545)):
-        b.fill(np.abs(b.x - x - cx * size) + np.abs(b.y - y - cy * size) < .019 * size, PAPER)
-    b.fill(floor & (b.y < y - .128 * size), PAPER)
-    for i in range(30):
-        cx = -.525 + i * .036
-        if all(abs(cx - c) > .1 for c in (-.385, .2, .375)):
-            b.fill(put([(cx - .005, -.085), (cx + .005, -.085), (cx + .002, -.035 - .012 * (i % 2))]), PAPER)
-    for c, wheel in zip((-.385, .2, .375), wheels):
-        r = np.hypot(b.x - x - c * size, b.y - y + .083 * size) / size
-        b.fill((r < .083) & (r > .074), PAPER)
-        b.fill(r < .046, PAPER)
-        b.fill(r < .03, BLACK)
-        b.fill(r < .014, FIRE)
 
 
 def dzong(b, x, y, size):

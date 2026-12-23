@@ -77,7 +77,7 @@ test("an anonymous story can't carry a name", () => {
     privacyLevel: "anonymous",
     contentNote: false,
     publishedAt: new Date("2026-12-16"),
-    mediaIds: [],
+    mediaIds: ["flame"],
   };
   assert.ok(ok(schemas.story, story));
   assert.ok(!ok(schemas.story, { ...story, displayName: "Someone" }));

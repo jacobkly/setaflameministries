@@ -3,7 +3,6 @@ import Next from "../../components/Next.astro";
 import Opening from "../../components/Opening.astro";
 import Plate from "../../components/Plate.astro";
 import Rows from "../../components/Rows.astro";
-import Todo from "../../components/Todo.astro";
 import WithArrow from "../../components/WithArrow.astro";
 import Base from "../../layouts/Base.astro";
 import { isTodo, leaders } from "../../lib/content.ts";
@@ -75,7 +74,18 @@ const faces = leaders.filter(({ data }) => data.core && !isTodo(data.portraitId)
 
   <section class="section split">
     <h2>How it started</h2>
-    <Todo text="TODO: who started the ministry, in what year, and what happened that made them start" />
+    <div class="prose">
+      <p>
+        In 2019 Mark Andriyuk went to India, and God put a burden on his heart for the persecuted church and for people
+        who have never heard about Jesus. He kept going to countries like it, joined other ministries there and took
+        people along.
+      </p>
+      <p>
+        In 2024 the Lord spoke to him that the ministry would start that summer. He and a few brothers went to Pakistan.
+        They saw miracles, signs and wonders, and families set free from slavery.
+      </p>
+      <p>People began to give, and the ministry grew from there.</p>
+    </div>
   </section>
 
   <section class="fire light" style={{ "--cut": cutTop(43) }}>

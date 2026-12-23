@@ -22,7 +22,6 @@ const LIGHTS: Record<string, [number, number]> = {
   "wall-tall": [50, 70],
   "wall-open-wide": [65, 60],
   "wall-open-tall": [50, 70],
-  table: [50, 58],
   gathering: [50, 58],
   meal: [50, 75],
   prayer: [42, 62],
@@ -32,7 +31,7 @@ const LIGHTS: Record<string, [number, number]> = {
   door: [71, 54],
   book: [63, 64],
   hill: [50, 47],
-  pakistan: [66, 47],
+  pakistan: [59, 39],
   india: [42, 33],
   nepal: [31, 40],
   bhutan: [56, 33],
@@ -46,22 +45,28 @@ const FOCUS: Record<string, [number, number]> = {
   "a-full-room": [50, 60],
   "a-full-room-tall": [50, 60],
   "church-family": [45, 60],
+  courtyard: [50, 40],
   crowd: [50, 80],
-  "crowd-tall": [50, 85],
   "fifty-believers": [50, 70],
   "hand-of-prayer": [50, 25],
   "leaving-the-kiln": [40, 60],
+  "night-of-lights": [50, 90],
+  "night-of-lights-tall": [50, 90],
   "praying-together": [95, 25],
   "praying-together-tall": [50, 40],
-  teaching: [50, 14],
+  "raised-hands": [50, 60],
+  "raised-hands-tall": [50, 60],
+  "street-meeting": [55, 50],
+  "street-meeting-tall": [50, 60],
   "under-a-tree": [50, 35],
-  worship: [50, 75],
-  "worship-tall": [50, 80],
-  "youth-prayer": [45, 60],
-  "youth-prayer-tall": [50, 60],
+  "youth-prayer": [45, 40],
+  "youth-prayer-tall": [50, 50],
 };
 
-export const focus = (id: string) => (FOCUS[id] ?? [50, 50]).map((at) => `${at}%`).join(" ");
+/** What has to stay in view when a picture is cut: the light of a print, or the focus of a photo. */
+export const focus = (id: string) => (LIGHTS[id] ?? FOCUS[id] ?? [50, 50]).map((at) => `${at}%`).join(" ");
+
+export const isPrint = (id: string) => id in LIGHTS;
 
 /** Any picture: a print, a portrait or a photo. */
 export async function picture(id: string) {

@@ -27,7 +27,6 @@ SCENES = {
     "wall-open-wide": lambda: walls.wall(2400, 1350, (1560, 1120), 290, 760, 430, True),
     "wall-tall": lambda: walls.wall(1080, 1500, (540, 1290), 215, 600, 330, False),
     "wall-open-tall": lambda: walls.wall(1080, 1500, (540, 1290), 215, 600, 330, True),
-    "table": people.table,
     "gathering": people.gathering,
     "meal": people.meal,
     "prayer": people.prayer,

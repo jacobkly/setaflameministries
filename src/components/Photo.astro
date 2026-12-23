@@ -21,7 +21,7 @@ interface Props {
 const { id, tall, sizes, first, fill, class: name } = Astro.props;
 ---
 
-<figure class:list={["photo", { fill }, name]} style={{ "--focus": focus(id), "--focus-tall": focus(tall ?? id) }}>
+<figure class:list={["photo", { fill }, name]} style={{ "--crop": focus(id), "--crop-tall": focus(tall ?? id) }}>
   <Plate id={id} tall={tall} sizes={sizes} first={first} photo />
 </figure>
 
@@ -37,7 +37,7 @@ const { id, tall, sizes, first, fill, class: name } = Astro.props;
   .photo :global(img) {
     width: 100%;
     object-fit: cover;
-    object-position: var(--focus);
+    object-position: var(--crop);
   }
 
   /* Never taller than the screen, like the prints, or than the --tallest its place allows. */
@@ -47,7 +47,7 @@ const { id, tall, sizes, first, fill, class: name } = Astro.props;
 
   @media (max-width: 47.99rem) {
     .photo :global(img) {
-      object-position: var(--focus-tall);
+      object-position: var(--crop-tall);
     }
   }
 

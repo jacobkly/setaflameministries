@@ -10,7 +10,7 @@ The new setaflameministries.org: a static, story-first Astro site that turns vis
 - [.claude/CONTENT.md](.claude/CONTENT.md): voice, names, places, privacy levels, photo review and funding discretion.
 - `docs/` is local and not in git. `docs/prd.md` is the source of truth. If it's silent or unclear, ask.
 
-**Now:** the style is picked (block print) and every page is built, with made-up numbers and visible TODOs where facts are missing. Next: real content from the leaders, then the real Zeffy forms, and launch. The site stays `noindex` until launch.
+**Now:** the style is picked (block print) and every page is built, with made-up numbers and visible TODOs where facts are missing. The leaders' answers and photos are in. Next: what they still owe (marked "Still open" in `docs/marks-answers.txt`), their review of the photos, the real Zeffy forms, and launch. The site stays `noindex` until launch.
 
 ## Commands
 

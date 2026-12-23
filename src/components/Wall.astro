@@ -83,8 +83,8 @@ const sizes = "(min-width: 48rem) max(100vw, 178vh), 100vw";
       { "--r": "0px" },
       {
         "--r": `${reach}px`,
-        ease: "steps(12)",
-        // Slowly, over more than a screen of scrolling, and fully open a little before the page moves on.
+        ease: "steps(18)",
+        // Slowly, over two screens of scrolling, and fully open a little before the page moves on.
         scrollTrigger: { trigger: last, start: "top 70%", end: "bottom 130%", scrub: true },
       },
     );
@@ -170,7 +170,7 @@ const sizes = "(min-width: 48rem) max(100vw, 178vh), 100vw";
 
   /* The wall opens while this one passes, so it leaves room to watch. */
   .chapter:last-child {
-    min-height: 180svh;
+    min-height: 260svh;
   }
 
   .plate {

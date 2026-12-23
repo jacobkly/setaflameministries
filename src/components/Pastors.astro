@@ -1,22 +1,17 @@
 ---
 /** Pastors as silhouettes, with a changed name and the country. Never a real name, face or town. */
 import Print from "./Print.astro";
-import Todo from "./Todo.astro";
-import { countryName, isTodo, pastors, usd } from "../lib/content.ts";
+import { countryName, pastors, usd } from "../lib/content.ts";
 ---
 
 <ul class="pastors">
   {
     pastors.map(({ data }) => (
       <li>
-        <Print id={data.illustrationId} sizes="(min-width: 48rem) 33vw, 80vw" tag={isTodo(data.displayName) ? undefined : "drawn"} />
+        <Print id={data.illustrationId} sizes="(min-width: 48rem) 33vw, 80vw" />
         <div class="text">
-          <h3>{isTodo(data.displayName) ? `A pastor in ${countryName(data.country)}` : `${data.displayName}*`}</h3>
-          {isTodo(data.displayName) ? (
-            <Todo text={`TODO: ${data.displayName.slice(6)}, ${data.line.slice(6)}, and a photo`} />
-          ) : (
-            <p>{data.line}</p>
-          )}
+          <h3>{data.displayName ? `${data.displayName}*` : `A pastor in ${countryName(data.country)}`}</h3>
+          <p>{data.line}</p>
           <p class="price">{usd(data.monthlyUsd)} a month</p>
         </div>
       </li>

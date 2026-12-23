@@ -93,30 +93,6 @@ def singer(b, x, y, size, left=1.0, right=1.0):
     return head | body | shape(b, arm(right), x, y, size) | shape(b, arm(left), x, y, size, True)
 
 
-def sitter(b, x, y, size, flip=False, shawl=False):
-    """Sitting on the floor with one knee up, facing left."""
-    legs = shape(b, [(-.02, -.50), (-.16, -.505), (-.34, -.565), (-.42, -.545), (-.43, -.47), (-.405, -.30), (-.43, -.10), (-.54, -.045),
-                     (-.56, -.005), (-.36, 0), (-.325, -.06), (-.30, -.24), (-.24, -.16), (-.20, 0), (.25, 0), (.20, -.3)], x, y, size, flip, smooth=False)
-    arm = shape(b, [(-.02, -.68), (-.14, -.57), (-.30, -.60), (-.46, -.575), (-.50, -.50), (-.475, -.48), (-.44, -.53), (-.30, -.53), (-.12, -.46), (.03, -.50)], x, y, size, flip)
-    back = shape(b, [(-.07, -.74), (.06, -.76), (.18, -.67), (.25, -.50), (.28, -.28), (.31, -.04), (.28, 0), (-.06, 0), (-.10, -.25), (-.11, -.50),
-                     (-.11, -.65)], x, y, size, flip)
-    if shawl:
-        head = shape(b, [(-.10, -.80), (-.125, -.88), (-.09, -.97), (0, -1.01), (.09, -.97), (.135, -.87), (.15, -.74), (.23, -.60), (.0, -.50),
-                         (-.12, -.60), (-.085, -.73)], x, y, size, flip)
-    else:
-        head = shape(b, [(-.105, -.87), (-.095, -.95), (-.03, -1), (.05, -.98), (.085, -.90), (.065, -.81), (.05, -.72), (-.04, -.71),
-                         (-.06, -.765), (-.10, -.79)], x, y, size, flip)
-    return head | back | legs | arm
-
-
-def sitter_back(b, x, y, size, shawl=False):
-    """Sitting on the floor, seen from behind."""
-    if shawl:
-        return shape(b, mirrored([(.03, -1), (.11, -.96), (.15, -.85), (.17, -.74), (.30, -.60), (.37, -.36), (.43, -.10), (.40, 0), (.05, 0)]), x, y, size)
-    head = shape(b, mirrored([(.03, -1), (.10, -.96), (.125, -.87), (.10, -.76), (.06, -.70)]), x, y, size)
-    return head | shape(b, mirrored([(.05, -.73), (.16, -.68), (.29, -.60), (.345, -.40), (.36, -.2), (.44, -.08), (.40, 0), (.05, 0)]), x, y, size)
-
-
 def kneeler(b, x, y, size, flip=False):
     """On their knees, facing left, with a bowed head and folded hands."""
     head = shape(b, [(-.235, -.82), (-.235, -.90), (-.18, -.965), (-.09, -.965), (-.035, -.90), (-.03, -.80), (.02, -.70), (-.10, -.69),

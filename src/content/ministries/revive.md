@@ -15,7 +15,7 @@ stages:
   - title: Grow
     body: Mentorship that goes on after the gathering ends and the trip is over.
 faq: []
-statIds: [young-people, mission-trips]
+statIds: [mission-trips, young-people]
 prayer:
   - For young people who are meeting God for the first time.
   - For mentors who keep showing up.

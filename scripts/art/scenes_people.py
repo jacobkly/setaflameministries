@@ -1,39 +1,9 @@
-"""People together: a house church, a gathering, a shared meal, prayer, a team setting out."""
+"""People together: a gathering, a shared meal, prayer, a team setting out."""
 
 import numpy as np
 
 from engrave import Block
-from figures import (FIRE, PAPER, child, distance, figure, glow, ground, kneeler, lamp, man, shape, singer, sitter, sitter_back, walker, woman)
-
-
-def table(width=1800, height=1200):
-    """A church that meets in a room, around one lamp and one open book."""
-    b = Block(width, height, seed=83)
-    light, floor = (900, 690), 800
-    r = np.hypot(b.x - light[0], b.y - light[1])
-    wall = b.y < floor
-    glow(b, wall, light, 62, 900, 12)
-    land = ground(b, [(0, floor), (600, floor - 3), (1200, floor + 2), (width, floor)], (light[0], floor), 900, 10, 1.15, .7)
-    # A woven mat, in rings around the lamp.
-    mat = b.ellipse(light[0], 905, 560, 150) & land
-    b.fill(mat, 0)
-    ring = np.hypot((b.x - light[0]) / 560, (b.y - 905) / 150)
-    b.cut(mat & (ring < .97), np.clip(1.05 - ring * .55, 0, .9), ring * 150, np.arctan2(b.y - 905, b.x - light[0]) * 300, 15, 56, PAPER, .25)
-    b.fill(b.ellipse(light[0], 808, 74, 18), 0)
-    lamp(b, light[0], light[1] + 34, 58)
-    for x, y, size, flip, shawl in ((590, 862, 290, True, False), (1215, 862, 290, False, True), (405, 990, 375, True, True), (1395, 990, 375, False, False)):
-        figure(b, sitter(b, x, y, size, flip, shawl), light, 7)
-    # An open book on the mat.
-    b.fill(b.polygon([(748, 906), (900, 926), (1052, 906), (1082, 994), (900, 1020), (718, 994)]), 0)
-    for side in (-1, 1):
-        page = b.polygon([(900 + side * 5, 934), (900 + side * 142, 915), (900 + side * 166, 984), (900 + side * 5, 1007)])
-        b.fill(page, PAPER)
-        lines = page & (np.abs(b.x - 900) > 22) & (np.abs(b.x - 900) < 138) & (b.y + np.abs(b.x - 900) * .14 > 948) & (b.y + np.abs(b.x - 900) * .14 < 996)
-        b.cut(lines, np.full_like(r, .42), b.y + np.abs(b.x - 900) * .14, b.x, 12, 46, 0)
-    for x, size, shawl in ((470, 480, False), (1330, 470, True)):
-        figure(b, sitter_back(b, x, 1290, size, shawl), (light[0], 700), 8)
-    b.wear()
-    return b
+from figures import (FIRE, PAPER, child, distance, figure, glow, ground, kneeler, lamp, man, shape, singer, walker, woman)
 
 
 def gathering(width=1800, height=1200):

@@ -3,7 +3,6 @@
 import Next from "../../components/Next.astro";
 import Plate from "../../components/Plate.astro";
 import Sheet from "../../components/Sheet.astro";
-import Todo from "../../components/Todo.astro";
 import WithArrow from "../../components/WithArrow.astro";
 import WorldMap from "../../components/WorldMap.astro";
 import Base from "../../layouts/Base.astro";
@@ -69,7 +68,6 @@ const year = places[0]!.wwlYear;
       places.map(({ id, name, workLine, heroMediaId, light }) => (
         <article style={{ "--light": light }}>
           <Plate id={heroMediaId} sizes="(min-width: 64rem) 60vw, 100vw" />
-          <Todo text={`TODO: a photo from ${name}`} />
           <h2>
             <a href={`/where-we-serve/${id}`}><WithArrow text={name} /></a>
           </h2>
@@ -201,15 +199,6 @@ const year = places[0]!.wwlYear;
     aspect-ratio: 4 / 3;
     object-fit: cover;
     object-position: var(--light);
-  }
-
-  /* The print holds the place until there's a photo. */
-  .strip article > :global(.todo) {
-    position: absolute;
-    top: 0;
-    right: 0;
-    padding: var(--space-1) var(--space-2);
-    background: var(--bg);
   }
 
   .strip h2 {

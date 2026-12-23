@@ -1,7 +1,9 @@
 ---
-/** A list of stories, one row each. */
+/** A list of stories, one row each: its picture, then its title. */
 import type { CollectionEntry } from "astro:content";
+import Plate from "./Plate.astro";
 import WithArrow from "./WithArrow.astro";
+import { focus, isPrint } from "../lib/art.ts";
 import { countryName, ministryName } from "../lib/content.ts";
 
 interface Props {
@@ -12,7 +14,8 @@ interface Props {
 <ul class="stories">
   {
     Astro.props.stories.map(({ id, data }) => (
-      <li data-ministry={data.ministry} data-country={data.country}>
+      <li data-ministry={data.ministry} data-country={data.country} style={{ "--crop": focus(data.mediaIds[0]!) }}>
+        <Plate id={data.mediaIds[0]!} sizes="(min-width: 64rem) 16rem, 100vw" photo={!isPrint(data.mediaIds[0]!)} silent />
         <h3>
           <a href={`/stories/${id}`}><WithArrow text={data.title} /></a>
         </h3>
@@ -43,6 +46,13 @@ interface Props {
     display: none;
   }
 
+  li :global(img) {
+    width: 100%;
+    aspect-ratio: 2;
+    object-fit: cover;
+    object-position: var(--crop);
+  }
+
   h3 {
     font-size: var(--size-h2);
   }
@@ -68,8 +78,20 @@ interface Props {
 
   @container (min-width: 44rem) {
     li {
-      grid-template-columns: minmax(0, 1fr) 18rem;
-      align-items: end;
+      grid-template-columns: 16rem minmax(0, 1fr);
+      gap: var(--space-2) var(--space-4);
+    }
+
+    li :global(picture) {
+      grid-row: span 2;
+    }
+
+    li :global(img) {
+      aspect-ratio: 3 / 2;
+    }
+
+    h3 {
+      align-self: end;
     }
   }
 </style>

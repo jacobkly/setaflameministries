@@ -7,15 +7,13 @@ import Opening from "../../components/Opening.astro";
 import Others from "../../components/Others.astro";
 import Stats from "../../components/Stats.astro";
 import Stories from "../../components/Stories.astro";
-import Todo from "../../components/Todo.astro";
 import Base from "../../layouts/Base.astro";
-import { countries, splitTodo, stories } from "../../lib/content.ts";
+import { countries, stories } from "../../lib/content.ts";
 
 export const getStaticPaths = () => countries.map((country) => ({ params: { country: country.id }, props: { country } }));
 
 const { id, data } = Astro.props.country;
-const { name, summary, workLine, wwlRank, wwlYear, statIds, heroMediaId, prayer } = data;
-const { text, todo } = splitTodo(summary);
+const { name, summary, seen, workLine, wwlRank, wwlYear, statIds, heroMediaId, prayer } = data;
 const here = stories.filter((story) => story.data.country === id);
 const others = countries.filter((country) => country.id !== id);
 /** The light stands on the left in this print, so the title goes to the right. */
@@ -23,7 +21,7 @@ const side = id === "nepal" ? "right" : "left";
 ---
 
 <Base title={name} description={`${workLine} Number ${wwlRank} on the ${wwlYear} World Watch List.`} share={heroMediaId}>
-  <Opening title={name} print={heroMediaId} side={side} todo={`TODO: a photo from ${name} in place of this print`}>
+  <Opening title={name} print={heroMediaId} side={side}>
     <p class="lede">{workLine}</p>
     <p class="note">
       No. {wwlRank} on the Open Doors World Watch List {wwlYear}, which ranks the 50 places where it is hardest to
@@ -32,8 +30,8 @@ const side = id === "nepal" ? "right" : "left";
   </Opening>
 
   <section class="section know">
-    <p class="display">{text}</p>
-    {todo && <Todo text={`TODO: ${todo}`} />}
+    <p class="display">{summary}</p>
+    <p class="lede">{seen}</p>
     <Stats ids={statIds} />
   </section>
 

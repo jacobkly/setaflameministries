@@ -15,7 +15,7 @@ givingUnit:
 zeffyFormUrl: https://www.zeffy.com/en-US/donation-form/c998c94d-6682-4bee-881e-d517c0a0f664
 stages:
   - title: Raised up
-    body: "A local believer is trained and discipled by the local church. TODO: how a pastor is chosen, and how long training takes"
+    body: "Pastors and bishops we partner with train local believers who are ready to give their lives to this. It takes from a few months to a few years. In India it’s usually two or four."
   - title: Sent out
     body: They go to an unreached region in their own part of the world. They already know the language and the people.
   - title: Preaching and planting
@@ -24,11 +24,11 @@ stages:
     body: A monthly gift lets them give their time to the work. Sponsors get updates on the pastor they support.
 faq:
   - q: Will I know my pastor’s real name?
-    a: No. Every name is changed, because being known can put a pastor in danger.
+    a: We tell sponsors who their pastor is, but we never put a real name on this website. Being known can put a pastor in danger.
   - q: What updates will I get?
-    a: "You’ll get updates on the pastor you sponsor. TODO: how often, and what’s in them"
+    a: Usually one a month. It tells you what your pastor did, how many people came to Christ and how many come to the meetings.
   - q: Why is the amount different from one country to another?
-    a: "TODO: answer from the leaders"
+    a: It depends on where a pastor works. In Pakistan that’s mostly in cities, where many people live close together. In India, Nepal and Bhutan it’s in remote places that are much harder to reach.
   - q: How do I change or stop a monthly gift?
     a: "TODO: the steps in Zeffy, once we have admin access"
 statIds: [unreached-groups, unreached-share, little-gospel-access, unreached-people, crusades]

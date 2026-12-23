@@ -25,9 +25,9 @@ faq:
   - q: Can I pay for one part of the building?
     a: You can pick any part to see what it is and what it costs. Your gift goes toward building a church, so we can’t promise that it buys that exact part.
   - q: Can I give to one specific church?
-    a: "TODO: answer from the leaders"
+    a: Yes. Write to us by email first, or say so in the note with your gift.
   - q: Who owns the building?
-    a: "TODO: answer from the leaders"
+    a: Usually the church that meets in it.
 statIds: [church-plants, believers-in-plants]
 prayer:
   - For churches that meet in homes and have run out of room.

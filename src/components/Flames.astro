@@ -1,5 +1,8 @@
 ---
-/** One flame for every pastor we support, country by country. They light one after another on scroll. */
+/**
+ * One flame for every pastor we support, country by country. They light one after another on scroll.
+ * A country without a pastor yet has one flame that stays dark.
+ */
 import { countries, getStat } from "../lib/content.ts";
 
 interface Props {
@@ -29,13 +32,18 @@ const HEIGHTS = [100, 82, 92, 74, 96, 86];
   <ul>
     {
       groups.map(({ id, name, stat }) => (
-        <li style={{ "--count": stat.value }}>
+        <li style={{ "--count": Math.max(stat.value, 1) }}>
           <div class="row" aria-hidden="true">
             {Array.from({ length: stat.value }, (_, i) => (
               <svg class:list={["flame", { turned: i % 3 === 1 }]} style={{ height: `${HEIGHTS[(i * 5 + stat.value) % 6]}%` }}>
                 <use href="#cut-flame" />
               </svg>
             ))}
+            {stat.value === 0 && (
+              <svg class="flame unlit" style={{ height: "86%" }}>
+                <use href="#cut-flame" />
+              </svg>
+            )}
           </div>
           <p>
             <span class="display">{stat.number}</span>
@@ -56,7 +64,7 @@ const HEIGHTS = [100, 82, 92, 74, 96, 86];
   import { ScrollTrigger, startMotion } from "../lib/motion.ts";
 
   startMotion(() => {
-    const flames = [...document.querySelectorAll<SVGElement>(".flame")];
+    const flames = [...document.querySelectorAll<SVGElement>(".flame:not(.unlit)")];
     const light = ({ progress }: { progress: number }) =>
       flames.forEach((flame, i) => flame.classList.toggle("is-dark", i / flames.length >= progress));
     ScrollTrigger.create({
@@ -118,7 +126,8 @@ const HEIGHTS = [100, 82, 92, 74, 96, 86];
     fill: var(--bg);
   }
 
-  .is-dark {
+  .is-dark,
+  .unlit {
     opacity: 0.22;
     filter: grayscale(1);
   }

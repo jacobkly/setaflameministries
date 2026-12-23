@@ -19,27 +19,27 @@ chapters:
     body: When what’s left of the debt is paid, the whole family is free to leave. It usually takes between $250 and $2,000.
 stages:
   - title: Local leaders find the family
-    body: "We work with local leaders who know the families held at the kilns. TODO: how a family is chosen"
+    body: "Our partner ministry works with the families held at the kilns and knows them well. They choose the family that needs help the most."
   - title: The debt is paid
     body: What the family still owes is paid in full, and they’re free to leave.
   - title: A safe place to live
-    body: "The family moves into safe housing. TODO: for how long, and what it costs"
+    body: "The family moves into safe housing, with about three months of rent paid. That comes to $500 to $1,000, depending on the family and the place."
   - title: A new trade
-    body: "They get vocational training, so they can earn a living. TODO: which trades"
+    body: "They get vocational training. Pastors and church members who run businesses help them find work, and the children can go to school."
   - title: People beside them
-    body: "A local church gives them spiritual support as they start again. TODO: who visits, and how often"
+    body: "Local pastors visit often, usually once a week, and many freed families go to church every week. We try to visit them ourselves once a year."
 faq:
   - q: What does my gift pay for?
-    a: It pays what’s left of one family’s debt. That comes to between $250 and $2,000, depending on the family.
+    a: "It pays what’s left of one family’s debt. That comes to between $250 and $2,000, depending on the family. TODO: the leaders check this price. Their newest answer puts the average debt higher"
   - q: What happens after a family is freed?
-    a: Safe housing, vocational training and spiritual support from local believers.
+    a: They get safe housing, help finding work, a place at school for the children and support from local believers.
   - q: How do you keep a family from falling back into debt?
-    a: "TODO: answer from the leaders"
+    a: We stay with them. A partner ministry helps them find work and settle into a normal life, and local pastors keep visiting. After what they’ve lived through, no family wants to go back.
   - q: Does paying a debt reward the kiln owner?
-    a: "TODO: answer from the leaders. Careful donors will ask this"
+    a: No. The owner loses far more than the debt is worth, because he could have held the family, and then their children, for generations. One owner asked our team why we do this, and what these people could ever do for us. We told him we came with the love of Christ.
   - q: Why don’t you say who they are?
     a: To keep people safe. Freed families and local leaders can be put in danger if their name or town gets out.
-statIds: [freed-from-slavery, families-freed, average-debt, children-in-school, slavery-pakistan]
+statIds: [freed-from-slavery, families-freed, children-in-school, slavery-pakistan]
 featuredStory: placeholder
 prayer:
   - For families still working off a debt they can’t pay.

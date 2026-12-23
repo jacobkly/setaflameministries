@@ -4,7 +4,6 @@ import Facts from "../../components/Facts.astro";
 import Faq from "../../components/Faq.astro";
 import Next from "../../components/Next.astro";
 import Others from "../../components/Others.astro";
-import Todo from "../../components/Todo.astro";
 import WithArrow from "../../components/WithArrow.astro";
 import Base from "../../layouts/Base.astro";
 import { isTodo, leaders, ministries, prices } from "../../lib/content.ts";
@@ -22,10 +21,10 @@ const QUESTIONS = [
     q: "How can Zeffy be free?",
     a: "Zeffy charges us nothing, not even card fees. It lives on tips that donors can choose to add for Zeffy itself. The tip is optional, and it isn’t part of your gift to us.",
   },
-  { q: "Can I get a receipt for my taxes?", a: "TODO: what donors get for their taxes, once the EIN and status are confirmed" },
-  { q: "What if a need is met before my gift arrives?", a: "TODO: the leaders' rule for gifts above a goal" },
-  { q: "Who decides how gifts are used?", a: "TODO: how the board approves spending" },
-  { q: "Do you publish a yearly report?", a: "TODO: whether the leaders approve a short yearly summary" },
+  { q: "Can I get a receipt for my taxes?", a: "Yes. It comes by email right after you give. Set Aflame Ministries is a 501(c)(3) nonprofit." },
+  { q: "What if a need is met before my gift arrives?", a: "It goes to the next need, such as another mission trip." },
+  { q: "Who decides how gifts are used?", a: "Our board approves it. On a mission trip, the leaders of that trip decide." },
+  { q: "Do you publish a yearly report?", a: "Yes. Each year we’ll share a short summary of what was given and what it did." },
 ];
 ---
 
@@ -89,7 +88,6 @@ const QUESTIONS = [
           ))
         }
       </dl>
-      <Todo text="TODO: the leaders read these five rules and agree to them" />
     </div>
   </section>
 
@@ -167,10 +165,6 @@ const QUESTIONS = [
 
   .rules dd {
     max-width: var(--width-text);
-  }
-
-  .rules :global(.todo) {
-    margin-top: var(--space-2);
   }
 
   @media (min-width: 64rem) {

@@ -1,7 +1,7 @@
 ---
 name: "David & Esther Borishkevich"
 role: "Volunteer Director"
-church: "Seattle Bethany Church, Renton, WA"
+church: "Seattle Bethany Church, Maple Valley, WA"
 core: false
 board: false
 bioShort: "David gave his life to Jesus at 12, drifted, and came back on a mission trip to Mexico. Time in Africa, with the Maasai and later with Christ for All Nations, lit a fire in him for ministry. He married Esther in August 2024."

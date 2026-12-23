@@ -5,7 +5,7 @@ country: india
 privacyLevel: anonymous
 contentNote: false
 publishedAt: 2026-12-14
-mediaIds: []
+mediaIds: [church]
 placeholder: true
 ---
 

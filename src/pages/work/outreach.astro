@@ -2,7 +2,6 @@
 import MinistryEnd from "../../components/MinistryEnd.astro";
 import Opening from "../../components/Opening.astro";
 import Photo from "../../components/Photo.astro";
-import Print from "../../components/Print.astro";
 import Stages from "../../components/Stages.astro";
 import Base from "../../layouts/Base.astro";
 import { ministry } from "../../lib/content.ts";
@@ -12,7 +11,7 @@ const { name, tagline, stages } = outreach.data;
 ---
 
 <Base title={name} description={tagline} share="meal">
-  <Opening title={name} photo="crowd" tall="crowd-tall" low>
+  <Opening title={name} photo="raised-hands" tall="raised-hands-tall" low>
     <p class="lede">{tagline}</p>
   </Opening>
 
@@ -24,7 +23,7 @@ const { name, tagline, stages } = outreach.data;
     <Stages stages={stages} />
   </section>
 
-  <Print id="table" sizes="100vw" />
+  <Photo id="courtyard" sizes="100vw" />
 
   <MinistryEnd ministry={outreach} numbers="So far" next="go" />
 </Base>

@@ -128,7 +128,8 @@ export const story = z
     displayName: text.optional(),
     contentNote: z.boolean(),
     publishedAt: isoDate,
-    mediaIds: z.array(id),
+    /** The first one shows with the story: a real photo, or a print until there is one. */
+    mediaIds: z.array(id).min(1),
     /** Lorem ipsum that holds a layout open. Never shown as a real story. */
     placeholder: z.boolean().default(false),
   })
@@ -137,14 +138,13 @@ export const story = z
   });
 
 export const pastor = z.strictObject({
-  /** Always a changed name, never the real one. */
-  displayName: text,
+  /** Always a changed name, never the real one. Without one the card says "A pastor in" and the country. */
+  displayName: text.optional(),
   country,
   since: text.optional(),
   line: text,
   illustrationId: id,
   monthlyUsd: z.union([z.literal(100), z.literal(150)]),
-  sample,
 });
 
 export const countryEntry = z.strictObject({
@@ -153,6 +153,8 @@ export const countryEntry = z.strictObject({
   wwlRank: z.number().int().min(1).max(50).optional(),
   wwlYear: z.number().int().min(2026).optional(),
   summary: text,
+  /** What the leaders have seen there. */
+  seen: text,
   workLine: text,
   statIds: z.array(id),
   /** How many pastors and evangelists are supported here. */

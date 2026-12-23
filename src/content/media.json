@@ -79,14 +79,6 @@
     "privacyLevel": "anonymous",
     "consent": false
   },
-  "table": {
-    "file": "src/assets/prints/table.webp",
-    "alt": "Block print of four people sitting on the floor around a lamp and an open book",
-    "origin": "illustration",
-    "caption": "Illustration",
-    "privacyLevel": "anonymous",
-    "consent": false
-  },
   "gathering": {
     "file": "src/assets/prints/gathering.webp",
     "alt": "Block print of a crowd at night around a fire. Some of them have their arms raised",
@@ -161,7 +153,7 @@
   },
   "pakistan": {
     "file": "src/assets/prints/pakistan.webp",
-    "alt": "Block print of a painted truck on a road from the mountains. Behind it stand the Minar-e-Pakistan and a low orange sun",
+    "alt": "Block print of the Minar-e-Pakistan, a tall white tower, at the end of a path between cypress trees. An orange sun and mountains stand behind it",
     "origin": "illustration",
     "caption": "Illustration",
     "privacyLevel": "anonymous",
@@ -169,7 +161,7 @@
   },
   "india": {
     "file": "src/assets/prints/india.webp",
-    "alt": "Block print of the Taj Mahal across the water, with palm trees next to it and an orange sun behind its dome",
+    "alt": "Block print of the Taj Mahal across the water, with trees next to it and an orange sun behind its dome",
     "origin": "illustration",
     "caption": "Illustration",
     "privacyLevel": "anonymous",
@@ -271,8 +263,8 @@
     "privacyLevel": "public",
     "consent": true
   },
-  "a-full-room-tall": {
-    "file": "src/assets/photos/a-full-room-tall.webp",
+  "a-full-room": {
+    "file": "src/assets/photos/a-full-room.webp",
     "alt": "A team member raises a hand in prayer, with an interpreter next to them. In front of them women in colorful scarves sit on the floor and pray too",
     "origin": "field",
     "privacyLevel": "anonymous",
@@ -280,8 +272,8 @@
     "privacyReviewedBy": "TODO: who checked this photo",
     "reviewedAt": "TODO: the date it was checked"
   },
-  "a-full-room": {
-    "file": "src/assets/photos/a-full-room.webp",
+  "a-full-room-tall": {
+    "file": "src/assets/photos/a-full-room-tall.webp",
     "alt": "A team member raises a hand in prayer, with an interpreter next to them. In front of them women in colorful scarves sit on the floor and pray too",
     "origin": "field",
     "privacyLevel": "anonymous",
@@ -307,9 +299,9 @@
     "privacyReviewedBy": "TODO: who checked this photo",
     "reviewedAt": "TODO: the date it was checked"
   },
-  "crowd-tall": {
-    "file": "src/assets/photos/crowd-tall.webp",
-    "alt": "Thousands of people at night under two rows of bright lights, all the way to the horizon",
+  "courtyard": {
+    "file": "src/assets/photos/courtyard.webp",
+    "alt": "The team speaks to women and children from a low stage in a green courtyard. One of them films it",
     "origin": "field",
     "privacyLevel": "anonymous",
     "consent": true,
@@ -318,7 +310,7 @@
   },
   "crowd": {
     "file": "src/assets/photos/crowd.webp",
-    "alt": "Thousands of people at night under two rows of bright lights, all the way to the horizon",
+    "alt": "The team stands with thousands of people at night, under rows of bright lights that reach all the way to the horizon",
     "origin": "field",
     "privacyLevel": "anonymous",
     "consent": true,
@@ -379,18 +371,27 @@
     "privacyReviewedBy": "TODO: who checked this photo",
     "reviewedAt": "TODO: the date it was checked"
   },
-  "prayed-for": {
-    "file": "src/assets/photos/prayed-for.webp",
-    "alt": "A team member prays with his hand on the head of a person in a yellow scarf, in the middle of a seated crowd",
+  "night-of-lights": {
+    "file": "src/assets/photos/night-of-lights.webp",
+    "alt": "Two team members stand on a stage at night and raise a hand in prayer. In front of them thousands of people do the same, under two rows of bright lights",
     "origin": "field",
     "privacyLevel": "anonymous",
     "consent": true,
     "privacyReviewedBy": "TODO: who checked this photo",
     "reviewedAt": "TODO: the date it was checked"
   },
-  "praying-together-tall": {
-    "file": "src/assets/photos/praying-together-tall.webp",
-    "alt": "Women in bright scarves stand close together outside in the evening and pray with raised hands. Some hold a Bible",
+  "night-of-lights-tall": {
+    "file": "src/assets/photos/night-of-lights-tall.webp",
+    "alt": "Two team members stand on a stage at night and raise a hand in prayer. In front of them thousands of people do the same, under two rows of bright lights",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "prayed-for": {
+    "file": "src/assets/photos/prayed-for.webp",
+    "alt": "A team member prays with his hand on the head of a person in a yellow scarf, in the middle of a seated crowd",
     "origin": "field",
     "privacyLevel": "anonymous",
     "consent": true,
@@ -406,9 +407,45 @@
     "privacyReviewedBy": "TODO: who checked this photo",
     "reviewedAt": "TODO: the date it was checked"
   },
-  "teaching": {
-    "file": "src/assets/photos/teaching.webp",
-    "alt": "People sit in rows in a hall with blue walls and listen to a speaker and an interpreter",
+  "praying-together-tall": {
+    "file": "src/assets/photos/praying-together-tall.webp",
+    "alt": "Women in bright scarves stand close together outside in the evening and pray with raised hands. Some hold a Bible",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "raised-hands": {
+    "file": "src/assets/photos/raised-hands.webp",
+    "alt": "A crowd of people at night, all with their hands raised. Many of them are smiling",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "raised-hands-tall": {
+    "file": "src/assets/photos/raised-hands-tall.webp",
+    "alt": "A crowd of people at night, all with their hands raised. Many of them are smiling",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "street-meeting": {
+    "file": "src/assets/photos/street-meeting.webp",
+    "alt": "A team member raises a hand and speaks through an interpreter in a narrow street at night. The whole street is full of people listening",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "street-meeting-tall": {
+    "file": "src/assets/photos/street-meeting-tall.webp",
+    "alt": "A team member raises a hand and speaks through an interpreter in a narrow street at night. The whole street is full of people listening",
     "origin": "field",
     "privacyLevel": "anonymous",
     "consent": true,
@@ -433,24 +470,6 @@
     "privacyReviewedBy": "TODO: who checked this photo",
     "reviewedAt": "TODO: the date it was checked"
   },
-  "worship-tall": {
-    "file": "src/assets/photos/worship-tall.webp",
-    "alt": "A full church stands and sings under a high ceiling with lights",
-    "origin": "field",
-    "privacyLevel": "anonymous",
-    "consent": true,
-    "privacyReviewedBy": "TODO: who checked this photo",
-    "reviewedAt": "TODO: the date it was checked"
-  },
-  "worship": {
-    "file": "src/assets/photos/worship.webp",
-    "alt": "A full church stands and sings under a high ceiling with lights",
-    "origin": "field",
-    "privacyLevel": "anonymous",
-    "consent": true,
-    "privacyReviewedBy": "TODO: who checked this photo",
-    "reviewedAt": "TODO: the date it was checked"
-  },
   "youth-gathering": {
     "file": "src/assets/photos/youth-gathering.webp",
     "alt": "Young people kneel and raise their hands in prayer while a speaker with a microphone bends down to them",
@@ -458,15 +477,15 @@
     "privacyLevel": "anonymous",
     "consent": true
   },
-  "youth-prayer-tall": {
-    "file": "src/assets/photos/youth-prayer-tall.webp",
+  "youth-prayer": {
+    "file": "src/assets/photos/youth-prayer.webp",
     "alt": "A young man in a hoodie bows his head while another man prays with a hand on his head",
     "origin": "us-shoot",
     "privacyLevel": "anonymous",
     "consent": true
   },
-  "youth-prayer": {
-    "file": "src/assets/photos/youth-prayer.webp",
+  "youth-prayer-tall": {
+    "file": "src/assets/photos/youth-prayer-tall.webp",
     "alt": "A young man in a hoodie bows his head while another man prays with a hand on his head",
     "origin": "us-shoot",
     "privacyLevel": "anonymous",

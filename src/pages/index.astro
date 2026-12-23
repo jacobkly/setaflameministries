@@ -7,6 +7,7 @@ import Opening from "../components/Opening.astro";
 import Photo from "../components/Photo.astro";
 import Print from "../components/Print.astro";
 import Stats from "../components/Stats.astro";
+import StoryPicture from "../components/StoryPicture.astro";
 import WithArrow from "../components/WithArrow.astro";
 import WorldMap from "../components/WorldMap.astro";
 import Base from "../layouts/Base.astro";
@@ -27,8 +28,24 @@ const PHOTOS: Record<string, string> = { freedom: "leaving-the-kiln", pastors: "
     <a class="more" href="#work">See what a gift does</a>
   </Opening>
 
+  <section class="nights">
+    <div class="sky">
+      <h2>They came to hear about Jesus</h2>
+      <Photo id="night-of-lights" tall="night-of-lights-tall" sizes="100vw" />
+    </div>
+    <div class="note-beside">
+      <p class="lede">
+        Some of our gospel meetings fill a whole field. Many people hear about Jesus there for the first time, and many
+        receive Him.
+      </p>
+      <p>We’ve held more than five of these crusades so far. At our meetings among people in slavery, we also give out food.</p>
+      <a class="more" href="/work/outreach">See how an outreach works</a>
+    </div>
+    <Photo id="crowd" sizes="(min-width: 64rem) 66vw, 100vw" />
+  </section>
+
   <section class="story">
-    <Print id="flame" sizes="(min-width: 64rem) 50vw, 100vw" tag={story.data.placeholder ? "missing" : "drawn"} />
+    <StoryPicture story={story} sizes="(min-width: 64rem) 50vw, 100vw" />
     <div class="story-text">
       {
         story.data.placeholder && (
@@ -57,7 +74,7 @@ const PHOTOS: Record<string, string> = { freedom: "leaving-the-kiln", pastors: "
             <Print id={ministry.data.printId} sizes={`(min-width: 64rem) ${ministry.id === "churches" ? "100vw" : "50vw"}, (min-width: 48rem) 100vw, 125vw`} />
           </div>
           <div class="rest">
-            <Photo id={PHOTOS[ministry.id]} sizes="(min-width: 64rem) 58vw, 100vw" />
+            <Photo id={PHOTOS[ministry.id]} sizes={`(min-width: 64rem) ${ministry.id === "churches" ? "66vw" : "58vw"}, 100vw`} />
             <div class="text">
               <p>{ministry.body!.trim().split("\n\n")[0]}</p>
               <a class="more" href={`/work/${ministry.id}`}>
@@ -147,6 +164,55 @@ const PHOTOS: Record<string, string> = { freedom: "leaving-the-kiln", pastors: "
 
   h3 a:hover {
     color: var(--accent-glow);
+  }
+
+  /* The lights of a real night, right after the lamp in the print. The photo's own sky carries the words. */
+  .nights {
+    display: grid;
+    gap: var(--space-4);
+    padding-top: var(--space-6);
+  }
+
+  .sky {
+    display: grid;
+  }
+
+  .sky > :global(*) {
+    grid-area: 1 / 1;
+  }
+
+  .sky h2 {
+    z-index: 1;
+    align-self: start;
+    max-width: 9ch;
+    margin: var(--space-4) var(--gutter) 0;
+    font-size: var(--size-display);
+    line-height: var(--leading-display);
+  }
+
+  /* From here on the photo is wide and its sky is low, so the words take two lines. */
+  @media (min-width: 48rem) {
+    .sky h2 {
+      max-width: 16ch;
+    }
+  }
+
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .sky h2 {
+      font-size: var(--size-h1);
+    }
+  }
+
+  .note-beside {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+    max-width: calc(var(--width-text) + 2 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+
+  .nights > :global(.photo) {
+    margin-left: var(--space-6);
   }
 
   /* A spark */
@@ -373,6 +439,30 @@ const PHOTOS: Record<string, string> = { freedom: "leaving-the-kiln", pastors: "
       padding-block: var(--space-8) var(--space-12);
     }
 
+    .nights {
+      grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
+      gap: 0 var(--space-4);
+      padding-top: var(--space-12);
+    }
+
+    .sky {
+      grid-column: 1 / -1;
+    }
+
+    .note-beside {
+      align-content: start;
+      padding-block: var(--space-4) 0;
+      padding-right: 0;
+    }
+
+    /* The second photo steps in over the bottom of the first one. */
+    .nights > :global(.photo) {
+      z-index: 1;
+      margin: calc(-1 * var(--space-8)) 0 0;
+      border-top: var(--space-1) solid var(--bg);
+      border-left: var(--space-1) solid var(--bg);
+    }
+
     .story {
       grid-template-columns: 1fr 1fr;
       padding-block: var(--space-16);
@@ -477,7 +567,7 @@ const PHOTOS: Record<string, string> = { freedom: "leaving-the-kiln", pastors: "
 
     /* The name sits in the print's own night sky. */
     .churches {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
       padding-bottom: var(--space-12);
     }
 
@@ -500,7 +590,7 @@ const PHOTOS: Record<string, string> = { freedom: "leaving-the-kiln", pastors: "
     .churches :global(.photo) {
       grid-row: 2 / 4;
       grid-column: 2;
-      margin-top: -10vw;
+      margin-top: -14vw;
       border-left: var(--space-1) solid var(--bg);
     }
 

@@ -4,7 +4,7 @@ import numpy as np
 
 from engrave import Block
 from figures import FIRE, PAPER, ground
-from landmarks import dzong, minar, taj, truck
+from landmarks import dzong, minar, outline, taj
 
 
 def sunrise(b, sun, radius, reach, horizon, gap=13):
@@ -69,48 +69,46 @@ def hill(width=1800, height=1200):
     return b
 
 
+def cypress(b, x, y, tall, light):
+    """A narrow tree, black with the side to the light carved open."""
+    sides = ((0, 0), (.05, .12), (.095, .36), (.12, .62), (.105, .82), (.04, .92))
+    crown = b.polygon([(x + w * tall, y - tall * (1 - h)) for w, h in sides] + [(x - w * tall, y - tall * (1 - h)) for w, h in reversed(sides)], True)
+    trunk = b.polygon([(x - .014 * tall, y), (x - .012 * tall, y - tall * .12), (x + .012 * tall, y - tall * .12), (x + .014 * tall, y)])
+    outline(b, crown | trunk, 3)
+    b.fill(crown | trunk, 0)
+    b.cut(b.rim(crown, light, tall * .085, .05), np.full_like(b.x, .72), b.y * .9 - b.x * .45 * np.sign(light[0] - x), b.x, max(7, tall * .028), 46, PAPER)
+
+
 def plain(width=1800, height=1200):
-    """A painted truck on the road from the mountains, past the Minar-e-Pakistan."""
+    """The Minar-e-Pakistan at the end of its garden path, with the sun behind it and mountains on both sides."""
     b = Block(width, height, seed=137)
-    sun = (1180, 560)
-    sunrise(b, sun, 92, 900, 720)
-    ridge(b, [(0, 560), (150, 500), (330, 600), (520, 520), (720, 640), (880, 600), (1060, 690), (1330, 690), (1500, 590), (1640, 640), (width, 560)], sun, 11, 210, .9)
-    land = ground(b, [(0, 730), (500, 705), (900, 722), (1300, 706), (width, 735)], sun, 1250, 9, 1.12, .5)
-    road = b.polygon([(1120, 712), (1220, 712), (1330, 790), (1520, 930), (1720, 1210), (300, 1210), (640, 1010), (930, 850)], True) & land
-    b.fill(road, 0)
-    shine = np.clip(1.1 - np.abs(b.x - 1180 + (b.y - 712) * .5) / (120 + (b.y - 712) * .95), 0, .92)
-    b.cut(road, shine, b.y, b.x, 15, 74, FIRE)
-    minar(b, 850, 775, 590)
-    for i, x in enumerate((215, 290, 372, 448, 540, 618)):
-        tall = 300 + (i * 67) % 90
-        base = 905 - i * 9
-        tree = b.polygon([(x, base - tall), (x + 24, base - tall * .72), (x + 33, base - tall * .38), (x + 20, base - 44), (x, base - 34), (x - 20, base - 44), (x - 33, base - tall * .38),
-                          (x - 24, base - tall * .72)], True) | b.polygon([(x - 5, base), (x - 4, base - 50), (x + 4, base - 50), (x + 5, base)])
-        b.fill(tree, 0)
-        b.cut(b.rim(tree, sun, 22, .1), np.full_like(shine, .7), b.y * .9 + b.x * .5, b.x, 11, 40, PAPER)
-    truck(b, 1216, 1146, 440)
+    sun = (1060, 470)
+    sunrise(b, sun, 172, 960, 760)
+    ridge(b, [(0, 420), (190, 330), (400, 520), (560, 450), (800, 640), (1060, 700), (1330, 640), (1500, 430), (1610, 500), (1740, 360), (width, 420)], sun, 12, 300, .8)
+    land = ground(b, [(0, 752), (500, 742), (1060, 748), (1500, 740), (width, 756)], (sun[0], 740), 1250, 10, 1.1, .8)
+    path = b.polygon([(1012, 760), (1108, 760), (1200, 880), (1400, 1210), (720, 1210), (920, 880)]) & land
+    outline(b, path, 12)
+    b.fill(path, 0)
+    b.cut(path, np.clip(1.08 - (b.y - 760) / 900, 0, .9), b.y, b.x, 15, 84, FIRE)
+    minar(b, 1060, 800, 680)
+    # The rows of trees point at the tower, small at its foot and tall near us.
+    for near in (0, .1, .22, .37, .56, .8):
+        base = 806 + 330 * near ** 1.15
+        for side in (-1, 1):
+            cypress(b, 1060 + side * (170 + 560 * near), base, 165 + 330 * near, sun)
     b.wear()
     return b
 
 
-def palm(b, x, y, tall, lean, light):
-    top = (x + lean, y - tall)
-    trunk = b.polygon([(x - 13, y), (x - 6 + lean * .35, y - tall * .5), (top[0] - 7, top[1]), (top[0] + 7, top[1]), (x + 9 + lean * .35, y - tall * .5), (x + 15, y)], True)
-    b.fill(trunk, 0)
-    b.fill(b.rim(trunk, light, 5, .3), PAPER)
-    for angle, long in ((-172, .50), (-150, .56), (-122, .46), (-92, .34), (-60, .46), (-30, .56), (-8, .50), (14, .36), (168, .36)):
-        a = np.radians(angle)
-        n = tall * long
-        curve = []
-        for t in np.linspace(0, 1, 15):
-            curve.append((top[0] + np.cos(a) * n * t, top[1] + np.sin(a) * n * t * .75 + n * .62 * t ** 2.3))
-        edge = []
-        # Leaflets hang from the spine of every frond.
-        for i, (px, py) in enumerate(curve):
-            drop = n * .17 * np.sin(np.pi * min(i / 14 * .92 + .10, 1))
-            edge += [(px, py + drop * .25), (px + np.cos(a) * 7, py + drop)]
-        b.fill(b.polygon([(px, py - 2) for px, py in curve] + edge[::-1]), 0)
-        b.fill(b.polygon([(px, py - 2.6) for px, py in curve] + [(px, py + 1.4) for px, py in reversed(curve)]), PAPER)
+def grove(b, x, y, size, light, rng):
+    """A clump of round trees on the bank, with the leaves carved where the sun reaches them."""
+    crowns = sorted(((x + rng.uniform(-.75, .75) * size, y - rng.uniform(.28, .8) * size, rng.uniform(.26, .4) * size) for _ in range(9)), key=lambda c: c[1])
+    b.fill(b.polygon([(x - size * .95, y + 3), (x - size * .8, y - size * .3), (x + size * .8, y - size * .3), (x + size * .95, y + 3)], True), 0)
+    for cx, cy, r in crowns:
+        angle = np.arctan2(b.y - cy, b.x - cx)
+        crown = (np.hypot(b.x - cx, (b.y - cy) * 1.12) < r * (1 + .07 * np.sin(angle * 9 + cx))) & (b.y < y + 3)
+        b.fill(crown, 0)
+        b.cut(b.rim(crown, light, r * .42, .1), np.full_like(b.x, .62), np.hypot(b.x - cx, b.y - cy), angle * r, 9, 26, PAPER)
 
 
 def coast(width=1800, height=1200):
@@ -121,6 +119,9 @@ def coast(width=1800, height=1200):
     trees, crest = b.below([(0, 690), (200, 660), (420, 700), (640, 682), (900, 705), (1200, 676), (1500, 700), (width, 668)])
     b.fill(trees & (b.y < 760), 0)
     b.cut(trees & (b.y < 752), np.clip(.8 - r / 1500, 0, .6), b.x * .7 + b.y * .7, b.y, 12, 34, PAPER)
+    rng = np.random.default_rng(21)
+    for x, size in ((1720, 260), (1500, 190), (1310, 130), (40, 230), (230, 140)):
+        grove(b, x, 742, size, sun, rng)
     water = b.y >= 742
     b.fill(water, 0)
     shine = np.clip(1.12 - np.abs(b.x - sun[0]) / (110 + (b.y - 742) * .75), 0, .92)
@@ -132,16 +133,6 @@ def coast(width=1800, height=1200):
     mirror = hall[rows] & (b.y > 756)
     b.fill(mirror, 0)
     b.cut(mirror, np.clip(1 - (b.y - 750) / 420, .2, .8), b.y, b.x, 13, 92, PAPER)
-    rng = np.random.default_rng(9)
-    for _ in range(330):
-        x, y = rng.uniform(0, width), rng.uniform(1040, 1200)
-        n = 10 + (y - 800) * .075
-        for lean in (-.5, 0, .5):
-            b.fill(b.polygon([(x - 2, y), (x + lean * n, y - n), (x + 2.6, y)]), PAPER if abs(x - sun[0]) > 260 else 0)
-    palm(b, 1480, 812, 520, -70, sun)
-    palm(b, 1625, 840, 640, 60, sun)
-    palm(b, 1350, 800, 380, 46, sun)
-    palm(b, 170, 815, 430, 60, sun)
     b.wear()
     return b
 

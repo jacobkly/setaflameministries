@@ -18,6 +18,7 @@ Rules for every word, name, number and picture on the site.
 - An unknown fact is written as `TODO: what is missing`, and the page shows it. `npm run check:launch` lists them all.
 - Every stat needs a `source` and an `asOf` date. The current figures come from the old website and carry a temporary source until the leaders confirm them.
 - A story that isn't ready uses lorem ipsum with `placeholder: true`. Never write a made-up story that reads like a real one.
+- Every story names a picture in `mediaIds`, a photo or a print until there is one.
 - The ministry isn't ECFA accredited, so never imply it.
 
 ## Names
@@ -62,4 +63,4 @@ The build strips nothing by itself. It fails if a built image still holds EXIF, 
 
 - Say what a gift accomplishes, and nothing about how it's handled.
 - “100% goes to the mission” has to be literally true.
-- Never promise that a gift lands on a specific brick or church. The builder shows what a gift pays for, not which building it goes to.
+- The church builder shows what a gift pays for, not which building it goes to. Someone who wants to give to one church writes to us or says so in the note with the gift: the leaders said yes to that in December 2026.

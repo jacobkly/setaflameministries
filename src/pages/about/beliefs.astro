@@ -23,6 +23,24 @@ const BELIEFS = [
     body: "We work with every Christian who believes in Jesus and follows the Bible, whatever their denomination, culture or tradition, to take the gospel to the ends of the earth.",
   },
 ];
+/** The leaders' own statement of faith, in plain words. */
+const FAITH = [
+  ["The Scriptures", "God inspired the Bible, the Old Testament and the New. In it He shows us who He is, and it’s the authority for what we believe and how we live."],
+  ["One true God", "There is one God, who made us and redeems us. He is Father, Son and Holy Spirit."],
+  ["Jesus Christ", "He is the eternal Son of God. He was born of a virgin, lived without sin and did miracles. He died in our place, rose from the dead in His body and sits at the right hand of God."],
+  ["The fall of man", "People turned away and sinned against God, and that separated us from Him."],
+  ["Salvation", "We’re saved only through the blood of Jesus, when we repent and believe. God washes our sins away, makes us new and counts us righteous by grace through faith. A saved life shows it."],
+  ["Baptism and Communion", "The church keeps two ordinances: baptism in water, and Holy Communion."],
+  ["Baptism in the Holy Spirit", "We believe in it, and that speaking in tongues is the evidence of it."],
+  ["Sanctification", "It lasts a lifetime. We become more and more like Jesus, until the day we’re glorified with Him."],
+  ["The church and its mission", "The church is a light in the world, sent with the gospel to the ends of the earth."],
+  ["The work of the church", "It tells people about Jesus, worships God, builds up believers, makes disciples and meets people’s needs with the love of Christ."],
+  ["Healing and deliverance", "God heals the sick and sets people free. It’s part of the gospel."],
+  ["The blessed hope", "Those who have died in Christ will rise again."],
+  ["The return of Jesus", "Jesus is coming back, and He will reign for a thousand years."],
+  ["The final judgment", "At the end, God will judge everyone."],
+  ["A new heaven and a new earth", "God will make heaven and earth new."],
+];
 ---
 
 <Base
@@ -47,9 +65,19 @@ const BELIEFS = [
 
   <section class="section split">
     <h2>Statement of faith</h2>
-    <Todo
-      text="TODO: the full statement of faith, approved by the leaders. The lines above come from the current website"
-    />
+    <div class="faith">
+      <dl>
+        {
+          FAITH.map(([name, words]) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{words}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <Todo text="TODO: the leaders compare this with their own written statement of faith" />
+    </div>
   </section>
 
   <section class="section">
@@ -85,6 +113,29 @@ const BELIEFS = [
     border-top: var(--rule) solid var(--border);
   }
 
+  .faith {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  dl div {
+    display: grid;
+    gap: var(--space-1) var(--space-4);
+    padding-block: var(--space-3);
+    border-top: var(--rule) solid var(--border);
+  }
+
+  dt {
+    font-family: var(--font-display);
+    font-size: var(--size-h3);
+    font-weight: var(--weight-display);
+    line-height: 1.05;
+  }
+
+  dd {
+    max-width: var(--width-text);
+  }
+
   blockquote .display {
     max-width: 19ch;
     color: var(--accent);
@@ -104,6 +155,10 @@ const BELIEFS = [
     .beliefs div {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       align-items: end;
+    }
+
+    dl div {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
   }
 </style>

@@ -1,0 +1,26 @@
+---
+/** The picture of a story: a real photo, or a print that holds its place until there is one. */
+import type { CollectionEntry } from "astro:content";
+import Photo from "./Photo.astro";
+import Print from "./Print.astro";
+import { isPrint } from "../lib/art.ts";
+
+interface Props {
+  story: CollectionEntry<"stories">;
+  sizes: string;
+  /** The picture at the top of a page. */
+  first?: boolean;
+}
+
+const { story, sizes, first } = Astro.props;
+const { mediaIds, placeholder } = story.data;
+const id = mediaIds[0]!;
+---
+
+{
+  isPrint(id) ? (
+    <Print id={id} sizes={sizes} first={first} tag={placeholder ? "missing" : "drawn"} />
+  ) : (
+    <Photo id={id} sizes={sizes} first={first} />
+  )
+}

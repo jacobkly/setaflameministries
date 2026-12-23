@@ -3,7 +3,6 @@ import Faq from "../components/Faq.astro";
 import Next from "../components/Next.astro";
 import Opening from "../components/Opening.astro";
 import Photo from "../components/Photo.astro";
-import Todo from "../components/Todo.astro";
 import Base from "../layouts/Base.astro";
 import { settings } from "../lib/content.ts";
 
@@ -13,31 +12,31 @@ const WAYS = [
     title: "Join a trip",
     photo: "walking-together",
     body: "Go with a small team, meet local believers and share the gospel next to them.",
+    facts: "You have to be 18 or older. A trip lasts from one week to two months, and the cost starts at $2,500.",
     note: "We don’t post where or when a team travels. Write to us, and we’ll tell you in person.",
-    todo: "TODO: who can join, how long a trip is and what it costs",
     action: "Ask about a trip",
     subject: "Joining a trip",
   },
   {
     title: "Volunteer",
     body: "Help from home with events, writing, photos, design or anything else you’re good at.",
-    todo: "TODO: what help is needed most right now",
+    facts: "Right now we need the most help with media, above all filming and video.",
     action: "Offer your help",
     subject: "Volunteering",
   },
   {
     title: "Host a fundraiser",
     body: "Pick one goal, such as freeing one family or building one church. Then bring your friends, school or church in on it.",
-    todo: "TODO: what we can send a host, such as pictures, cards or a speaker",
+    facts: "We can send you pictures, and someone from our team to speak.",
     action: "Plan a fundraiser",
     subject: "Hosting a fundraiser",
   },
 ];
 const QUESTIONS = [
-  { q: "How old do I have to be to go?", a: "TODO: answer from the leaders" },
-  { q: "Do I need training first?", a: "TODO: how teams get ready" },
-  { q: "Is it safe?", a: "TODO: how the team looks after people on a trip" },
-  { q: "Can my church send a team?", a: "TODO: answer from the leaders" },
+  { q: "Who can go?", a: "Anyone who is 18 or older and passes our screening. It has several steps, and one of them is a letter of recommendation from a pastor." },
+  { q: "Do I need training first?", a: "Yes, and we give it to you. Before a trip you get cultural, biblical, spiritual and physical training." },
+  { q: "Is it safe?", a: "There is always a risk. We work with partner ministries who know the place, to keep everyone as safe as we can." },
+  { q: "Can my church send a team?", a: "Yes, on a trip we’re already going on. It depends on the place, because many of them can’t take a big group." },
 ];
 ---
 
@@ -47,7 +46,7 @@ const QUESTIONS = [
   </Opening>
 
   {
-    WAYS.map(({ title, photo, body, note, todo, action, subject }) => (
+    WAYS.map(({ title, photo, body, facts, note, action, subject }) => (
       <section class="section way">
         <div class="name">
           <h2>{title}</h2>
@@ -55,8 +54,8 @@ const QUESTIONS = [
         </div>
         <div class="words">
           <p class="lede">{body}</p>
+          <p>{facts}</p>
           {note && <p>{note}</p>}
-          <Todo text={todo} />
           <a class="button" href={mail(subject)}>
             {action}
           </a>
