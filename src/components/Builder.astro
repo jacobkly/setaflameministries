@@ -1,8 +1,8 @@
 ---
 /**
- * A church taken apart, in every size: a choice of size, the drawing, and every part with its price in a
- * list next to it. On computers the choice sits over the list, so both are next to the church when it's
- * all apart.
+ * A church taken apart, in every size: a choice of size, the drawing, and every part in a list next to
+ * it. A part shows its price once that's a real one. On computers the choice sits over the list, so both
+ * are next to the church when it's all apart.
  */
 import ChurchDrawing from "./ChurchDrawing.astro";
 import Give from "./Give.astro";
@@ -19,7 +19,11 @@ interface Props {
 const { sizes, legend } = Astro.props;
 const tiers = sizes.map(({ tier }) => ({
   tier,
-  parts: tierParts(tier).map((part) => ({ ...part, sheet: `${tier}-${part.layer}` })),
+  parts: tierParts(tier).map(({ priceUsd, sample, ...part }) => ({
+    ...part,
+    price: sample ? undefined : usd(priceUsd),
+    sheet: `${tier}-${part.layer}`,
+  })),
 }));
 const form = known(ministry("churches").data.zeffyFormUrl);
 ---
@@ -45,21 +49,20 @@ const form = known(ministry("churches").data.zeffyFormUrl);
         </div>
         <div class={`list tier-${tier}`}>
           <ol>
-            {parts.map(({ sheet, order, name, priceUsd }) => (
+            {parts.map(({ sheet, order, name, price }) => (
               <li>
                 <button type="button" popovertarget={sheet}>
                   <span class="order">{order}</span>
                   <span class="name">{name}</span>
-                  <span class="price">{usd(priceUsd)}</span>
+                  {price && <span class="price">{price}</span>}
                 </button>
               </li>
             ))}
           </ol>
-          {parts.some(({ sample }) => sample) && <p class="note">Made-up prices. The real ones are still to come.</p>}
         </div>
-        {parts.map(({ sheet, name, what, why, priceUsd }) => (
+        {parts.map(({ sheet, name, what, why, price }) => (
           <Sheet id={sheet} title={name}>
-            <p class="amount display">{usd(priceUsd)}</p>
+            {price && <p class="amount display">{price}</p>}
             <p>
               {what} {why}
             </p>
@@ -181,10 +184,6 @@ const form = known(ministry("churches").data.zeffyFormUrl);
     display: grid;
     gap: var(--space-3);
     align-content: start;
-  }
-
-  .note {
-    margin-top: calc(-1 * var(--space-1));
   }
 
   li {

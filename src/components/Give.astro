@@ -1,11 +1,10 @@
 ---
-/** A button that opens a Zeffy form over the page, or a block that says what's missing. */
-import Todo from "./Todo.astro";
-import { known } from "../lib/content.ts";
+/** A button that opens a Zeffy form over the page. A gift without a form yet is set up by email. */
+import { known, settings } from "../lib/content.ts";
 import { embedUrl } from "../lib/zeffy.ts";
 
 interface Props {
-  /** The form's address, or the TODO that stands in for it. */
+  /** The form's address, or a TODO until there is one. */
   form: string;
   label: string;
 }
@@ -20,6 +19,8 @@ const href = known(form);
       {label}
     </a>
   ) : (
-    <Todo text={form} />
+    <a class="button" href={`mailto:${settings.email}?subject=${encodeURIComponent(label)}`}>
+      Email us to give
+    </a>
   )
 }

@@ -10,7 +10,7 @@ The new setaflameministries.org: a static, story-first Astro site that turns vis
 - [.claude/CONTENT.md](.claude/CONTENT.md): voice, names, places, privacy levels, photo review and funding discretion.
 - `docs/` is local and not in git. `docs/prd.md` is the source of truth. If it's silent or unclear, ask.
 
-**Now:** the style is picked (block print) and every page is built, with made-up numbers and visible TODOs where facts are missing. The leaders' answers and photos are in. Next: what they still owe (marked "Still open" in `docs/marks-answers.txt`), their review of the photos, the real Zeffy forms, and launch. The site stays `noindex` until launch.
+**Now:** the style is picked (block print) and every page is built. The leaders' answers and photos are in, and only the stories and testimonies still show a note. Next: the points in `docs/double-check.txt`, the leaders' review of the photos, the last Zeffy and Mailchimp forms, and launch. The site stays `noindex` until launch.
 
 ## Commands
 
@@ -29,7 +29,7 @@ npm run check:pages -- /give --shots   # one page, with pictures in docs/screens
 
 - Read `.claude/DESIGN.md` and `.claude/CONTENT.md` before writing any UI or copy.
 - Use tokens only. No raw hex values, font names or pixel radii outside the tokens file.
-- Never invent a name, a place or a quote. Use the content files or leave a visible TODO. Made-up numbers are allowed until launch, only with `sample: true`.
+- Never invent a name, a place or a quote. Use the content files or write a `TODO:` there. Made-up numbers are allowed until launch, only with `sample: true`.
 - Every new image goes through `media` with a privacy level and an origin.
 - Every component gets built for 375, 768 and 1440 px (phones first), keyboard use and with the animations off before it's done.
 - No new runtime dependencies without a note below explaining why.
@@ -44,8 +44,8 @@ npm run check:pages -- /give --shots   # one page, with pictures in docs/screens
 
 - Schemas are in `src/content/schemas.ts`. References between files are checked in `src/content/integrity.ts`, which the base layout runs on every page.
 - JSON collections are objects keyed by id, not arrays.
-- `TODO: …` is allowed while building. An empty or missing field never is.
-- `sample: true` marks a made-up number. The page says so, and `check:launch` fails on it.
+- `TODO: …` is allowed while building. An empty or missing field never is. `check:launch` lists them all. Only a missing story, testimony or its picture shows a note on the page. Anything else is left out until it's known, or the page offers an email.
+- `sample: true` marks a made-up number. A page never shows one as real: the church part prices stay hidden until theirs is gone. `check:launch` fails on it.
 
 ## Prints
 

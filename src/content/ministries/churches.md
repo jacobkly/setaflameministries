@@ -23,7 +23,7 @@ stages:
     body: Approved churches get a building.
 faq:
   - q: Can I pay for one part of the building?
-    a: You can pick any part to see what it is and what it costs. Your gift goes toward building a church, so we can’t promise that it buys that exact part.
+    a: You can pick any part to see what it is and why it matters. Your gift goes toward building a church, so we can’t promise that it buys that exact part.
   - q: Can I give to one specific church?
     a: Yes. Write to us by email first, or say so in the note with your gift.
   - q: Who owns the building?

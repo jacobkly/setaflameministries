@@ -2,7 +2,6 @@
 import Next from "../../components/Next.astro";
 import Opening from "../../components/Opening.astro";
 import Others from "../../components/Others.astro";
-import Todo from "../../components/Todo.astro";
 import Base from "../../layouts/Base.astro";
 
 const BELIEFS = [
@@ -65,19 +64,16 @@ const FAITH = [
 
   <section class="section split">
     <h2>Statement of faith</h2>
-    <div class="faith">
-      <dl>
-        {
-          FAITH.map(([name, words]) => (
-            <div>
-              <dt>{name}</dt>
-              <dd>{words}</dd>
-            </div>
-          ))
-        }
-      </dl>
-      <Todo text="TODO: the leaders compare this with their own written statement of faith" />
-    </div>
+    <dl>
+      {
+        FAITH.map(([name, words]) => (
+          <div>
+            <dt>{name}</dt>
+            <dd>{words}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </section>
 
   <section class="section">
@@ -111,11 +107,6 @@ const FAITH = [
     gap: var(--space-2) var(--space-8);
     padding-block: var(--space-4) var(--space-6);
     border-top: var(--rule) solid var(--border);
-  }
-
-  .faith {
-    display: grid;
-    gap: var(--space-4);
   }
 
   dl div {

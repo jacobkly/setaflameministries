@@ -1,6 +1,5 @@
 ---
 import Next from "../components/Next.astro";
-import Todo from "../components/Todo.astro";
 import Base from "../layouts/Base.astro";
 import { settings } from "../lib/content.ts";
 
@@ -9,23 +8,22 @@ const PARTS = [
     title: "When you visit",
     body: [
       "This website sets no cookies, has no ads and doesn’t track you.",
-      "Like any website, the server sees your IP address while it sends you a page.",
+      "Like with any website, our server and Cloudflare, the network in front of it, see your IP address while they send you a page. They can keep it in a log for a while.",
     ],
-    todo: "TODO: how long the server and the network in front of it keep their logs",
   },
   {
     title: "When you sign up",
     body: [
-      "The newsletter form sends your email address, and your first name if you add it, to Mailchimp. It sends the newsletter for us. Every email has a link to stop it.",
+      "Your email address, and your first name if you add it, go to Mailchimp. It sends the newsletter for us. Every email has a link to stop it.",
     ],
-    todo: "TODO: link to Mailchimp's privacy policy",
+    link: { href: "https://mailchimp.com/legal/privacy/", text: "Mailchimp’s privacy policy" },
   },
   {
     title: "When you give",
     body: [
-      "Gifts go through Zeffy. We never see your card number. We do see your name, your email address and the amount, so we can thank you and keep our books.",
+      "Gifts go through Zeffy. We never see your card or bank details. We do see your name, your contact details, the amount and how you paid, such as by card, so we can thank you and keep our books.",
     ],
-    todo: "TODO: link to Zeffy's privacy policy, and what Zeffy shows us about a gift",
+    link: { href: "https://support.zeffy.com/privacy-policy-6d7zh", text: "Zeffy’s privacy policy" },
   },
   {
     title: "When you write to us",
@@ -46,7 +44,7 @@ const PARTS = [
   </header>
 
   {
-    PARTS.map(({ title, body, link, todo }) => (
+    PARTS.map(({ title, body, link }) => (
       <section class="part">
         <h2>{title}</h2>
         <div class="prose">
@@ -58,7 +56,6 @@ const PARTS = [
               {link.text}
             </a>
           )}
-          {todo && <Todo text={todo} />}
         </div>
       </section>
     ))

@@ -122,7 +122,7 @@ The print tells the part we can't show, and the photo answers with what really h
 - A title never covers a face. It goes in the sky or the dark part of the photo, on one line if two would reach the people (`line` on `Opening`), on the side with nobody in it (`side`). On phones the photo can start behind the last line of the title instead of the first (`low`).
 - A photo under a section title (`.aside`) stays in view with it while the steps go by.
 - Never say or hint which country a photo is from. The leaders haven't told us, and it could point to someone.
-- Where a photo is still missing, a quiet note says so: one short line in caption size, in the corner of the print away from the words (`todo` on `Print`, `Opening` and `Wall`). On tablets it goes to the top corner, because the words fill the bottom. It never moves the layout and never covers a title. Say "a photo from Pakistan", never "a photo to draw from".
+- Only a missing story, testimony or its picture shows a note: one short line in caption size (`tag="missing"` on `Print`). It never moves the layout and never covers a title. Say "a photo for the real story", never "a photo to draw from".
 
 ## Tried and dropped
 

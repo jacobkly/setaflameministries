@@ -2,7 +2,6 @@
 import Letterhead from "../components/Letterhead.astro";
 import Next from "../components/Next.astro";
 import Rows from "../components/Rows.astro";
-import Todo from "../components/Todo.astro";
 import Base from "../layouts/Base.astro";
 import { settings } from "../lib/content.ts";
 
@@ -19,7 +18,6 @@ const ROWS = [
     <a class="display mail" style={{ "--longest": Math.max(box.length, host.length + 1) }} href={`mailto:${settings.email}`}>{box}<wbr />@{host}</a>
     <p>We’re also on <a href={settings.instagramUrl}>Instagram</a>.</p>
     <p>Our team reads every email, and you’ll usually hear back within a day.</p>
-    <Todo text="TODO: a mailing address, once there is one" />
     <p class="note">
       Please leave out the names and places of people in the field when you write. Email isn’t a safe place for them.
     </p>

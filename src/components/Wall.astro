@@ -6,7 +6,6 @@
  * background and has to be at least a screen tall.
  */
 import Plate from "./Plate.astro";
-import Todo from "./Todo.astro";
 import { art } from "../lib/art.ts";
 import { cutRight, rays } from "../lib/cuts.ts";
 
@@ -14,11 +13,9 @@ interface Props {
   title: string;
   lede: string;
   chapters: { title: string; body: string }[];
-  /** What will take the print's place, starting with "TODO: ". A small note in the corner says so. */
-  todo?: string;
 }
 
-const { title, lede, chapters, todo } = Astro.props;
+const { title, lede, chapters } = Astro.props;
 const { light } = await art("wall-open-wide");
 const { light: tallLight } = await art("wall-open-tall");
 const place = ([x, y]: [number, number]) => `${x}% ${y}%`;
@@ -35,7 +32,6 @@ const sizes = "(min-width: 48rem) max(100vw, 178vh), 100vw";
   <div class="stage" style={style}>
     <Plate class="closed" id="wall-wide" tall="wall-tall" sizes={sizes} silent />
     <Plate class="broken" id="wall-open-wide" tall="wall-open-tall" sizes={sizes} />
-    {todo && <Todo text={todo} />}
   </div>
   <div class="track">
     <div class="title">
@@ -117,13 +113,6 @@ const sizes = "(min-width: 48rem) max(100vw, 178vh), 100vw";
     height: 100%;
     object-fit: cover;
     object-position: var(--light-tall);
-  }
-
-  .stage > :global(.todo) {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    background: var(--bg);
   }
 
   .stage :global(.closed) {

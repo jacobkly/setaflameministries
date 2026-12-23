@@ -1,6 +1,6 @@
 ---
-/** The Mailchimp sign-up form. It stays off until settings.json has the form address. */
-import { known, settings, splitTodo } from "../lib/content.ts";
+/** The Mailchimp sign-up form. Until settings.json has the form address, people sign up by email. */
+import { known, settings } from "../lib/content.ts";
 
 interface Props {
   title?: string;
@@ -11,16 +11,16 @@ const action = known(settings.mailchimpActionUrl);
 const query = action ? new URL(action.replaceAll("&amp;", "&")).searchParams : undefined;
 ---
 
-<form class="newsletter" action={action} method="post">
-  <fieldset disabled={!action}>
-    <legend>{title}</legend>
-    <label for="email">Email address</label>
-    <input id="email" name="EMAIL" type="email" autocomplete="email" required />
-    <label for="first-name">First name (optional)</label>
-    <input id="first-name" name="FNAME" type="text" autocomplete="given-name" />
-    {
-      /* People never see this field, so only a bot fills it in. Mailchimp picks the name. */
-      query && (
+{
+  query ? (
+    <form class="newsletter" action={action} method="post">
+      <fieldset>
+        <legend>{title}</legend>
+        <label for="email">Email address</label>
+        <input id="email" name="EMAIL" type="email" autocomplete="email" required />
+        <label for="first-name">First name (optional)</label>
+        <input id="first-name" name="FNAME" type="text" autocomplete="given-name" />
+        {/* People never see this field, so only a bot fills it in. Mailchimp picks the name. */}
         <input
           class="hidden-label"
           name={`b_${query.get("u")}_${query.get("id")}`}
@@ -28,12 +28,21 @@ const query = action ? new URL(action.replaceAll("&amp;", "&")).searchParams : u
           aria-hidden="true"
           value=""
         />
-      )
-    }
-    <button class="button" type="submit">Sign up</button>
-  </fieldset>
-  {!action && <p class="todo">{splitTodo(settings.mailchimpActionUrl).todo}</p>}
-</form>
+        <button class="button" type="submit">
+          Sign up
+        </button>
+      </fieldset>
+    </form>
+  ) : (
+    <div class="newsletter">
+      <h2>{title}</h2>
+      <p>Send us an email, and we’ll add you to the list.</p>
+      <a class="button" href={`mailto:${settings.email}?subject=Newsletter`}>
+        Sign up by email
+      </a>
+    </div>
+  )
+}
 
 <style>
   .newsletter {
@@ -50,13 +59,21 @@ const query = action ? new URL(action.replaceAll("&amp;", "&")).searchParams : u
     min-width: 0;
   }
 
+  div.newsletter {
+    justify-items: start;
+  }
+
+  h2,
   legend {
-    margin-bottom: var(--space-2);
-    padding: 0;
     font-family: var(--font-display);
     font-size: var(--size-h3);
     font-weight: var(--weight-display);
     line-height: var(--leading-heading);
+  }
+
+  legend {
+    margin-bottom: var(--space-2);
+    padding: 0;
   }
 
   label {
@@ -70,9 +87,5 @@ const query = action ? new URL(action.replaceAll("&amp;", "&")).searchParams : u
     padding: 0 var(--space-2);
     border: 2px solid currentcolor;
     background: transparent;
-  }
-
-  fieldset:disabled input {
-    cursor: not-allowed;
   }
 </style>

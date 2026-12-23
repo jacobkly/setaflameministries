@@ -21,11 +21,9 @@ interface Props {
   low?: boolean;
   /** The side for the words, with nothing in it that has to be seen. */
   side?: "left" | "right";
-  /** What will take the print's place, starting with "TODO: ". A small note on the print says so. */
-  todo?: string;
 }
 
-const { title, photo, print, tall, measure = 11, line, low, side = "left", todo } = Astro.props;
+const { title, photo, print, tall, measure = 11, line, low, side = "left" } = Astro.props;
 /** As wide as the screen, or as wide as it has to be to fill the height. */
 const { src } = await picture((photo ?? print)!);
 const sizes = `(min-width: 48rem) max(100vw, ${Math.round((100 * src.width) / src.height)}vh), 125vw`;
@@ -40,7 +38,7 @@ const cut = side === "left" ? cutRight(3) : cutLeft(3);
     </div>
   </div>
   {photo && <Photo id={photo} tall={tall} first fill sizes={sizes} />}
-  {print && <Print id={print} tall={tall} first fill sizes={sizes} todo={todo} />}
+  {print && <Print id={print} tall={tall} first fill sizes={sizes} />}
 </section>
 
 <style>

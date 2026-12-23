@@ -30,8 +30,8 @@ faq:
   - q: Why is the amount different from one country to another?
     a: It depends on where a pastor works. In Pakistan that’s mostly in cities, where many people live close together. In India, Nepal and Bhutan it’s in remote places that are much harder to reach.
   - q: How do I change or stop a monthly gift?
-    a: "TODO: the steps in Zeffy, once we have admin access"
-statIds: [unreached-groups, unreached-share, little-gospel-access, unreached-people, crusades]
+    a: Log in at zeffy.com/login with the email address you gave with, and open your gift under “My transactions.” You can change or stop it there. If you get stuck, write to us and we’ll help.
+statIds: [unreached-groups, unreached-share, unreached-people]
 prayer:
   - For pastors and evangelists working where the gospel is not welcome.
   - For their families, who carry the same risk.

@@ -35,42 +35,30 @@
     "asOf": "2026-12-23",
     "ministry": "churches"
   },
-  "countries-served": {
-    "label": "Countries",
-    "value": 4,
-    "source": "The current website. TODO: confirm with the leaders",
-    "asOf": "TODO: the date this was counted"
-  },
   "unreached-groups": {
     "label": "Unreached people groups worldwide",
-    "value": 7400,
-    "suffix": "+",
-    "source": "Joshua Project, as quoted on the current website",
-    "asOf": "TODO: the date Joshua Project published this",
+    "value": 7163,
+    "source": "Joshua Project",
+    "sourceUrl": "https://joshuaproject.net/global/progress",
+    "asOf": "2026-12-23",
     "ministry": "pastors"
   },
   "unreached-share": {
     "label": "Of the world’s population lives in an unreached people group",
-    "value": 42,
+    "value": 44,
     "suffix": "%",
-    "source": "Joshua Project, as quoted on the current website",
-    "asOf": "TODO: the date Joshua Project published this",
-    "ministry": "pastors"
-  },
-  "little-gospel-access": {
-    "label": "Of Hindus, Muslims and Buddhists have little or no access to the gospel",
-    "value": 87,
-    "suffix": "%",
-    "source": "Joshua Project, as quoted on the current website",
-    "asOf": "TODO: the date Joshua Project published this",
+    "source": "Joshua Project",
+    "sourceUrl": "https://joshuaproject.net/global/progress",
+    "asOf": "2026-12-23",
     "ministry": "pastors"
   },
   "unreached-people": {
     "label": "People living in unreached people groups",
-    "value": 3,
+    "value": 3.6,
     "suffix": " billion",
-    "source": "Joshua Project, as quoted on the current website",
-    "asOf": "TODO: the date Joshua Project published this",
+    "source": "Joshua Project",
+    "sourceUrl": "https://joshuaproject.net/global/progress",
+    "asOf": "2026-12-23",
     "ministry": "pastors"
   },
   "slavery-pakistan": {
@@ -145,14 +133,14 @@
     "label": "Families freed",
     "value": 10,
     "suffix": "+",
-    "source": "The leaders of Set Aflame Ministries. TODO: the exact count",
+    "source": "The leaders of Set Aflame Ministries",
     "asOf": "2026-12-23",
     "ministry": "freedom"
   },
   "children-in-school": {
     "label": "Children from freed families now in school, as a best guess",
     "value": 20,
-    "source": "The leaders of Set Aflame Ministries. TODO: the exact count",
+    "source": "The leaders of Set Aflame Ministries",
     "asOf": "2026-12-23",
     "ministry": "freedom"
   },
@@ -212,7 +200,7 @@
     "label": "Of the people at our gatherings are young, as a rough guess",
     "value": 35,
     "suffix": "%",
-    "source": "The leaders of Set Aflame Ministries. TODO: a better count",
+    "source": "The leaders of Set Aflame Ministries",
     "asOf": "2026-12-23",
     "ministry": "revive"
   },

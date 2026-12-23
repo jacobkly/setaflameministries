@@ -14,9 +14,9 @@ Rules for every word, name, number and picture on the site.
 ## Facts
 
 - Never invent a name, a place or a quote.
-- Never invent a number either, with one exception until launch: a made-up number that holds its place, marked `sample: true`. The page says it's made up, and `npm run check:launch` fails until it's gone.
-- An unknown fact is written as `TODO: what is missing`, and the page shows it. `npm run check:launch` lists them all.
-- Every stat needs a `source` and an `asOf` date. The current figures come from the old website and carry a temporary source until the leaders confirm them.
+- Never invent a number either, with one exception until launch: a made-up number that holds its place, marked `sample: true`. A page hides it or says it's made up, and `npm run check:launch` fails until it's gone. The prices of the church parts are hidden.
+- An unknown fact is written as `TODO: what is missing` in the content files. `npm run check:launch` lists them all. The page leaves it out, or offers an email when someone would need it (giving to a church, the newsletter). Only a missing story, testimony or its picture shows a note.
+- Every stat needs a `source` and an `asOf` date. The leaders gave the ministry's own figures in December 2026. Check the others at their source before changing them.
 - A story that isn't ready uses lorem ipsum with `placeholder: true`. Never write a made-up story that reads like a real one.
 - Every story names a picture in `mediaIds`, a photo or a print until there is one.
 - The ministry isn't ECFA accredited, so never imply it.

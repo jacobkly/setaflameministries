@@ -30,7 +30,7 @@ stages:
     body: "Local pastors visit often, usually once a week, and many freed families go to church every week. We try to visit them ourselves once a year."
 faq:
   - q: What does my gift pay for?
-    a: "It pays what’s left of one family’s debt. That’s usually between $2,500 and $3,500, depending on the family. TODO: the leaders confirm this price"
+    a: It pays what’s left of one family’s debt. That’s usually between $2,500 and $3,500, depending on the family.
   - q: What happens after a family is freed?
     a: They get safe housing, help finding work, a place at school for the children and support from local believers.
   - q: How do you keep a family from falling back into debt?

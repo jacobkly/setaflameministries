@@ -27,11 +27,9 @@ interface Props {
    * "missing" says the real photo is still to come.
    */
   tag?: "drawn" | "missing";
-  /** What will take this print's place, starting with "TODO: ". A small note in its corner says so. */
-  todo?: string;
 }
 
-const { id, tall, sizes, first = false, fill = false, tag, todo, ink = first ? "show" : "scroll" } = Astro.props;
+const { id, tall, sizes, first = false, fill = false, tag, ink = first ? "show" : "scroll" } = Astro.props;
 const { light, caption } = await art(id);
 const tallLight = tall ? (await art(tall)).light : light;
 const style = {
@@ -52,7 +50,6 @@ const style = {
   </div>
   {tag === "drawn" && <figcaption class="note">{caption}</figcaption>}
   {tag === "missing" && <figcaption class="todo">a photo for the real story</figcaption>}
-  {todo && <figcaption class="todo">{todo.replace("TODO: ", "")}</figcaption>}
 </figure>
 
 <script>
