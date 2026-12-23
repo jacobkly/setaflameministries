@@ -9,7 +9,7 @@ Rules for every word, name, number and picture on the site.
 - Say what a gift does: “Free a family”, “Stand with a pastor”.
 - Tell hard things truthfully and with restraint. State harm in measured words. Never describe an assault, and never illustrate or reenact abuse.
 - Show people with dignity. Every “before” is paired with an “after”.
-- Put a short content note before any detailed testimony (`contentNote: true`).
+- No warnings in front of a story. It's told in measured words, so it doesn't need one.
 - Say it once and keep it short. Explain more only when someone needs it to act, to trust us or to stay safe. If another page already says it, link to that page.
 - The beliefs page shows all 15 points of the leaders' statement of faith, one short line each. Their words are the official ones.
 
@@ -29,7 +29,7 @@ To add one: copy `_template.md`, name the copy after the story and fill it in. T
 
 - Tell only what the leaders told us, and only with that person's consent. Never write a made-up story that reads like a real one. Lorem ipsum gets `placeholder: true`.
 - Three or four short paragraphs. Make the first one two or three lines long, because it starts with a big letter and the home page shows it.
-- The home page shows the newest story that needs no warning (`contentNote: false`).
+- The home page shows the newest story.
 - Every story names a picture in `mediaIds`: a photo, or a print until there is one. A photo never looks like it shows the person when it doesn't.
 
 ## Names

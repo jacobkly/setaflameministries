@@ -3,7 +3,6 @@ title: The joyful pastor
 ministry: pastors
 country: india
 privacyLevel: anonymous
-contentNote: true
 publishedAt: 2026-12-23
 mediaIds: [church]
 ---

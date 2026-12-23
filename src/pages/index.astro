@@ -15,8 +15,8 @@ import { countryNames, ministries, prices, stories } from "../lib/content.ts";
 import { cutTop } from "../lib/cuts.ts";
 
 const lede = `We free families held by debt, stand with local pastors and build churches. We work in ${countryNames}.`;
-/** The newest one that needs no warning. */
-const story = stories.find(({ data }) => !data.contentNote) ?? stories[0]!;
+/** The newest one. */
+const story = stories[0]!;
 const flagships = ministries.filter(({ data }) => data.flagship);
 const others = ministries.filter(({ data }) => !data.flagship);
 /** The print shows the part of the work we can't show. The photo on top of it shows what came of it. */

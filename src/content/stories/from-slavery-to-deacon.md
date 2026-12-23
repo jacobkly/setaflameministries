@@ -3,7 +3,6 @@ title: A year later, he was a deacon
 ministry: freedom
 country: pakistan
 privacyLevel: anonymous
-contentNote: false
 publishedAt: 2026-12-23
 mediaIds: [wall-open-wide]
 ---

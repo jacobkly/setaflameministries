@@ -8,9 +8,7 @@ ministry: freedom
 country: pakistan
 # anonymous: no name. name-changed: also add displayName with a made-up first name.
 privacyLevel: anonymous
-# true if it tells about violence or abuse. The reader then gets a warning first.
-contentNote: false
-# The newest story without a warning is the one on the home page.
+# The newest story is the one on the home page.
 publishedAt: 2026-12-23
 # A picture from src/content/media.json: a print or a photo.
 mediaIds: [flame]

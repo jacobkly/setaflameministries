@@ -3,7 +3,6 @@ title: She saw five people in a dream
 ministry: freedom
 country: pakistan
 privacyLevel: anonymous
-contentNote: false
 publishedAt: 2026-12-23
 mediaIds: [sending]
 ---

@@ -75,7 +75,6 @@ test("an anonymous story can't carry a name", () => {
     ministry: "freedom",
     country: "pakistan",
     privacyLevel: "anonymous",
-    contentNote: false,
     publishedAt: new Date("2026-12-16"),
     mediaIds: ["flame"],
   };

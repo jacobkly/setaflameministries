@@ -126,7 +126,6 @@ export const story = z
     country,
     privacyLevel,
     displayName: text.optional(),
-    contentNote: z.boolean(),
     publishedAt: isoDate,
     /** The first one shows with the story: a real photo, or a print until there is one. */
     mediaIds: z.array(id).min(1),

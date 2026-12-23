@@ -10,7 +10,7 @@ import { countryName, date, longestWord, ministry, stories } from "../../lib/con
 export const getStaticPaths = () => stories.map((story) => ({ params: { slug: story.id }, props: { story } }));
 
 const { story } = Astro.props;
-const { title, country, privacyLevel, displayName, contentNote, publishedAt, mediaIds, placeholder } = story.data;
+const { title, country, privacyLevel, displayName, publishedAt, mediaIds, placeholder } = story.data;
 const { Content } = await render(story);
 const work = ministry(story.data.ministry);
 const changed = privacyLevel === "name-changed";
@@ -36,19 +36,7 @@ const more = stories.filter(({ id }) => id !== story.id).slice(0, 3);
     </header>
     <div class="picture"><StoryPicture story={story} sizes="100vw" first /></div>
     <div class="section words">
-      {
-        contentNote ? (
-          <details>
-            <summary>
-              <span class="lede">This story describes violence. Please take care as you read.</span>
-              <span class="button">Continue</span>
-            </summary>
-            <div class="prose"><Content /></div>
-          </details>
-        ) : (
-          <div class="prose"><Content /></div>
-        )
-      }
+      <div class="prose"><Content /></div>
       {changed && <p class="note">Names marked * have been changed for security reasons.</p>}
       {privacyLevel === "anonymous" && <p class="note">We leave out this person's name to keep them safe.</p>}
     </div>
@@ -122,23 +110,6 @@ const more = stories.filter(({ id }) => id !== story.id).slice(0, 3);
 
   .others > :global(.rows) {
     width: 100%;
-  }
-
-  summary {
-    display: grid;
-    gap: var(--space-3);
-    justify-items: start;
-    list-style: none;
-  }
-
-  summary::-webkit-details-marker,
-  details[open] summary .button {
-    display: none;
-  }
-
-  details[open] summary {
-    margin-bottom: var(--space-6);
-    cursor: default;
   }
 
   @media (min-width: 64rem) {

@@ -28,7 +28,6 @@ const shown = all ? stories.slice(0, 3) : stories;
           <p>
             {ministryName(data.ministry)}, {countryName(data.country)}
             {data.placeholder && <span class="note">Placeholder, not a real story</span>}
-            {data.contentNote && <span class="note">Describes violence</span>}
           </p>
         </li>
       ))
