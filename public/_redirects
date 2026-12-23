@@ -1,0 +1,13 @@
+# Addresses from the old site, for Cloudflare. The same list is in deploy/nginx.conf.
+/aboutus /about 301
+/aboutus/ /about 301
+/ourwork /work 301
+/ourwork/ /work 301
+/reachtheunreached /work/pastors 301
+/reachtheunreached/ /work/pastors 301
+/pastors /work/pastors 301
+/pastors/ /work/pastors 301
+/donate /give 301
+/donate/ /give 301
+/team /about/leadership 301
+/team/ /about/leadership 301

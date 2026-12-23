@@ -102,6 +102,8 @@ The same way as jacobkly.com. Jacob pushes and runs the server.
 
 The built site is plain files, so nginx serves them inside the container (`deploy/nginx.conf`). Redirects from the old site are in there too.
 
+Cloudflare can serve the site too, for when the server is down. It runs `npm run build` and then `npx wrangler deploy`, which reads `wrangler.jsonc`. Without that file Wrangler adds its own Astro adapter and the build fails. Its redirects are in `public/_redirects` and its caching in `public/_headers`: change a redirect there and in `deploy/nginx.conf`.
+
 ## Git
 
 - Commit in small steps. One line, Conventional Commits: `<type>(<scope>): <subject>`.

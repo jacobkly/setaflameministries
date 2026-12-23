@@ -1,0 +1,10 @@
+# Caching on Cloudflare, close to what deploy/nginx.conf does.
+# Pages are kept for five minutes, so one that was fetched ahead opens at once.
+/*
+  Cache-Control: public, max-age=300
+
+# Hashed build assets never change. It's a day and not forever because Cloudflare puts this
+# on a missing file too, and a picture asked for in the middle of a deploy would stay broken.
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
