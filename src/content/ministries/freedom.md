@@ -6,7 +6,7 @@ flagship: true
 printId: kiln
 givingUnit:
   label: Free a family
-  rangeUsd: [250, 2000]
+  rangeUsd: [2500, 3500]
 zeffyFormUrl: https://www.zeffy.com/en-US/donation-form/101c7d9c-35f5-4535-8d86-89708f5faba4
 chapters:
   - title: The loan
@@ -16,7 +16,7 @@ chapters:
   - title: The children
     body: The debt passes from parents to children. Women and girls face abuse. A child can be born owing money they never borrowed.
   - title: The day it’s paid
-    body: When what’s left of the debt is paid, the whole family is free to leave. It usually takes between $250 and $2,000.
+    body: When what’s left of the debt is paid, the whole family is free to leave. It usually takes between $2,500 and $3,500.
 stages:
   - title: Local leaders find the family
     body: "Our partner ministry works with the families held at the kilns and knows them well. They choose the family that needs help the most."
@@ -30,7 +30,7 @@ stages:
     body: "Local pastors visit often, usually once a week, and many freed families go to church every week. We try to visit them ourselves once a year."
 faq:
   - q: What does my gift pay for?
-    a: "It pays what’s left of one family’s debt. That comes to between $250 and $2,000, depending on the family. TODO: the leaders check this price. Their newest answer puts the average debt higher"
+    a: "It pays what’s left of one family’s debt. That’s usually between $2,500 and $3,500, depending on the family. TODO: the leaders confirm this price"
   - q: What happens after a family is freed?
     a: They get safe housing, help finding work, a place at school for the children and support from local believers.
   - q: How do you keep a family from falling back into debt?
