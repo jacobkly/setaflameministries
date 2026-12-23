@@ -4,24 +4,23 @@ import Facts from "../../components/Facts.astro";
 import Faq from "../../components/Faq.astro";
 import Next from "../../components/Next.astro";
 import Others from "../../components/Others.astro";
-import WithArrow from "../../components/WithArrow.astro";
 import Base from "../../layouts/Base.astro";
-import { isTodo, leaders, ministries, prices } from "../../lib/content.ts";
+import { isTodo, leaders } from "../../lib/content.ts";
 
 const churches = [...new Set(leaders.map(({ data }) => data.church).filter((church) => !isTodo(church)))];
 const STORIES = [
   ["Consent comes first", "We tell someone’s story only when they agree to it. If they change their mind, we take it down."],
   ["Names are changed or left out", "A name with an asterisk * is not the person’s real name."],
   ["We name the country, never the place", "Nobody should be able to find a person, a church or a kiln through this website."],
-  ["Photos keep names and places out", "We crop a photo, or smooth over the words in it, when they would give away a name or a place."],
+  ["Photos keep names and places out", "Words that would give someone away are cropped out or smoothed over."],
   ["Hard things are told with care", "We never describe or reenact abuse. A story that mentions it says so before you read it."],
 ];
 const QUESTIONS = [
   {
     q: "How can Zeffy be free?",
-    a: "Zeffy charges us nothing, not even card fees. It lives on tips that donors can choose to add for Zeffy itself. The tip is optional, and it isn’t part of your gift to us.",
+    a: "It lives on tips from donors. The tip is optional, and it goes to Zeffy, not to us.",
   },
-  { q: "Can I get a receipt for my taxes?", a: "Yes. It comes by email right after you give. Set Aflame Ministries is a 501(c)(3) nonprofit." },
+  { q: "Can I get a receipt for my taxes?", a: "Yes. It comes by email right after you give." },
   { q: "What if a need is met before my gift arrives?", a: "It goes to the next need, such as another mission trip." },
   { q: "Who decides how gifts are used?", a: "Our board approves it. On a mission trip, the leaders of that trip decide." },
   { q: "Do you publish a yearly report?", a: "Yes. Each year we’ll share a short summary of what was given and what it did." },
@@ -40,30 +39,6 @@ const QUESTIONS = [
   <section class="section split">
     <h2>Who we are on paper</h2>
     <Facts />
-  </section>
-
-  <section class="section split">
-    <h2>What a gift does</h2>
-    <ul class="gifts">
-      {
-        ministries
-          .filter(({ data }) => data.flagship)
-          .map((ministry) => (
-            <li>
-              <h3>
-                <a href={`/work/${ministry.id}`}><WithArrow text={ministry.data.givingUnit.label} /></a>
-              </h3>
-              <p class="price">{prices(ministry).join(", ")}</p>
-              <p>{ministry.data.tagline}</p>
-            </li>
-          ))
-      }
-      <li>
-        <h3><a href="/give"><WithArrow text="Give where it’s needed most" /></a></h3>
-        <p class="price">Any amount</p>
-        <p>The general fund carries Revive & Equip, Outreach, and needs that come up.</p>
-      </li>
-    </ul>
   </section>
 
   <section class="section churches">
@@ -109,29 +84,11 @@ const QUESTIONS = [
 </Base>
 
 <style>
-  .gifts li,
   .rules dl div {
     display: grid;
     gap: var(--space-1) var(--space-4);
     padding-block: var(--space-3);
     border-top: var(--rule) solid var(--border);
-  }
-
-  .gifts h3 {
-    font-size: var(--size-h2);
-  }
-
-  .gifts a {
-    text-decoration: none;
-  }
-
-  .gifts a:hover {
-    color: var(--accent);
-  }
-
-  .price {
-    color: var(--accent);
-    font-weight: 700;
   }
 
   .churches {

@@ -11,14 +11,10 @@ stages:
   - title: We show up
     body: "A couple of times a year our teams go to people the gospel hasn’t reached, in places where it’s hard to live as a Christian."
   - title: We meet a need
-    body: "People get practical help. Most often that’s food, given out at gospel meetings among people held in slavery."
+    body: "Most often that’s food, given out at gospel meetings among people held in slavery. Bibles are next."
   - title: We stay in touch
     body: We build relationships, so it doesn’t end when the event does.
-faq:
-  - q: What does the practical help look like?
-    a: Mostly food, which we give out at gospel meetings. We’re getting ready to give out Bibles too.
-  - q: Can I join an outreach?
-    a: Yes. Write to us, and we’ll tell you what’s coming up.
+faq: []
 statIds: [people-reached, people-helped, crusades]
 prayer:
   - For people who are easy to overlook.

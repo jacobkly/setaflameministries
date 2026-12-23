@@ -10,6 +10,8 @@ Rules for every word, name, number and picture on the site.
 - Tell hard things truthfully and with restraint. State harm in measured words. Never describe an assault, and never illustrate or reenact abuse.
 - Show people with dignity. Every “before” is paired with an “after”.
 - Put a short content note before any detailed testimony (`contentNote: true`).
+- Say it once and keep it short. Explain more only when someone needs it to act, to trust us or to stay safe. If another page already says it, link to that page.
+- The beliefs page shows the core of the statement of faith, one line each, not the whole list.
 
 ## Facts
 
