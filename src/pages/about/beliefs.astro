@@ -22,15 +22,23 @@ const BELIEFS = [
     body: "We work with every Christian who believes in Jesus and follows the Bible, whatever their denomination, culture or tradition.",
   },
 ];
-/** The core of the leaders' statement of faith, one line each. The page stays short on purpose. */
+/** The leaders' statement of faith: all 15 points in their order, one line each. */
 const FAITH = [
   ["The Bible", "God inspired it, and it’s the authority for what we believe and how we live."],
   ["One true God", "He is Father, Son and Holy Spirit. He made us and redeems us."],
-  ["Jesus Christ", "The Son of God lived without sin, died in our place and rose from the dead."],
-  ["Salvation", "Sin separated us from God. We’re saved by grace when we repent and believe in Jesus."],
+  ["Jesus Christ", "The Son of God was born of a virgin, lived without sin, died in our place and rose from the dead."],
+  ["The fall of man", "People sinned against God, and that separated us from Him."],
+  ["Salvation", "We’re saved by grace when we repent and believe in Jesus."],
+  ["Baptism and Communion", "The church keeps both: baptism in water, and Holy Communion."],
   ["Baptism in the Holy Spirit", "We believe in it, and that speaking in tongues is the evidence of it."],
+  ["Sanctification", "All our lives, we keep becoming more like Jesus."],
+  ["The church and its mission", "The church is a light in the world, sent with the gospel to the ends of the earth."],
+  ["The work of the church", "It tells people about Jesus, worships God, makes disciples and meets needs with the love of Christ."],
   ["Healing and deliverance", "God heals the sick and sets people free. It’s part of the gospel."],
-  ["The return of Jesus", "He’s coming back, and those who have died in Christ will rise again."],
+  ["The blessed hope", "Those who have died in Christ will rise again."],
+  ["The return of Jesus", "He’s coming back, and He will reign for a thousand years."],
+  ["The final judgment", "At the end, God will judge everyone."],
+  ["A new heaven and a new earth", "God will make everything new."],
 ];
 ---
 
@@ -54,7 +62,7 @@ const FAITH = [
     }
   </section>
 
-  <section class="section split">
+  <section class="section faith">
     <h2>Statement of faith</h2>
     <dl>
       {
@@ -101,9 +109,20 @@ const FAITH = [
     border-top: var(--rule) solid var(--border);
   }
 
+  .faith {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  dl {
+    display: grid;
+    column-gap: var(--space-6);
+  }
+
   dl div {
     display: grid;
-    gap: var(--space-1) var(--space-4);
+    gap: var(--space-1);
+    align-content: start;
     padding-block: var(--space-3);
     border-top: var(--rule) solid var(--border);
   }
@@ -130,6 +149,12 @@ const FAITH = [
     font-weight: 600;
   }
 
+  @media (min-width: 48rem) {
+    dl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   @media (min-width: 64rem) {
     .beliefs {
       padding-block: var(--space-12);
@@ -140,8 +165,12 @@ const FAITH = [
       align-items: end;
     }
 
+    dl {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
     dl div {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      padding-block: var(--space-3) var(--space-6);
     }
   }
 </style>

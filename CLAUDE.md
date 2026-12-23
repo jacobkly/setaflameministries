@@ -10,7 +10,7 @@ The new setaflameministries.org: a static, story-first Astro site that turns vis
 - [.claude/CONTENT.md](.claude/CONTENT.md): voice, names, places, privacy levels, photo review and funding discretion.
 - `docs/` is local and not in git. `docs/prd.md` is the source of truth. If it's silent or unclear, ask.
 
-**Now:** the style is picked (block print) and every page is built. The leaders' answers and photos are in, and only the stories and testimonies still show a note. Next: the points in `docs/double-check.txt`, the leaders' review of the photos, the last Zeffy and Mailchimp forms, and launch. The site stays `noindex` until launch.
+**Now:** the style is picked (block print) and every page is built. The leaders' answers and photos are in, and so are the first three stories. Only a country without a story and the missing testimony still show a note. Next: the points in `docs/double-check.txt`, the leaders' review of the photos, the last Zeffy and Mailchimp forms, and launch. The site stays `noindex` until launch.
 
 ## Commands
 
@@ -45,6 +45,7 @@ npm run check:pages -- /give --shots   # one page, with pictures in docs/screens
 - Schemas are in `src/content/schemas.ts`. References between files are checked in `src/content/integrity.ts`, which the base layout runs on every page.
 - JSON collections are objects keyed by id, not arrays.
 - `TODO: …` is allowed while building. An empty or missing field never is. `check:launch` lists them all. Only a missing story, testimony or its picture shows a note on the page. Anything else is left out until it's known, or the page offers an email.
+- A new story starts as a copy of `src/content/stories/_template.md`. A file that starts with `_` never shows.
 - `sample: true` marks a made-up number. A page never shows one as real: the church part prices stay hidden until theirs is gone. `check:launch` fails on it.
 
 ## Prints

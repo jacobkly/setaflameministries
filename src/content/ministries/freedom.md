@@ -36,7 +36,6 @@ faq:
   - q: Why don’t you say who they are?
     a: A name or a town can put freed families and local leaders in danger.
 statIds: [freed-from-slavery, families-freed, children-in-school, slavery-pakistan]
-featuredStory: placeholder
 prayer:
   - For families still working off a debt they can’t pay.
   - For protection for women and children at the kilns.

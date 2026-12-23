@@ -51,7 +51,7 @@ const side = id === "nepal" ? "right" : "left";
   <section class="section split">
     <h2>Stories from {name}</h2>
     <div>
-      {here.length ? <Stories stories={here} /> : <Copy text={`TODO: a story from ${name}, with consent to share it`} />}
+      {here.length ? <Stories stories={here} all={`/stories?country=${id}`} /> : <Copy text={`TODO: a story from ${name}, with consent to share it`} />}
     </div>
   </section>
 

@@ -40,7 +40,7 @@ const more = stories.filter(({ id }) => id !== story.id).slice(0, 3);
         contentNote ? (
           <details>
             <summary>
-              <span class="lede">This story describes abuse. Please take care as you read.</span>
+              <span class="lede">This story describes violence. Please take care as you read.</span>
               <span class="button">Continue</span>
             </summary>
             <div class="prose"><Content /></div>
@@ -120,7 +120,7 @@ const more = stories.filter(({ id }) => id !== story.id).slice(0, 3);
     justify-items: start;
   }
 
-  .others > :global(.stories) {
+  .others > :global(.rows) {
     width: 100%;
   }
 

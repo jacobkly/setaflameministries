@@ -29,8 +29,9 @@ const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.or
 export const settings = (await getEntry("settings", "site"))!.data;
 export const ministries = (await getCollection("ministries")).sort(byOrder);
 export const leaders = (await getCollection("leaders")).sort(byOrder);
-export const stories = (await getCollection("stories")).sort((a, b) =>
-  b.data.publishedAt.localeCompare(a.data.publishedAt),
+/** The newest first. Stories from the same day go by file name. */
+export const stories = (await getCollection("stories")).sort(
+  (a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt) || a.id.localeCompare(b.id),
 );
 export const pastors = await getCollection("pastors");
 

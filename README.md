@@ -4,7 +4,7 @@ The website of Set Aflame Ministries, a Christian ministry that plants churches,
 
 *Setting a flame in the darkest of places.*
 
-> Still being built. Numbers and stories marked as made up are placeholders, and the site stays hidden from search engines until launch.
+> Still being built. Numbers marked as made up are placeholders, and the site stays hidden from search engines until launch.
 
 ## The site
 
@@ -24,7 +24,7 @@ npm ci
 npm run dev    # http://localhost:4321
 ```
 
-The words and numbers are in `src/content/`, the pages in `src/pages/`.
+The words and numbers are in `src/content/`, the pages in `src/pages/`. To add a story, copy `src/content/stories/_template.md` and fill it in.
 
 ## Prints
 

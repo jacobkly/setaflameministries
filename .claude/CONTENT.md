@@ -11,7 +11,7 @@ Rules for every word, name, number and picture on the site.
 - Show people with dignity. Every “before” is paired with an “after”.
 - Put a short content note before any detailed testimony (`contentNote: true`).
 - Say it once and keep it short. Explain more only when someone needs it to act, to trust us or to stay safe. If another page already says it, link to that page.
-- The beliefs page shows the core of the statement of faith, one line each, not the whole list.
+- The beliefs page shows all 15 points of the leaders' statement of faith, one short line each. Their words are the official ones.
 
 ## Facts
 
@@ -19,9 +19,18 @@ Rules for every word, name, number and picture on the site.
 - Never invent a number either, with one exception until launch: a made-up number that holds its place, marked `sample: true`. A page hides it or says it's made up, and `npm run check:launch` fails until it's gone. The prices of the church parts are hidden.
 - An unknown fact is written as `TODO: what is missing` in the content files. `npm run check:launch` lists them all. The page leaves it out, or offers an email when someone would need it (giving to a church, the newsletter). Only a missing story, testimony or its picture shows a note.
 - Every stat needs a `source` and an `asOf` date. The leaders gave the ministry's own figures in December 2026. Check the others at their source before changing them.
-- A story that isn't ready uses lorem ipsum with `placeholder: true`. Never write a made-up story that reads like a real one.
-- Every story names a picture in `mediaIds`, a photo or a print until there is one.
 - The ministry isn't ECFA accredited, so never imply it.
+
+## Stories
+
+We want as many real stories as we can get. Each one is a small file in `src/content/stories/`, and there is no database: the file becomes its own page and shows up on Stories, its ministry and its country by itself.
+
+To add one: copy `_template.md`, name the copy after the story and fill it in. The template explains every field, and the build says what's wrong.
+
+- Tell only what the leaders told us, and only with that person's consent. Never write a made-up story that reads like a real one. Lorem ipsum gets `placeholder: true`.
+- Three or four short paragraphs. Make the first one two or three lines long, because it starts with a big letter and the home page shows it.
+- The home page shows the newest story that needs no warning (`contentNote: false`).
+- Every story names a picture in `mediaIds`: a photo, or a print until there is one. A photo never looks like it shows the person when it doesn't.
 
 ## Names
 

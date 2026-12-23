@@ -3,7 +3,8 @@ import { file, glob } from "astro/loaders";
 import * as schemas from "./content/schemas.ts";
 
 const json = (name: string) => file(`src/content/${name}.json`);
-const markdown = (name: string) => glob({ base: `./src/content/${name}`, pattern: "**/*.md" });
+/** A file that starts with _ is a template and never shows. */
+const markdown = (name: string) => glob({ base: `./src/content/${name}`, pattern: "**/[^_]*.md" });
 
 export const collections = {
   ministries: defineCollection({ loader: markdown("ministries"), schema: schemas.ministry }),

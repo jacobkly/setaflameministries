@@ -47,7 +47,7 @@ const related = stories
   related.length > 0 && (
     <section class="section split">
       <h2>Stories</h2>
-      <Stories stories={related} />
+      <Stories stories={related} all={`/stories?ministry=${ministry.id}`} />
     </section>
   )
 }

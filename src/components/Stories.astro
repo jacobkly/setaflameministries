@@ -1,5 +1,5 @@
 ---
-/** A list of stories, one row each: its picture, then its title. */
+/** A list of stories, one row each: its picture, then its title. Next to other things it stops at three. */
 import type { CollectionEntry } from "astro:content";
 import Plate from "./Plate.astro";
 import WithArrow from "./WithArrow.astro";
@@ -8,29 +8,44 @@ import { countryName, ministryName } from "../lib/content.ts";
 
 interface Props {
   stories: CollectionEntry<"stories">[];
+  /** Where all of them are. With it, only the first three show here. */
+  all?: string;
 }
+
+const { stories, all } = Astro.props;
+const shown = all ? stories.slice(0, 3) : stories;
 ---
 
-<ul class="stories">
-  {
-    Astro.props.stories.map(({ id, data }) => (
-      <li data-ministry={data.ministry} data-country={data.country} style={{ "--crop": focus(data.mediaIds[0]!) }}>
-        <Plate id={data.mediaIds[0]!} sizes="(min-width: 64rem) 16rem, 100vw" photo={!isPrint(data.mediaIds[0]!)} silent />
-        <h3>
-          <a href={`/stories/${id}`}><WithArrow text={data.title} /></a>
-        </h3>
-        <p>
-          {ministryName(data.ministry)}, {countryName(data.country)}
-          {data.placeholder && <span class="note">Placeholder, not a real story</span>}
-          {data.contentNote && <span class="note">Describes abuse</span>}
-        </p>
-      </li>
-    ))
-  }
-</ul>
+<div class="rows">
+  <ul class="stories">
+    {
+      shown.map(({ id, data }) => (
+        <li data-ministry={data.ministry} data-country={data.country} style={{ "--crop": focus(data.mediaIds[0]!) }}>
+          <Plate id={data.mediaIds[0]!} sizes="(min-width: 64rem) 16rem, 100vw" photo={!isPrint(data.mediaIds[0]!)} silent />
+          <h3>
+            <a href={`/stories/${id}`}><WithArrow text={data.title} /></a>
+          </h3>
+          <p>
+            {ministryName(data.ministry)}, {countryName(data.country)}
+            {data.placeholder && <span class="note">Placeholder, not a real story</span>}
+            {data.contentNote && <span class="note">Describes violence</span>}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+  {shown.length < stories.length && <a class="more" href={all}>See all {stories.length} stories</a>}
+</div>
 
 <style>
+  .rows {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+
   .stories {
+    width: 100%;
     container-type: inline-size;
   }
 
@@ -57,12 +72,12 @@ interface Props {
     font-size: var(--size-h2);
   }
 
-  a {
+  h3 a {
     text-decoration: none;
   }
 
   /* The whole row opens the story. */
-  a::after {
+  h3 a::after {
     content: "";
     position: absolute;
     inset: 0;
