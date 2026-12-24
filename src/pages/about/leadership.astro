@@ -245,7 +245,7 @@ const board = people.filter((person) => person.board);
     }
 
     .board div {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
       align-items: end;
     }
   }
@@ -271,6 +271,11 @@ const board = people.filter((person) => person.board);
 
     .team h3 {
       font-size: var(--size-h3);
+    }
+
+    /* Every name fits on one line. */
+    .board dt {
+      font-size: min(var(--size-h2), 4.4vw);
     }
 
     .team .role {

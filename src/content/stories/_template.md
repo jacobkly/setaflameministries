@@ -14,10 +14,12 @@ publishedAt: 2026-12-23
 mediaIds: [flame]
 ---
 
-The first paragraph also shows on the home page. Say who it's about and what their life was like.
+The first paragraph also shows on the home page. Two or three lines: who it's about, and why someone would keep reading.
 
-Then what happened. Short sentences, only what we know, and no names or places.
+Then what their life was like before. If we don't know much, say what life is like for families or pastors like this one, with facts the site already has.
+
+Then what happened, step by step. Take your time: 250 words or more. Short paragraphs, only what we know, and no names or places.
 
 > Their own words, if we have them. Leave this out if we don't.
 
-And how they are doing now.
+And how they are doing now. End on something that stays with the reader.

@@ -1,6 +1,6 @@
 ---
 name: Revive & Equip
-tagline: Youth gatherings, mission trips and mentorship for the next generation.
+tagline: Youth gatherings, mission trips and mentorship.
 order: 4
 flagship: false
 printId: gathering

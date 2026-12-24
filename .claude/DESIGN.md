@@ -57,6 +57,7 @@ All of them are in `src/styles/tokens.css`, and nothing outside it holds a raw c
 
 - Titles are big enough to be the picture. They're sized from their longest word (`longestWord`), so a word never runs out of its column.
 - A title can sit close to the line under it, but not on it. The tails of y, p and g, with their black edge, reach a quarter of the title's size below its line, so a title with a line right under it gets room for them (0.17em on Our work).
+- A story's title fills about 95% of its side, on every screen and however long it is: `titleWidth` in `src/lib/content.ts` works out its longest line. Short texts are balanced, so one word never stands alone on the last line.
 - Numbered steps (`Stages.astro`) have their numbers centred in their own column, with the fuse running down through the middle.
 - **The church builder** (`Builder.astro`): on computers, once the church is all apart it stops under the header with the size picker and the parts list still beside it, and the heading above when the screen is tall enough for that. On a short screen the parts sit closer and the church gets smaller, so nothing leaves the screen.
 - The first screen shows the title, what the page is about and the picture. No print or map is ever taller than the screen, however wide it is. A print is cropped around its light, so the light stays put at any size.

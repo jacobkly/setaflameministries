@@ -64,5 +64,10 @@ const { step, text = LINES[step] } = Astro.props;
       margin-top: var(--space-8);
       padding-block: var(--space-12) calc(var(--size-display) * 0.45);
     }
+
+    /* Smaller on small computers, so the line beside it has room. */
+    .display {
+      font-size: min(calc(var(--size-display) * 2), calc(34vw - 8rem));
+    }
   }
 </style>

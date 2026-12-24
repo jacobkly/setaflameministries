@@ -5,7 +5,7 @@ import Gift from "../../components/Gift.astro";
 import Stories from "../../components/Stories.astro";
 import StoryPicture from "../../components/StoryPicture.astro";
 import Base from "../../layouts/Base.astro";
-import { countryName, date, longestWord, ministry, stories } from "../../lib/content.ts";
+import { countryName, date, ministry, stories, titleWidth } from "../../lib/content.ts";
 
 export const getStaticPaths = () => stories.map((story) => ({ params: { slug: story.id }, props: { story } }));
 
@@ -15,6 +15,8 @@ const { Content } = await render(story);
 const work = ministry(story.data.ministry);
 const changed = privacyLevel === "name-changed";
 const about = placeholder ? "a placeholder, not a real story" : `a story from ${countryName(country)}, told with consent`;
+/** A short title fits on one line on computers. */
+const oneLine = titleWidth(title, 1);
 const more = stories.filter(({ id }) => id !== story.id).slice(0, 3);
 ---
 
@@ -25,7 +27,7 @@ const more = stories.filter(({ id }) => id !== story.id).slice(0, 3);
 >
   <article>
     <header class="top">
-      <h1 style={{ "--longest": longestWord(title) }}>{title}</h1>
+      <h1 style={{ "--em": titleWidth(title), "--em-wide": oneLine < 7 ? oneLine : titleWidth(title, 2) }}>{title}</h1>
       <ul class="facts">
         {displayName && <li>Told by {displayName}{changed && "*"}</li>}
         <li><a href={`/work/${work.id}`}>{work.data.name}</a></li>
@@ -60,9 +62,11 @@ const more = stories.filter(({ id }) => id !== story.id).slice(0, 3);
     padding: var(--space-8) var(--gutter) var(--space-6);
   }
 
+  /* The longest line of the title fills the page: three lines on phones, one or two on computers.
+     The room below keeps the tails of y, p and g off the line under it. */
   h1 {
-    max-width: 13ch;
-    font-size: min(var(--size-h1), calc((100vw - 2 * var(--gutter)) / var(--longest) / 0.48));
+    padding-bottom: 0.14em;
+    font-size: min(20svh, (100vw - 2 * var(--gutter)) * 0.95 / var(--em));
   }
 
   .facts {
@@ -113,8 +117,8 @@ const more = stories.filter(({ id }) => id !== story.id).slice(0, 3);
   }
 
   @media (min-width: 64rem) {
-    .top {
-      padding-top: var(--space-12);
+    h1 {
+      font-size: min(24svh, (100vw - 2 * var(--gutter)) * 0.95 / var(--em-wide));
     }
 
     .words {

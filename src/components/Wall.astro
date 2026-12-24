@@ -239,9 +239,19 @@ const sizes = "(min-width: 48rem) max(100vw, 178vh), 100vw";
     font-size: var(--size-h2);
   }
 
+  /* The texts of one row start at the same height, however long the titles are. */
   @media (min-width: 48rem) {
     .track {
       --columns: 2;
+    }
+
+    :global([data-still]) :is(.chapter, .plate) {
+      grid-template-rows: subgrid;
+      grid-row: span 2;
+    }
+
+    :global([data-still]) h2 {
+      align-self: end;
     }
   }
 

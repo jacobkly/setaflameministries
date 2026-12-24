@@ -65,13 +65,16 @@ const { label, links, all } = Astro.props;
   }
 
   @media (min-width: 48rem) {
+    /* The names run on like words, small enough that any two of them fit on a line. */
     ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 var(--space-6);
+      display: block;
+      font-size: min(var(--size-h2), 4.2vw);
+      text-wrap: balance;
     }
 
     li {
+      display: inline-block;
+      margin-right: var(--space-6);
       border: 0;
     }
 

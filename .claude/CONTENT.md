@@ -10,7 +10,7 @@ Rules for every word, name, number and picture on the site.
 - Tell hard things truthfully and with restraint. State harm in measured words. Never describe an assault, and never illustrate or reenact abuse.
 - Show people with dignity. Every “before” is paired with an “after”.
 - No warnings in front of a story. It's told in measured words, so it doesn't need one.
-- Say it once and keep it short. Explain more only when someone needs it to act, to trust us or to stay safe. If another page already says it, link to that page.
+- Say it once and keep it short. Explain more only when someone needs it to act, to trust us or to stay safe. If another page already says it, link to that page. Stories are the exception: they take their time.
 - The beliefs page shows all 15 points of the leaders' statement of faith, one short line each. Their words are the official ones.
 
 ## Facts
@@ -28,7 +28,8 @@ We want as many real stories as we can get. Each one is a small file in `src/con
 To add one: copy `_template.md`, name the copy after the story and fill it in. The template explains every field, and the build says what's wrong.
 
 - Tell only what the leaders told us, and only with that person's consent. Never write a made-up story that reads like a real one. Lorem ipsum gets `placeholder: true`.
-- Three or four short paragraphs. Make the first one two or three lines long, because it starts with a big letter and the home page shows it.
+- A story is a real read: 250 words or more, in short paragraphs. Make the first one two or three lines long, because it starts with a big letter and the home page shows it.
+- When we know little, give the background: how a family like this one lives, or how a pastor like this one starts a church. Use only facts the site already has, and word them so nobody takes them for facts about this person. Never fill a gap with a made-up detail, a feeling or a quote.
 - The home page shows the newest story.
 - Every story names a picture in `mediaIds`: a photo, or a print until there is one. A photo never looks like it shows the person when it doesn't.
 

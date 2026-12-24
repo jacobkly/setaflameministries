@@ -12,6 +12,29 @@ const longDate = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone:
 export const usd = (amount: number) => money.format(amount);
 /** Titles are sized so their longest word fits the line. */
 export const longestWord = (text: string) => Math.max(...text.split(" ").map((word) => word.length));
+/** How wide the title font sets a text, in em. Four sizes of letters are close enough. */
+const inkWidth = (text: string) =>
+  [...text].reduce((sum, letter) => {
+    if (/[mwMW]/.test(letter)) return sum + 0.75;
+    if (/[frtzEFLTZ]/.test(letter)) return sum + 0.35;
+    return sum + (/[ijlI1 .,:!'’]/.test(letter) ? 0.22 : 0.45);
+  }, 0);
+/** The longest line of a title on a few even lines, in em. Divide a width by it to fill that width. */
+export function titleWidth(title: string, most = 3) {
+  const words = title.split(" ");
+  const fits = (limit: number) => {
+    let [lines, line] = [1, ""];
+    for (const word of words) {
+      const longer = line ? `${line} ${word}` : word;
+      if (inkWidth(longer) > limit) [lines, line] = [lines + 1, word];
+      else line = longer;
+    }
+    return lines <= most && words.every((word) => inkWidth(word) <= limit);
+  };
+  const parts = words.flatMap((_, from) => words.slice(from).map((_, count) => words.slice(from, from + count + 1).join(" ")));
+  /* A short title doesn't grow past what 3.5 em gives it. */
+  return parts.map(inkWidth).sort((a, b) => a - b).find((width) => width >= 3.5 && fits(width)) ?? 3.5;
+}
 export const list = (items: string[]) => conjunction.format(items);
 export const date = (iso: string) => longDate.format(new Date(iso));
 export const isTodo = (value: string) => value.startsWith("TODO: ");

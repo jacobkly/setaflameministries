@@ -50,5 +50,10 @@ const big = figure ?? title;
       gap: var(--space-8);
       align-items: end;
     }
+
+    /* Leaves 20rem for the words. */
+    .banner:not(.figured) h1 {
+      font-size: min(calc((100vw - 2 * var(--gutter) - var(--space-8) - 20rem) / var(--characters) / 0.4), 62svh);
+    }
   }
 </style>

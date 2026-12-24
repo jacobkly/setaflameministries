@@ -91,8 +91,12 @@ h4 {
   font-size: var(--size-h4);
 }
 
-p {
-  text-wrap: pretty;
+/* Lines of about the same length, so a short text never leaves one word alone on its last line. */
+p,
+li,
+dt,
+dd {
+  text-wrap: balance;
 }
 
 ul,
@@ -176,6 +180,11 @@ main {
   display: grid;
   gap: var(--space-2);
   max-width: var(--width-text);
+}
+
+/* Longer texts fill their lines. */
+.prose :is(p, li) {
+  text-wrap: pretty;
 }
 
 .prose blockquote {
