@@ -353,6 +353,24 @@
     "privacyReviewedBy": "TODO: who checked this photo",
     "reviewedAt": "TODO: the date it was checked"
   },
+  "laying-on-hands": {
+    "file": "src/assets/photos/laying-on-hands.webp",
+    "alt": "A team member prays with his hands on the heads of two women in bright scarves. People stand close around them, some with raised hands",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
+  "laying-on-hands-tall": {
+    "file": "src/assets/photos/laying-on-hands-tall.webp",
+    "alt": "A team member prays with his hands on the heads of two women in bright scarves. People stand close around them, some with raised hands",
+    "origin": "field",
+    "privacyLevel": "anonymous",
+    "consent": true,
+    "privacyReviewedBy": "TODO: who checked this photo",
+    "reviewedAt": "TODO: the date it was checked"
+  },
   "leaving-the-kiln": {
     "file": "src/assets/photos/leaving-the-kiln.webp",
     "alt": "Freed families sit on the back of a truck and wave. The chimney of the brick kiln they are leaving stands behind them",
@@ -392,24 +410,6 @@
   "prayed-for": {
     "file": "src/assets/photos/prayed-for.webp",
     "alt": "A team member prays with his hand on the head of a person in a yellow scarf, in the middle of a seated crowd",
-    "origin": "field",
-    "privacyLevel": "anonymous",
-    "consent": true,
-    "privacyReviewedBy": "TODO: who checked this photo",
-    "reviewedAt": "TODO: the date it was checked"
-  },
-  "praying-together": {
-    "file": "src/assets/photos/praying-together.webp",
-    "alt": "Women in bright scarves stand close together outside in the evening and pray with raised hands. Some hold a Bible",
-    "origin": "field",
-    "privacyLevel": "anonymous",
-    "consent": true,
-    "privacyReviewedBy": "TODO: who checked this photo",
-    "reviewedAt": "TODO: the date it was checked"
-  },
-  "praying-together-tall": {
-    "file": "src/assets/photos/praying-together-tall.webp",
-    "alt": "Women in bright scarves stand close together outside in the evening and pray with raised hands. Some hold a Bible",
     "origin": "field",
     "privacyLevel": "anonymous",
     "consent": true,
