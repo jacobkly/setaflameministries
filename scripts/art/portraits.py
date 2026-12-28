@@ -23,7 +23,7 @@ BLACK, PAPER, FIRE = 0, 1, 2
 
 # Where each frame starts in the original and how wide it is, in its pixels. It's 4:5, like SIZE.
 FRAMES = {
-    "mark-andriyuk": (200, 570, 670),
+    "mark-andriyuk": (30, 560, 840),
     "nazar-emily-pekhotin": (270, 40, 512.4),
     "jacob-kuchmiy": (171, 11, 558.8),
     "samuel-borovets": (360, 30, 447.7),

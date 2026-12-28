@@ -13,7 +13,7 @@ They lived in slavery because of a debt. A debt like that holds everyone in the 
 
 What this family went through there is theirs to tell. When we met them, they seemed sad, and they didn’t trust people.
 
-Then the debt was paid, and all of them went free.
+It took $3,800 to pay what was left of the debt. Then all of them went free. They were the first family we ever freed.
 
 That was only the first day. After it, a family has a whole new life to learn. They move into a safe place, with about three months of rent paid. They get training and help finding work, and the children can go to school. Local pastors come to see them, usually once a week.
 
@@ -32,6 +32,8 @@ We asked him what God had done in his life that year. Every moment is better tha
 > We feel every single moment blessed.
 
 His daughters told us they’re happy, and that they feel really good. God set them free, and for this family that’s more than enough.
+
+Now they can look ahead. We asked what they’re hoping for next, and they said they want to see their daughters married.
 
 Only a year before, a debt had a hold on him and on everyone he loved. Now a church has put its people in his care.
 

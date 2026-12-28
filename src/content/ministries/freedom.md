@@ -6,7 +6,7 @@ flagship: true
 printId: kiln
 givingUnit:
   label: Free a family
-  rangeUsd: [2500, 3500]
+  rangeUsd: [2500, 4000]
 zeffyFormUrl: https://www.zeffy.com/en-US/donation-form/101c7d9c-35f5-4535-8d86-89708f5faba4
 chapters:
   - title: The loan
@@ -16,7 +16,7 @@ chapters:
   - title: The children
     body: The debt passes from parents to children. Women and girls face abuse. A child can be born owing money they never borrowed.
   - title: The day it’s paid
-    body: When what’s left of the debt is paid, the whole family is free to leave. It usually takes between $2,500 and $3,500.
+    body: When what’s left of the debt is paid, the whole family is free to leave. It usually takes between $2,500 and $4,000.
 stages:
   - title: Local leaders find the family
     body: "Our partner ministry knows the families at the kilns, and chooses the one that needs help the most."

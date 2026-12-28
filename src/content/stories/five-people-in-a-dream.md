@@ -7,7 +7,7 @@ publishedAt: 2026-12-23
 mediaIds: [sending]
 ---
 
-It was the first time we ever went to set a family free. A woman there told us about a dream she had the night before.
+Hers was one of the first families we ever set free. When we got there, she told us about a dream she had the night before.
 
 In the dream, five people came. They set her free, and her whole family with her.
 
@@ -19,7 +19,7 @@ Almost nobody works their way out of that. Someone has to come from outside and 
 
 That’s what she saw, the night before it happened.
 
-We knew nothing about it. We had never done this before. We came because a debt was holding a family, and it could be paid.
+We knew nothing about it. We came because a debt was holding a family, and it could be paid.
 
 Then she told us her dream, and how many people were in it.
 
@@ -27,4 +27,4 @@ There were five of us.
 
 That day, her family went free.
 
-Other families have gone free since then. Today they get a safe place to live, help finding work, and a way for their children to go to school. But hers was the first, and she saw it before we did.
+Other families have gone free since then. Today they get a safe place to live, help finding work, and a way for their children to go to school. But hers was one of the first, and she saw it before we did.
