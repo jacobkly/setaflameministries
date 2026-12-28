@@ -30,6 +30,7 @@ To add one: copy `_template.md`, name the copy after the story and fill it in. T
 - Tell only what the leaders told us, and only with that person's consent. Never write a made-up story that reads like a real one. Lorem ipsum gets `placeholder: true`.
 - A story is a real read: 250 words or more, in short paragraphs. Make the first one two or three lines long, because it starts with a big letter and the home page shows it.
 - When we know little, give the background: how a family like this one lives, or how a pastor like this one starts a church. Use only facts the site already has, and word them so nobody takes them for facts about this person. Never fill a gap with a made-up detail, a feeling or a quote.
+- Leave the hardest parts of one family's story to them. The freedom page says in general what families face.
 - The home page shows the newest story.
 - Every story names a picture in `mediaIds`: a photo, or a print until there is one. A photo never looks like it shows the person when it doesn't.
 
