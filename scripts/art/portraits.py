@@ -1,8 +1,8 @@
 """The leaders' portraits, from their photos. Run: python scripts/art/portraits.py [--engrave] [name ...]
 
 The photos are in docs/photos/leaders/, which git ignores.
-By default each one is the leader's own photo from originals/, cut to the same frame and turned black
-and white, with its own background and light. Nothing else is changed.
+By default each one is the leader's own photo from originals/, cut to the same frame and in its own
+colors, with its own background and light. Nothing else is changed.
 With --engrave the grey cut-outs beside it are cut into block prints instead.
 The face itself is never redrawn either way.
 """
@@ -23,7 +23,7 @@ BLACK, PAPER, FIRE = 0, 1, 2
 
 # Where each frame starts in the original and how wide it is, in its pixels. It's 4:5, like SIZE.
 FRAMES = {
-    "mark-andriyuk": (460, 50, 512.4),
+    "mark-andriyuk": (200, 570, 670),
     "nazar-emily-pekhotin": (270, 40, 512.4),
     "jacob-kuchmiy": (171, 11, 558.8),
     "samuel-borovets": (360, 30, 447.7),
@@ -91,11 +91,11 @@ def light(block, grey, person, faces):
 
 
 def photo(name):
-    """The photo as it was taken, only cut to the frame and in black and white."""
+    """The photo as it was taken, only cut to the frame."""
     original = next((PHOTOS / "originals").glob(f"{name}.*"))
     x, y, width = FRAMES[name]
     box = (x, y, x + width, y + width * SIZE[1] / SIZE[0])
-    return Image.open(original).convert("L").resize(SIZE, Image.LANCZOS, box=box)
+    return Image.open(original).convert("RGB").resize(SIZE, Image.LANCZOS, box=box)
 
 
 if __name__ == "__main__":

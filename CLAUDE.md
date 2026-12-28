@@ -55,12 +55,12 @@ Every picture in `src/assets/prints/` and `src/assets/portraits/` is made by our
 ```bash
 python scripts/art/prints.py              # all of them
 python scripts/art/prints.py kiln door    # only these
-python scripts/art/portraits.py           # the leaders' photos from docs/photos/leaders/originals/, in black and white
+python scripts/art/portraits.py           # the leaders' photos from docs/photos/leaders/originals/, in color
 ```
 
 To add one: draw it in a `scenes_*.py` file, name it in `SCENES` in `prints.py`, give it an entry in `src/content/media.json` and say where its light is in `src/lib/art.ts`.
 
-A portrait is the leader's own photo from `docs/photos/leaders/originals/`, named after the leader's file. `portraits.py` cuts it to the same 4:5 frame (its place is in `FRAMES`) and saves it at 960 × 1200 in black and white, with its own background and light. Nothing else is changed. `--engrave` still cuts the grey cut-outs in `docs/photos/leaders/` into prints, if that's ever wanted again.
+A portrait is the leader's own photo from `docs/photos/leaders/originals/`, named after the leader's file. `portraits.py` cuts it to the same 4:5 frame (its place is in `FRAMES`) and saves it at 960 × 1200 in its own colors, with its own background and light. Nothing else is changed. Danny Karcha's original is black and white itself. `--engrave` still cuts the grey cut-outs in `docs/photos/leaders/` into prints, if that's ever wanted again.
 
 ## Photos
 
