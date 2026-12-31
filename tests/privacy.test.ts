@@ -51,6 +51,14 @@ test("an image with no media entry fails", async () => {
   assert.match((await check("other.jpg", await blank().toBuffer(), shoot)).join(), /no entry/);
 });
 
+test("only the home screen icons need no entry", async () => {
+  const clean = await blank().toBuffer();
+  assert.deepEqual(await check("icon-512.png", clean, shoot), []);
+  assert.match((await check("icon-1024.png", clean, shoot)).join(), /no entry/);
+  const tagged = await blank().withExif({ IFD0: { Copyright: "x" } }).toBuffer();
+  assert.match((await check("icon-512.png", tagged, shoot)).join(), /exif/);
+});
+
 test("a picture in the repo that no page shows fails", async () => {
   const dir = await mkdtemp(path.join(root, "case-"));
   const [builtDir, contentDir, assetsDir] = ["dist", "content", "assets"].map((name) => path.join(dir, name));

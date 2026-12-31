@@ -67,6 +67,9 @@ const reviewed = ({ privacyReviewedBy, reviewedAt }: MediaEntry) =>
 export const findUnreviewed = (media: Record<string, MediaEntry>) =>
   Object.keys(media).filter((id) => media[id]!.origin === "field" && !reviewed(media[id]!));
 
+/** The logo as home screen icons, made by scripts/icons.ts. Only these need no entry in media.json. */
+const ICONS = new Set(["apple-touch-icon.png", "icon-192.png", "icon-512.png"]);
+
 /** Astro names a built file "name.hash.webp", so the first part is the source name. */
 const stem = (file: string) => path.basename(file).split(".")[0];
 
@@ -114,7 +117,7 @@ export async function checkPrivacy(options: {
       }
       if (IMAGE.test(file) || VIDEO.test(file)) {
         built.add(stem(file));
-        if (!listed.has(stem(file))) problems.push(`${label}: has no entry in media.json`);
+        if (!listed.has(stem(file)) && !ICONS.has(relative)) problems.push(`${label}: has no entry in media.json`);
       }
     }
   }

@@ -60,7 +60,12 @@ const organization = {
     <meta property="og:image" content={new URL(image.src, Astro.site)} />
     <meta property="og:image:alt" content={picture.alt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- The .ico is for browsers that can't use the SVG, the PNG for the iPhone's home screen. -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="apple-mobile-web-app-title" content="Set Aflame" />
     {[displayFont, textFont].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <script type="application/ld+json" is:inline set:html={JSON.stringify(organization)} />
     <style is:inline set:html={flameStyles} />
